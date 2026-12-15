@@ -59,7 +59,7 @@ if (existsSync(path.join(root, 'node_modules/@prisma/engines'))) {
 
 writeFileSync(
   path.join(fn, '.vc-config.json'),
-  JSON.stringify({ runtime: 'nodejs20.x', handler: 'index.cjs', launcherType: 'Nodejs', shouldAddHelpers: false, maxDuration: 30 }, null, 2)
+  JSON.stringify({ runtime: 'nodejs22.x', handler: 'index.cjs', launcherType: 'Nodejs', shouldAddHelpers: false, maxDuration: 30 }, null, 2)
 );
 
 // 3. routing: /api/* and /health -> function, everything else -> SPA
