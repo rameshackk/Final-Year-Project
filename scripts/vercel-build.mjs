@@ -18,6 +18,13 @@ rmSync(out, { recursive: true, force: true });
 // 1. shared types + prisma client + web
 run('npm run build --workspace=packages/shared-types');
 run('npx prisma generate', path.join(root, 'apps/api'));
+if (process.env.DATABASE_URL && process.env.SETUP_DB === '1') {
+  // create / update tables (additive) on the configured database
+  run('npx prisma db push --skip-generate', path.join(root, 'apps/api'));
+}
+if (process.env.DATABASE_URL && process.env.SEED_ON_BUILD === '1') {
+  run('npx tsx prisma/bootstrap.ts', path.join(root, 'apps/api'));
+}
 run('npx vite build', path.join(root, 'apps/web'));
 cpSync(path.join(root, 'apps/web/dist'), path.join(out, 'static'), { recursive: true });
 
