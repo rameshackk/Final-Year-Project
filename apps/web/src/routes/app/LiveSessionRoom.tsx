@@ -463,7 +463,7 @@ export function LiveSessionRoom() {
                 {/* Focus Areas */}
                 <div className="space-y-2">
                   <h4 className="font-semibold text-slate-200 flex items-center space-x-1.5">
-                    <span>🎯 Focus Areas</span>
+                    <span>Focus Areas</span>
                   </h4>
                   <div className="space-y-1.5">
                     {(digest?.agenda?.focusAreas?.length
@@ -483,7 +483,7 @@ export function LiveSessionRoom() {
 
                 {/* Suggested Exercises */}
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-slate-200">💡 Recommended Exercises</h4>
+                  <h4 className="font-semibold text-slate-200">Recommended Exercises</h4>
                   <div className="space-y-1.5">
                     {(digest?.agenda?.suggestedExercises?.length
                       ? digest.agenda.suggestedExercises
@@ -587,7 +587,7 @@ export function LiveSessionRoom() {
                 </div>
 
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-slate-200">Escrow Security (§5.4)</h4>
+                  <h4 className="font-semibold text-slate-200">Escrow Security</h4>
                   <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700/60 space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-slate-400">Credit Stake:</span>

@@ -87,7 +87,7 @@ export function ReviewModal({
             <div className="p-3 bg-paper-subtle rounded border border-slate-border text-xs text-slate space-y-1">
               <div className="flex items-center space-x-1.5 font-semibold text-exchange">
                 <ShieldCheck className="w-4 h-4" />
-                <span>Bound Anonymity Guaranteed (§5.4 & Phase 7)</span>
+                <span>Bound Anonymity Guaranteed (& Phase 7)</span>
               </div>
               <p>
                 Your review is bound to your verified session to prevent spam, but your identity is{' '}

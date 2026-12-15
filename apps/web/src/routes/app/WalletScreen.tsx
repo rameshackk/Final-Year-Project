@@ -12,8 +12,7 @@ import {
   History,
   CheckCircle2,
   RefreshCw,
-  Zap,
-} from 'lucide-react';
+  } from 'lucide-react';
 
 export function WalletScreen() {
   const [selectedType, setSelectedType] = useState<LedgerType | undefined>(undefined);
@@ -57,29 +56,8 @@ export function WalletScreen() {
   };
 
   return (
-    <AppShell title="Credit Wallet & Ledger">
-      <div className="space-y-8">
-        {/* Header Hero Banner */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-white to-amber-50/50 border border-amber-200/60 p-6 sm:p-8 shadow-xs">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-amber-500/10 via-amber-500/5 to-transparent rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-2.5">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-950 border border-amber-500/30 shadow-2xs backdrop-blur-sm">
-                <Zap className="w-3.5 h-3.5 text-amber-600 fill-amber-500/30" />
-                <span>Append-Only Escrow Ledger System</span>
-                <span className="w-1 h-1 rounded-full bg-amber-600" />
-                <span className="text-[11px] text-amber-800 font-medium">1 Credit = 1 Hour Peer Learning</span>
-              </div>
-              <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-ink tracking-tight">
-                Credit Wallet & Financial Ledger
-              </h1>
-              <p className="text-xs text-slate-500 max-w-xl leading-relaxed">
-                Transactions are immutably sealed in the append-only ledger with automated smart escrow locking and cryptographic balance validation.
-              </p>
-            </div>
-
-            <div className="flex items-center space-x-3 self-start md:self-auto shrink-0">
+    <AppShell title="Credit Wallet & Ledger" actions={
+<div className="flex items-center space-x-3  ">
               <button
                 onClick={handleVerifyIntegrity}
                 disabled={integrityStatus.loading}
@@ -89,15 +67,14 @@ export function WalletScreen() {
                 <span>Verify Ledger Audit</span>
               </button>
             </div>
-          </div>
-        </div>
-
+}>
+      <div className="space-y-8">
         {/* 4 Financial Metric Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Available Balance Card (Styled in Amber) */}
           <div className="card-surface relative overflow-hidden border-amber-500/30 bg-gradient-to-br from-white to-amber-50/40 p-5 space-y-2 shadow-xs">
             <div className="flex items-center justify-between text-slate">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-900">Available Balance</span>
+              <span className="text-[12.5px] font-bold  text-amber-900">Available Balance</span>
               <div className="w-8 h-8 rounded-xl bg-amber-500/10 flex items-center justify-center text-credit border border-amber-500/20">
                 <Coins className="w-4 h-4" />
               </div>
@@ -116,7 +93,7 @@ export function WalletScreen() {
           {/* Locked in Escrow */}
           <div className="card-surface p-5 space-y-2 shadow-xs">
             <div className="flex items-center justify-between text-slate">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">Locked in Escrow</span>
+              <span className="text-[12.5px] font-bold  text-slate-600">Locked in Escrow</span>
               <div className="w-8 h-8 rounded-xl bg-amber-50 flex items-center justify-center text-amber-700 border border-amber-600/20">
                 <Lock className="w-4 h-4" />
               </div>
@@ -135,7 +112,7 @@ export function WalletScreen() {
           {/* Lifetime Earned */}
           <div className="card-surface p-5 space-y-2 shadow-xs">
             <div className="flex items-center justify-between text-slate">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">Lifetime Earned</span>
+              <span className="text-[12.5px] font-bold  text-slate-600">Lifetime Earned</span>
               <div className="w-8 h-8 rounded-xl bg-teal-50 flex items-center justify-center text-teal-600 border border-teal-600/20">
                 <ArrowUpRight className="w-4 h-4" />
               </div>
@@ -154,7 +131,7 @@ export function WalletScreen() {
           {/* Lifetime Spent */}
           <div className="card-surface p-5 space-y-2 shadow-xs">
             <div className="flex items-center justify-between text-slate">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">Lifetime Spent</span>
+              <span className="text-[12.5px] font-bold  text-slate-600">Lifetime Spent</span>
               <div className="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 border border-slate-200">
                 <ArrowDownLeft className="w-4 h-4" />
               </div>
@@ -178,7 +155,7 @@ export function WalletScreen() {
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <p className="font-bold text-ink text-xs">Transactional Ledger Cryptographic Integrity (§5.4)</p>
+              <p className="font-bold text-ink text-xs">Transactional Ledger Cryptographic Integrity</p>
               <p className="text-slate text-[11px] leading-relaxed">
                 Reconstructed balance is dynamically verified against all historical ledger transactions.
               </p>
@@ -250,7 +227,7 @@ export function WalletScreen() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 text-slate uppercase tracking-wider text-[10px] font-bold">
+                  <tr className="border-b border-slate-200 bg-slate-50 text-slate  text-[12.5px] font-bold">
                     <th className="py-3 px-5">Date & Time</th>
                     <th className="py-3 px-5">Transaction Type</th>
                     <th className="py-3 px-5">Description / Memo</th>

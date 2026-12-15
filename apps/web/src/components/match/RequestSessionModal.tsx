@@ -11,7 +11,7 @@ function toLocalInput(d: Date) {
 }
 
 /**
- * Session scheduling step (paper §5.6): pick a time (pre-filled from the shared
+ * Session scheduling step (paper ): pick a time (pre-filled from the shared
  * availability window) and send the request. Credits are only locked in escrow when
  * the teacher accepts.
  */

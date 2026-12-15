@@ -1,7 +1,14 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { useAuth } from '../../features/auth/useAuth.js';
-import { ShieldCheck, ArrowRight } from 'lucide-react';
+import { AuthLayout, authInput, authLabel } from './AuthLayout.js';
+
+const DEMO_ACCOUNTS = [
+  { who: 'Alice', role: 'Student teacher', email: 'alice@skillswap.dev', password: 'Password123!' },
+  { who: 'Bob', role: 'Student teacher', email: 'bob@skillswap.dev', password: 'Password123!' },
+  { who: 'Admin', role: 'Platform admin', email: 'admin@skillswap.dev', password: 'Admin1234!' },
+];
 
 export function Login() {
   const { login, isLoading, loginError } = useAuth();
@@ -14,92 +21,85 @@ export function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-paper flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <div className="inline-flex items-center justify-center w-12 h-12 rounded-btn bg-exchange text-white font-bold text-2xl shadow-sm mb-4">
-          S
+    <AuthLayout
+      title="Welcome back"
+      intro="Sign in to find a teacher, or pick up where you left off."
+      footer={
+        <div>
+          <p className="text-sm font-semibold text-ink">Trying the demo?</p>
+          <p className="mt-0.5 text-[13px] text-slate">Tap an account to fill in its details.</p>
+          <div className="mt-3 grid gap-2">
+            {DEMO_ACCOUNTS.map((a) => (
+              <button
+                key={a.email}
+                type="button"
+                onClick={() => {
+                  setEmail(a.email);
+                  setPassword(a.password);
+                }}
+                className="flex items-center justify-between rounded-xl border border-slate-border bg-paper-pure px-3.5 py-2.5 text-left transition-colors hover:border-accent-300 hover:bg-accent-50"
+              >
+                <span>
+                  <span className="block text-sm font-semibold text-ink">{a.who}</span>
+                  <span className="block text-[13px] text-slate">{a.email}</span>
+                </span>
+                <span className="text-[13px] text-slate">{a.role}</span>
+              </button>
+            ))}
+          </div>
         </div>
-        <h1 className="font-display font-bold text-2xl tracking-tight text-ink">
-          Sign in to SkillSwap
-        </h1>
-        <p className="mt-2 text-xs text-slate">
-          The peer-to-peer exchange backed by verified competence and transactional escrow.
+      }
+    >
+      {loginError && (
+        <div role="alert" className="mb-5 rounded-xl border border-alert/20 bg-alert-light p-3.5 text-sm text-alert">
+          {(loginError as any).response?.data?.error || 'That email and password did not match. Check them and try again.'}
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <div>
+          <label htmlFor="email" className={authLabel}>
+            Email
+          </label>
+          <input
+            id="email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@college.edu"
+            className={authInput}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="password" className={authLabel}>
+            Password
+          </label>
+          <input
+            id="password"
+            type="password"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className={authInput}
+          />
+        </div>
+
+        <button type="submit" disabled={isLoading} className="btn-primary w-full py-3 text-[15px]">
+          {isLoading ? 'Signing in…' : 'Sign in'}
+          {!isLoading && <ArrowRight className="h-4 w-4" />}
+        </button>
+
+        <p className="text-center text-sm text-slate">
+          New here?{' '}
+          <Link to="/register" className="font-semibold text-accent-700 underline-offset-4 hover:underline">
+            Create an account
+          </Link>
         </p>
-      </div>
-
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="card-surface">
-          {loginError && (
-            <div className="mb-4 p-3 bg-alert-light text-alert rounded-btn text-xs font-medium border border-alert/20">
-              {(loginError as any).response?.data?.error || 'Failed to sign in. Please check your credentials.'}
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-xs font-semibold text-ink mb-1">
-                Email address
-              </label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@university.edu"
-                className="w-full px-3 py-2 text-sm bg-paper-pure border border-slate-border rounded-input text-ink placeholder:text-slate/50 focus:outline-none focus:ring-2 focus:ring-exchange focus:border-transparent transition-all"
-              />
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between mb-1">
-                <label className="block text-xs font-semibold text-ink">
-                  Password
-                </label>
-                <a href="#forgot" className="text-xs text-exchange hover:underline">
-                  Forgot?
-                </a>
-              </div>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••••••"
-                className="w-full px-3 py-2 text-sm bg-paper-pure border border-slate-border rounded-input text-ink placeholder:text-slate/50 focus:outline-none focus:ring-2 focus:ring-exchange focus:border-transparent transition-all"
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="w-full btn-primary flex items-center justify-center space-x-2 py-2.5 text-sm"
-            >
-              <span>{isLoading ? 'Signing in...' : 'Sign in to account'}</span>
-              {!isLoading && <ArrowRight className="w-4 h-4" />}
-            </button>
-          </form>
-
-          <div className="mt-6 pt-5 border-t border-slate-border text-center">
-            <p className="text-xs text-slate">
-              Don't have an account yet?{' '}
-              <Link to="/register" className="font-semibold text-exchange hover:underline">
-                Create an account
-              </Link>
-            </p>
-          </div>
-
-          {/* Quick Demo Credentials helper */}
-          <div className="mt-6 p-3 bg-paper-subtle border border-slate-border rounded-btn text-[11px] text-slate space-y-1">
-            <div className="font-semibold text-ink flex items-center space-x-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-exchange" />
-              <span>Demo Test Accounts (Seeded)</span>
-            </div>
-            <div><strong>Teacher Alice:</strong> alice@skillswap.dev · Password123!</div>
-            <div><strong>Teacher Bob:</strong> bob@skillswap.dev · Password123!</div>
-            <div><strong>Admin:</strong> admin@skillswap.dev · Admin1234!</div>
-          </div>
-        </div>
-      </div>
-    </div>
+      </form>
+    </AuthLayout>
   );
 }

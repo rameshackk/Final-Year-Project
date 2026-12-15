@@ -36,7 +36,7 @@ export function TrustMeter({ breakdown, events = [], className }: TrustMeterProp
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-2">
           <ShieldCheck className="w-4 h-4 text-exchange" />
-          <span className="font-display font-semibold text-xs text-ink uppercase tracking-wider">
+          <span className="font-display font-semibold text-sm text-ink">
             Trust Meter (Wilson C2)
           </span>
         </div>

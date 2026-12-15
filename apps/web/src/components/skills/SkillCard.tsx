@@ -20,7 +20,7 @@ export function SkillCard({ offer, onDelete, onVerified }: SkillCardProps) {
       <div>
         <div className="flex items-start justify-between gap-2 mb-2">
           <div>
-            <div className="text-[11px] font-semibold text-slate uppercase tracking-wider">
+            <div className="text-[12.5px] font-semibold text-slate ">
               {offer.skill?.category || 'General'}
             </div>
             <h3 className="font-display font-semibold text-base text-ink mt-0.5">

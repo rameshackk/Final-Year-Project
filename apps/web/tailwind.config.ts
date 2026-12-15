@@ -1,58 +1,80 @@
 import type { Config } from 'tailwindcss';
 
+// Page accent: every page owns a hue (see src/styles/accents.css). `teal`, `emerald`
+// and `exchange` all resolve to the current page's accent scale, so existing
+// components re-colour per page without per-file changes.
+const accent = (k: string) => `rgb(var(--a-${k}) / <alpha-value>)`;
+const scale = Object.fromEntries(
+  ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'].map((k) => [k, accent(k)]),
+);
+
 const config: Config = {
   darkMode: ['class'],
-  content: [
-    './index.html',
-    './src/**/*.{js,ts,jsx,tsx}',
-  ],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
+        accent: scale,
+        teal: scale,
+        emerald: scale,
         ink: {
-          DEFAULT: '#16211C',
-          muted: '#2A3B33',
+          DEFAULT: '#151728',
+          muted: '#2E3148',
+        },
+        rail: {
+          DEFAULT: '#12142A',
+          raised: '#1C1F3B',
+          line: 'rgba(255,255,255,0.08)',
         },
         paper: {
-          DEFAULT: '#FBFAF7',
+          DEFAULT: '#F5F6FA',
           pure: '#FFFFFF',
-          subtle: '#F4F1EA',
+          subtle: '#ECEEF5',
         },
         slate: {
-          DEFAULT: '#5C6B65',
-          light: '#889891',
-          border: 'rgba(92, 107, 101, 0.2)',
+          DEFAULT: '#5A5F78',
+          light: '#8A8FA8',
+          border: 'rgba(40, 46, 90, 0.12)',
         },
         exchange: {
-          DEFAULT: '#1E6F5C',
-          hover: '#175647',
-          light: '#E6F2EE',
+          DEFAULT: accent('600'),
+          hover: accent('700'),
+          light: accent('50'),
         },
         credit: {
-          DEFAULT: '#C9862B',
-          hover: '#A96E20',
-          light: '#FBF3E8',
+          DEFAULT: '#D97706',
+          hover: '#B45309',
+          light: '#FFF4E0',
         },
         alert: {
-          DEFAULT: '#A6382E',
-          hover: '#872C24',
-          light: '#FCEBEA',
+          DEFAULT: '#C2283A',
+          hover: '#A11F2F',
+          light: '#FDECEE',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['"Figtree Variable"', 'system-ui', 'sans-serif'],
+        display: ['"Bricolage Grotesque Variable"', '"Figtree Variable"', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
-        input: '6px',
-        btn: '6px',
-        card: '10px',
+        input: '10px',
+        btn: '10px',
+        card: '16px',
         table: '0px',
       },
       boxShadow: {
-        '2xs': '0 1px 2px 0 rgba(0, 0, 0, 0.03)',
-        'xs': '0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.04)',
-        overlay: '0 10px 30px -10px rgba(22, 33, 28, 0.25)',
+        '2xs': '0 1px 2px 0 rgba(21, 23, 40, 0.04)',
+        xs: '0 1px 3px 0 rgba(21, 23, 40, 0.06), 0 1px 2px -1px rgba(21, 23, 40, 0.04)',
+        sm: '0 2px 6px -1px rgba(21, 23, 40, 0.07), 0 1px 2px -1px rgba(21, 23, 40, 0.05)',
+        lift: '0 12px 28px -12px rgba(21, 23, 40, 0.22), 0 2px 6px -2px rgba(21, 23, 40, 0.06)',
+        overlay: '0 24px 48px -16px rgba(21, 23, 40, 0.35)',
+      },
+      fontSize: {
+        xs: ['0.8125rem', { lineHeight: '1.2rem' }],
+        sm: ['0.90625rem', { lineHeight: '1.4rem' }],
+      },
+      transitionTimingFunction: {
+        out: 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
     },
   },

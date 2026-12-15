@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { AppShell } from '../../components/layout/AppShell.js';
 import { skillsApi } from '../../features/skills/skillsApi.js';
-import { ShieldCheck, Check, X, FileText, ExternalLink, Clock } from 'lucide-react';
+import { Check, X, FileText, ExternalLink, Clock } from 'lucide-react';
 
 export function VerificationQueue() {
   const [verifications, setVerifications] = useState<any[]>([]);
@@ -38,36 +38,14 @@ export function VerificationQueue() {
   };
 
   return (
-    <AppShell title="Admin Verification Queue">
-      <div className="space-y-8">
-        {/* Header Hero Banner */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-white to-teal-50/50 border border-teal-200/60 p-6 sm:p-8 shadow-xs">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-teal-500/10 via-emerald-500/5 to-transparent rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-2.5">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/10 text-teal-800 border border-teal-600/25 shadow-2xs backdrop-blur-sm">
-                <ShieldCheck className="w-3.5 h-3.5 text-teal-600" />
-                <span>C1 Competence Quality Gate</span>
-                <span className="w-1 h-1 rounded-full bg-teal-600" />
-                <span className="text-[11px] text-teal-700 font-medium">Credential & Certificate Audit</span>
-              </div>
-              <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-ink tracking-tight">
-                Teacher Verification Queue
-              </h1>
-              <p className="text-slate-500 text-xs max-w-xl leading-relaxed">
-                Inspect submitted credentials and approve or reject competence claims to unlock Tier 2 teaching privileges and Wilson rating calculations.
-              </p>
-            </div>
-
-            <div className="flex items-center space-x-3 self-start md:self-auto shrink-0">
+    <AppShell title="Admin Verification Queue" actions={
+<div className="flex items-center space-x-3  ">
               <div className="px-4 py-2 bg-white/90 backdrop-blur-sm border border-slate-200/80 rounded-xl text-xs font-semibold text-slate-700 shadow-2xs">
                 Pending Review: <strong className="text-teal-800 font-bold tabular-nums ml-1 text-sm">{verifications.length}</strong>
               </div>
             </div>
-          </div>
-        </div>
-
+}>
+      <div className="space-y-8">
         {/* Verification Items List */}
         {isLoading ? (
           <div className="card-surface py-12 text-center text-xs text-slate">

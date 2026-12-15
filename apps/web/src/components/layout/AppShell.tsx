@@ -1,28 +1,40 @@
-import { ReactNode } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Sidebar } from './Sidebar.js';
 import { TopBar } from './TopBar.js';
 import { NotificationToastContainer } from '../notifications/NotificationToast.js';
+import { pageFor } from './pageMeta.js';
 
 interface AppShellProps {
   children: ReactNode;
   title?: string;
+  /** Page-level actions, shown in the page's colour band. */
+  actions?: ReactNode;
 }
 
-export function AppShell({ children, title }: AppShellProps) {
-  return (
-    <div className="flex h-screen w-full bg-[#f8faf9] text-ink overflow-hidden antialiased">
-      {/* 256px Fixed Sidebar */}
-      <Sidebar />
+export function AppShell({ children, title, actions }: AppShellProps) {
+  const { pathname } = useLocation();
+  const meta = pageFor(pathname);
+  const [navOpen, setNavOpen] = useState(false);
 
-      {/* Main Content Pane */}
-      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto">
-        <TopBar title={title} />
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+  // The page's hue drives every accent token (see styles/accents.css).
+  useEffect(() => {
+    document.documentElement.dataset.page = meta?.key ?? 'dashboard';
+  }, [meta?.key]);
+
+  useEffect(() => setNavOpen(false), [pathname]);
+
+  return (
+    <div className="flex h-screen w-full overflow-hidden bg-paper text-ink antialiased">
+      <Sidebar open={navOpen} onClose={() => setNavOpen(false)} />
+
+      <div className="flex h-screen min-w-0 flex-1 flex-col overflow-y-auto">
+        <TopBar title={title} meta={meta} actions={actions} onMenu={() => setNavOpen(true)} />
+        <main key={pathname} className="page-enter mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           {children}
         </main>
       </div>
 
-      {/* Floating Realtime Toasts */}
       <NotificationToastContainer />
     </div>
   );

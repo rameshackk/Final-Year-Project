@@ -1,43 +1,98 @@
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/bricolage-grotesque';
 @import './tokens.css';
+@import './accents.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  html {
+    scrollbar-color: rgb(var(--a-300)) transparent;
+  }
+
   body {
     background-color: var(--paper);
     color: var(--ink);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
+    caret-color: rgb(var(--a-600));
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    font-variation-settings: 'wdth' 92;
+  }
+
+  ::selection {
+    background: rgb(var(--a-200));
+    color: rgb(var(--a-950));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--a-500));
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--a-200));
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--a-300));
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  input[type='range'] {
+    accent-color: rgb(var(--a-600));
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    accent-color: rgb(var(--a-600));
   }
 }
 
 /* Base button, card, and input components */
 @layer components {
   .btn-primary {
-    @apply bg-exchange hover:bg-exchange-hover text-white px-4 py-2 rounded-xl font-semibold transition-all shadow-sm hover:shadow active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center gap-2 bg-accent-600 hover:bg-accent-700 text-white px-4 py-2 rounded-btn font-semibold transition-[background-color,box-shadow,transform] duration-200 ease-out shadow-sm hover:shadow-lift active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
   }
 
   .btn-secondary {
-    @apply bg-paper-subtle hover:bg-paper-pure text-ink border border-slate-border hover:border-slate-400/40 px-4 py-2 rounded-xl font-semibold transition-all shadow-sm active:scale-[0.98] disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 bg-paper-pure hover:bg-accent-50 text-ink border border-slate-border hover:border-accent-300 px-4 py-2 rounded-btn font-semibold transition-colors shadow-2xs active:scale-[0.98] disabled:opacity-50;
   }
 
   .btn-outline {
-    @apply bg-transparent hover:bg-paper-subtle text-ink border border-slate-border px-3.5 py-1.5 rounded-xl font-medium transition-colors;
+    @apply inline-flex items-center justify-center gap-2 bg-transparent hover:bg-accent-50 text-ink border border-slate-border hover:border-accent-300 px-3.5 py-1.5 rounded-btn font-medium transition-colors;
   }
 
   .btn-ghost {
-    @apply bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800 text-slate hover:text-ink px-3 py-1.5 rounded-xl font-medium transition-colors;
+    @apply inline-flex items-center justify-center gap-2 bg-transparent hover:bg-accent-50 text-slate hover:text-accent-800 px-3 py-1.5 rounded-btn font-medium transition-colors;
   }
 
   .card-surface {
-    @apply bg-paper-pure border border-slate-border rounded-2xl p-6 transition-all shadow-sm;
+    @apply bg-paper-pure border border-slate-border rounded-card p-6 transition-shadow shadow-xs;
   }
 
   .badge {
@@ -45,6 +100,61 @@
   }
 
   .input {
-    @apply bg-paper-pure border border-slate-border rounded-xl px-3 py-2 text-ink placeholder:text-slate focus:outline-none focus:ring-2 focus:ring-exchange/20 focus:border-exchange transition-all;
+    @apply bg-paper-pure border border-slate-border rounded-input px-3 py-2 text-ink placeholder:text-slate-light focus:outline-none focus:ring-4 focus:ring-accent-500/15 focus:border-accent-500 transition-[border-color,box-shadow];
+  }
+
+  /* Page header band: the page's own colour field */
+  .page-band {
+    background-color: rgb(var(--a-50));
+    background-image: radial-gradient(rgb(var(--a-200) / 0.55) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+}
+
+/* One authored motion: content settles in as the page's colour takes over. */
+@keyframes page-settle {
+  from {
+    opacity: 0.4;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-enter {
+  animation: page-settle 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.page-band {
+  transition: background-color 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Sign-in demo: the credit coin travels across, then back. */
+@keyframes coin-trade {
+  0%, 10% { transform: translate(-18px, -22px); }
+  25% { transform: translate(0, -30px) rotate(90deg); }
+  40%, 50% { transform: translate(18px, -22px) rotate(180deg); }
+  60%, 65% { transform: translate(18px, 22px) rotate(180deg); }
+  80% { transform: translate(0, 30px) rotate(270deg); }
+  90% { transform: translate(-18px, 22px) rotate(360deg); }
+  100% { transform: translate(-18px, -22px) rotate(360deg); }
+}
+.swap-coin {
+  animation: coin-trade 5.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes card-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.swap-card {
+  animation: card-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

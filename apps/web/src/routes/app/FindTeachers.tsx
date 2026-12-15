@@ -24,7 +24,7 @@ const FILTER_LABELS: Record<string, string> = {
 const LEVELS = ['Complete beginner', 'Beginner', 'Intermediate', 'Advanced', 'Expert'];
 
 /**
- * Paper §5.3-§5.6: skill discovery plus the hybrid matching pipeline
+ * Paper -: skill discovery plus the hybrid matching pipeline
  * (semantic candidates -> rule-based filters -> weighted score -> fairness re-rank).
  */
 export function FindTeachers() {
@@ -69,10 +69,7 @@ export function FindTeachers() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
             <div>
               <h1 className="font-display font-extrabold text-xl text-ink tracking-tight">What do you want to learn?</h1>
-              <p className="text-xs text-slate mt-1 max-w-2xl">
-                Describe it in your own words. Matching compares meaning, not exact keywords, then keeps only teachers you can actually
-                book (level, credits, availability) and makes sure new teachers get a fair share of visibility.
-              </p>
+              <p className="text-sm text-slate mt-1 max-w-2xl">Plain words work best, like you would ask a friend.</p>
             </div>
             <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl self-start">
               {(['match', 'browse'] as const).map((t) => (
@@ -191,7 +188,7 @@ export function FindTeachers() {
             )}
 
             {!params ? (
-              <EmptyState />
+              <EmptyState onPick={(text) => { setQ(text); runMatch(undefined, { q: text }); }} />
             ) : match.isLoading ? (
               <div className="card-surface text-center text-xs text-slate py-12">Running the matching pipeline...</div>
             ) : match.isError ? (
@@ -273,20 +270,52 @@ function Banner({ tone, children }: { tone: 'rose' | 'amber'; children: React.Re
   );
 }
 
-function EmptyState() {
+const EXAMPLES = [
+  'I want to play songs on an acoustic guitar',
+  'Help me crack DSA questions for placements',
+  'Speak English confidently in interviews',
+  'Build a REST API in Python',
+  'Make posters for our college fest',
+];
+
+function EmptyState({ onPick }: { onPick: (text: string) => void }) {
+  const steps = [
+    { icon: Sparkles, title: 'Matched by meaning', text: 'Your words are compared with every verified listing.' },
+    { icon: Filter, title: 'Filtered to bookable', text: 'Right level, enough credits, a shared free slot.' },
+    { icon: Scale, title: 'Fair to newcomers', text: 'Busy teachers are nudged down so new ones get seen.' },
+  ];
   return (
-    <div className="card-surface grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-      {[
-        { icon: Sparkles, title: '1. Semantic candidates', text: 'Your description and every listing are embedded and compared by meaning.' },
-        { icon: Filter, title: '2. Rule-based filters', text: 'Level, credit balance, shared availability, trust threshold and collusion caps.' },
-        { icon: Scale, title: '3. Fair re-ranking', text: 'Busy, highly exposed teachers are gently discounted so new teachers get seen.' },
-      ].map(({ icon: Icon, title, text }) => (
-        <div key={title} className="p-4 rounded-xl bg-paper-subtle border border-slate-border space-y-1.5">
-          <Icon className="w-4 h-4 text-teal-700" />
-          <div className="font-bold text-ink">{title}</div>
-          <p className="text-slate">{text}</p>
+    <div className="space-y-6">
+      <div>
+        <h2 className="font-display text-lg font-bold text-ink">Not sure what to type? Try one of these</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {EXAMPLES.map((ex) => (
+            <button
+              key={ex}
+              type="button"
+              onClick={() => onPick(ex)}
+              className="rounded-full border border-accent-200 bg-white px-4 py-2 text-sm text-accent-900 shadow-2xs transition-colors hover:border-accent-400 hover:bg-accent-50"
+            >
+              {ex}
+            </button>
+          ))}
         </div>
-      ))}
+      </div>
+      <ol className="grid gap-px overflow-hidden rounded-card border border-slate-border bg-slate-border md:grid-cols-3">
+        {steps.map(({ icon: Icon, title, text }, i) => (
+          <li key={title} className="flex gap-3 bg-paper-pure p-4">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent-100 text-accent-700">
+              <Icon className="h-4 w-4" />
+            </span>
+            <span>
+              <span className="block text-sm font-semibold text-ink">
+                <span className="tabular-nums text-accent-600">{i + 1}.</span> {title}
+              </span>
+              <span className="mt-0.5 block text-[13px] text-slate">{text}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

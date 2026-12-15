@@ -1,24 +1,21 @@
 :root {
-  --ink: #111915;
-  --ink-muted: #2d3e37;
-  --paper: #f8faf9;
+  --ink: #151728;
+  --ink-muted: #2e3148;
+  --paper: #f5f6fa;
   --paper-card: #ffffff;
-  --paper-subtle: #f0f4f2;
-  --slate: #55655f;
-  --slate-light: #7c8e88;
-  --slate-border: rgba(92, 107, 101, 0.18);
-  --exchange: #1e6f5c;
-  --exchange-hover: #165647;
-  --exchange-light: #e6f2ee;
-  --credit: #c9862b;
-  --credit-hover: #a96e20;
-  --credit-light: #fbf3e8;
-  --alert: #a6382e;
-  --alert-hover: #872c24;
-  --alert-light: #fcebea;
+  --paper-subtle: #eceef5;
+  --slate: #5a5f78;
+  --slate-light: #8a8fa8;
+  --slate-border: rgba(40, 46, 90, 0.12);
+  --credit: #d97706;
+  --credit-hover: #b45309;
+  --credit-light: #fff4e0;
+  --alert: #c2283a;
+  --alert-hover: #a11f2f;
+  --alert-light: #fdecee;
 
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --font-body: 'Figtree Variable', system-ui, -apple-system, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Figtree Variable', system-ui, sans-serif;
 }
 
 /* Enforce tabular numerals across all numerical readouts */
@@ -28,5 +25,5 @@
 .trust-metric,
 .time-slot {
   font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum";
+  font-feature-settings: 'tnum';
 }

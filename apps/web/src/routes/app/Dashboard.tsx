@@ -6,12 +6,10 @@ import { SkillCard } from '../../components/skills/SkillCard.js';
 import { SkillForm } from '../../components/skills/SkillForm.js';
 import {
   ShieldCheck,
-  Sparkles,
   BookOpen,
   Plus,
   Clock,
   AlertTriangle,
-  Award,
   Zap,
   CheckCircle2,
   TrendingUp,
@@ -37,43 +35,8 @@ export function Dashboard() {
   const unverifiedOffers = offers.filter((o) => !o.isVerified);
 
   return (
-    <AppShell title="Dashboard & Competence Overview">
-      <div className="space-y-8">
-        {/* Hero Welcome Banner */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-white to-teal-50/60 border border-slate-200/80 p-6 sm:p-8 shadow-xs">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-teal-500/10 via-emerald-500/5 to-transparent rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-          <div className="absolute bottom-0 left-1/3 w-64 h-64 bg-amber-500/5 rounded-full blur-2xl pointer-events-none" />
-
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-2.5">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/10 text-teal-800 border border-teal-600/25 shadow-2xs backdrop-blur-sm">
-                <Sparkles className="w-3.5 h-3.5 text-amber-500 fill-amber-500/30" />
-                <span>Verified Peer Knowledge Exchange</span>
-                <span className="w-1 h-1 rounded-full bg-teal-600" />
-                <span className="text-[11px] text-teal-700 font-medium">C2 Bayesian Engine</span>
-              </div>
-
-              <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-ink tracking-tight">
-                Welcome back, <span className="bg-gradient-to-r from-ink via-slate-800 to-teal-900 bg-clip-text text-transparent">{user?.name}</span>
-              </h1>
-
-              <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate pt-0.5">
-                <span className="flex items-center space-x-1.5 font-medium bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-xl border border-slate-200/80 shadow-2xs text-slate-700">
-                  <Award className="w-4 h-4 text-teal-600" />
-                  <span>Verification Tier: <strong className="text-teal-900 font-bold ml-1">Tier {user?.verificationTier ?? 0}</strong></span>
-                </span>
-                <span className="flex items-center space-x-1.5 font-medium bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-xl border border-slate-200/80 shadow-2xs text-slate-700">
-                  <ShieldCheck className="w-4 h-4 text-teal-600" />
-                  <span>Trust Score: <strong className="text-teal-700 font-bold tabular-nums ml-1">{user?.trustScore?.toFixed(1) ?? '0'} / 100</strong></span>
-                </span>
-                <span className="flex items-center space-x-1.5 font-medium bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-500/20 text-emerald-800">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-[11px] font-semibold">Account Active</span>
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center space-x-3 self-start md:self-auto shrink-0">
+    <AppShell title="Dashboard & Competence Overview" actions={
+<div className="flex items-center space-x-3  ">
               <button
                 onClick={() => setIsSkillFormOpen(true)}
                 className="btn-primary text-xs flex items-center space-x-2 py-2.5 px-4.5 shadow-sm hover:shadow-md hover:scale-[1.02] transition-all"
@@ -81,23 +44,15 @@ export function Dashboard() {
                 <Plus className="w-4 h-4" />
                 <span>Offer New Skill</span>
               </button>
-              <Link
-                to="/wallet"
-                className="btn-secondary text-xs flex items-center space-x-2 py-2.5 px-4.5 bg-white hover:bg-amber-50/50 hover:border-amber-500/40 hover:scale-[1.02] transition-all shadow-2xs"
-              >
-                <Zap className="w-4 h-4 text-credit fill-amber-500/20" />
-                <span className="tabular-nums font-bold text-credit">{user?.creditBalance ?? 0} Credits</span>
-              </Link>
             </div>
-          </div>
-        </div>
-
+}>
+      <div className="space-y-8">
         {/* 3 Metric Summary Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
           {/* Wilson Trust Score Card */}
           <div className="card-surface relative overflow-hidden group hover:border-teal-500/50 hover:shadow-xs transition-all">
             <div className="flex items-center justify-between text-xs text-slate mb-3.5">
-              <span className="font-bold uppercase tracking-wider text-[10px] text-slate-500">Wilson Trust Metric</span>
+              <span className="font-bold  text-[12.5px] text-slate-500">Wilson Trust Metric</span>
               <div className="w-8 h-8 rounded-xl bg-teal-500/10 flex items-center justify-center text-teal-700 border border-teal-600/20 group-hover:scale-105 transition-transform">
                 <ShieldCheck className="w-4 h-4 text-teal-600" />
               </div>
@@ -117,7 +72,7 @@ export function Dashboard() {
           {/* Available Credits Card */}
           <div className="card-surface relative overflow-hidden group hover:border-amber-500/50 hover:shadow-xs transition-all">
             <div className="flex items-center justify-between text-xs text-slate mb-3.5">
-              <span className="font-bold uppercase tracking-wider text-[10px] text-slate-500">Available Credits</span>
+              <span className="font-bold  text-[12.5px] text-slate-500">Available Credits</span>
               <div className="w-8 h-8 rounded-xl bg-amber-500/10 flex items-center justify-center text-credit border border-amber-500/25 group-hover:scale-105 transition-transform">
                 <Zap className="w-4 h-4 text-credit fill-amber-500/20" />
               </div>
@@ -137,7 +92,7 @@ export function Dashboard() {
           {/* Active Offers Card */}
           <div className="card-surface relative overflow-hidden group hover:border-teal-500/50 hover:shadow-xs transition-all">
             <div className="flex items-center justify-between text-xs text-slate mb-3.5">
-              <span className="font-bold uppercase tracking-wider text-[10px] text-slate-500">Active Skill Listings</span>
+              <span className="font-bold  text-[12.5px] text-slate-500">Active Skill Listings</span>
               <div className="w-8 h-8 rounded-xl bg-teal-500/10 flex items-center justify-center text-teal-700 border border-teal-600/20 group-hover:scale-105 transition-transform">
                 <BookOpen className="w-4 h-4 text-teal-700" />
               </div>

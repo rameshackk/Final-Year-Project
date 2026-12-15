@@ -17,14 +17,12 @@ import {
   Calendar,
   FileText,
   User,
-  ShieldCheck,
   ChevronRight,
   BookOpen,
   Bot,
   Copy,
   Check,
   RefreshCw,
-  Zap,
   ArrowRight,
   Flame,
   Layers,
@@ -72,7 +70,7 @@ export function DoubtCenter() {
 
   // Scroll to bottom when messages update
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (messages.length > 1) chatEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, [messages, isAsking]);
 
   // Teacher Reply Map
@@ -119,11 +117,11 @@ export function DoubtCenter() {
         isEscalated: response?.isEscalated || false,
         status: doubt?.status,
         suggestedActions: response?.suggestedActions || (response as any)?.suggested_actions || [
-          '💡 Explain with an analogy',
-          '🛠️ Show production code example',
-          '⚠️ Reveal edge cases & pitfalls',
-          '📝 Give me a practice challenge',
-          '👨‍🏫 Ask my Human Teacher',
+          'Explain with an analogy',
+          'Show production code example',
+          'Reveal edge cases & pitfalls',
+          'Give me a practice challenge',
+          'Ask my Human Teacher',
         ],
         followUpQuestion: response?.followUpQuestion || (response as any)?.follow_up_question,
       };
@@ -195,11 +193,11 @@ export function DoubtCenter() {
         confidence: doubt.aiConfidence || 0.9,
         status: doubt.status,
         suggestedActions: [
-          '💡 Explain with an analogy',
-          '🛠️ Show production code example',
-          '⚠️ Reveal edge cases & pitfalls',
-          '📝 Give me a practice challenge',
-          '👨‍🏫 Ask my Human Teacher',
+          'Explain with an analogy',
+          'Show production code example',
+          'Reveal edge cases & pitfalls',
+          'Give me a practice challenge',
+          'Ask my Human Teacher',
         ],
       },
     ]);
@@ -208,40 +206,6 @@ export function DoubtCenter() {
   return (
     <AppShell title="AI Doubt Center">
       <div className="space-y-6">
-        {/* Hero Header Card */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-paper-pure to-teal-50/30 dark:from-slate-900 dark:via-slate-900 dark:to-teal-950/20 border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-teal-500/5 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-          
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex items-center space-x-4">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-teal-700 to-teal-500 text-white flex items-center justify-center shadow-md shadow-teal-700/20 shrink-0">
-                <Sparkles className="w-6 h-6 animate-pulse" />
-              </div>
-              <div className="space-y-1">
-                <div className="flex items-center space-x-2.5">
-                  <h2 className="font-display font-bold text-xl text-ink tracking-tight">
-                    AI Pedagogical Doubt Center
-                  </h2>
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300 border border-teal-600/30">
-                    <Zap className="w-3 h-3 mr-1 text-amber-500" />
-                    Claude AI Tutor
-                  </span>
-                </div>
-                <p className="text-xs text-slate max-w-2xl leading-relaxed">
-                  Deep pedagogical breakdowns, production-grade code examples, intuitive real-world analogies, and seamless one-click escalation to your human session teacher.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center space-x-3 self-start md:self-auto shrink-0">
-              <div className="flex items-center space-x-2 text-xs font-semibold text-teal-800 dark:text-teal-300 bg-teal-500/10 px-3.5 py-2 rounded-xl border border-teal-500/20 shadow-xs">
-                <ShieldCheck className="w-4 h-4 text-teal-600" />
-                <span>Rate-Limited Guardrail Active</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* Tab Navigation Controls */}
         <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-3">
           <div className="inline-flex p-1 bg-slate-200/50 dark:bg-slate-800/50 rounded-xl space-x-1 text-xs">
@@ -337,10 +301,10 @@ export function DoubtCenter() {
                   </label>
                   <div className="space-y-1.5 text-xs">
                     {[
-                      { id: 'chat', label: '💡 Deep Pedagogical Breakdown', desc: 'Concept + Code + Analogy' },
-                      { id: 'analogy', label: '🌟 Intuitive Metaphor & ELI5', desc: 'Simple real-world models' },
-                      { id: 'practice', label: '📝 Practice Problem & Quiz', desc: 'Interactive skill check' },
-                      { id: 'pitfalls', label: '⚠️ Edge Cases & Pitfalls', desc: 'Bug prevention' },
+                      { id: 'chat', label: 'Deep Pedagogical Breakdown', desc: 'Concept + Code + Analogy' },
+                      { id: 'analogy', label: 'Intuitive Metaphor & ELI5', desc: 'Simple real-world models' },
+                      { id: 'practice', label: 'Practice Problem & Quiz', desc: 'Interactive skill check' },
+                      { id: 'pitfalls', label: 'Edge Cases & Pitfalls', desc: 'Bug prevention' },
                     ].map((m) => (
                       <button
                         key={m.id}
@@ -436,10 +400,10 @@ export function DoubtCenter() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3 w-full">
                       {[
-                        { title: '💡 Explain with an Analogy', text: `Explain how ${currentSkill?.name || 'this topic'} works in simple terms with an analogy.` },
-                        { title: '🛠️ Production Code', text: `Show me an end-to-end production TypeScript/Python pattern in ${currentSkill?.name || 'this topic'}.` },
-                        { title: '⚠️ Common Bugs & Pitfalls', text: `What are the top 3 mistakes engineers make when using ${currentSkill?.name || 'this topic'}?` },
-                        { title: '🧠 Practice Knowledge Quiz', text: `Give me a conceptual practice challenge to test my understanding.` },
+                        { title: 'Explain with an Analogy', text: `Explain how ${currentSkill?.name || 'this topic'} works in simple terms with an analogy.` },
+                        { title: 'Production Code', text: `Show me an end-to-end production TypeScript/Python pattern in ${currentSkill?.name || 'this topic'}.` },
+                        { title: 'Common Bugs & Pitfalls', text: `What are the top 3 mistakes engineers make when using ${currentSkill?.name || 'this topic'}?` },
+                        { title: 'Practice Knowledge Quiz', text: `Give me a conceptual practice challenge to test my understanding.` },
                       ].map((item, i) => (
                         <button
                           key={i}
@@ -507,7 +471,7 @@ export function DoubtCenter() {
                               {/* Suggested Prompt Chips */}
                               {msg.suggestedActions && msg.suggestedActions.length > 0 && (
                                 <div className="space-y-2">
-                                  <div className="text-[10px] font-bold text-slate uppercase tracking-wider flex items-center space-x-1">
+                                  <div className="text-[12.5px] font-bold text-slate  flex items-center space-x-1">
                                     <Sparkles className="w-3 h-3 text-teal-600" />
                                     <span>Interactive Follow-Ups:</span>
                                   </div>

@@ -123,35 +123,8 @@ export function SessionsView() {
   };
 
   return (
-    <AppShell title="Live Sessions & Escrow Workspace">
-      <div className="space-y-7 max-w-6xl">
-        {actionError && (
-          <div role="alert" className="flex items-start justify-between gap-3 p-3.5 rounded-xl border border-rose-200 bg-rose-50 text-xs text-rose-800">
-            <span>{actionError}</span>
-            <button onClick={clearActionError} className="font-semibold hover:underline shrink-0">Dismiss</button>
-          </div>
-        )}
-
-        {/* Header Hero Banner */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-white to-teal-50/50 border border-slate-200/80 p-6 sm:p-7 shadow-xs">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
-            <div className="space-y-2">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/10 text-teal-800 border border-teal-600/25 shadow-2xs">
-                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                <span>§5.4 Escrow State Machine & Live Learning</span>
-              </div>
-              <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-ink tracking-tight">
-                Peer Learning Sessions
-              </h1>
-              <p className="text-xs text-slate-500 max-w-xl leading-relaxed">
-                Live knowledge exchange sessions with automated smart escrow locking, 48-hour auto-release, and Wilson rating updates.
-              </p>
-            </div>
-
-            {/* Role Filter Tabs */}
-            <div className="flex items-center space-x-1.5 p-1.5 bg-slate-100/80 rounded-xl border border-slate-200/80 shadow-2xs self-start md:self-auto">
+    <AppShell title="Live Sessions & Escrow Workspace" actions={
+<div className="flex items-center space-x-1.5 p-1.5 bg-slate-100/80 rounded-xl border border-slate-200/80 shadow-2xs ">
               <button
                 onClick={() => setRoleFilter('all')}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
@@ -183,8 +156,14 @@ export function SessionsView() {
                 Learning
               </button>
             </div>
+}>
+      <div className="space-y-7 max-w-6xl">
+        {actionError && (
+          <div role="alert" className="flex items-start justify-between gap-3 p-3.5 rounded-xl border border-rose-200 bg-rose-50 text-xs text-rose-800">
+            <span>{actionError}</span>
+            <button onClick={clearActionError} className="font-semibold hover:underline shrink-0">Dismiss</button>
           </div>
-        </div>
+        )}
 
         {/* Sessions List */}
         {isLoading ? (
@@ -442,7 +421,7 @@ export function SessionsView() {
 
               {activeModal.type === 'cancel' && (
                 <div className="p-3 bg-amber-50 rounded border border-amber-200 text-xs text-amber-900 space-y-1">
-                  <p className="font-semibold">Cancellation Policy (§5.4):</p>
+                  <p className="font-semibold">Cancellation Policy:</p>
                   <p>• Cancel &gt;24h prior: 100% full refund to learner.</p>
                   <p>• Cancel &lt;24h prior: 25% penalty charged to the canceller.</p>
                 </div>

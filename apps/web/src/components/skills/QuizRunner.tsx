@@ -79,7 +79,7 @@ export function QuizRunner({ skillId, skillName, isOpen, onClose, onPassed }: Qu
           {skillName} Competence Evaluation
         </h2>
         <p className="text-xs text-slate mt-0.5 mb-5">
-          Pass with $\ge 70\%$ to achieve Tier 3 status and activate your skill listings.
+          Pass with ≥ 70% to achieve Tier 3 status and activate your skill listings.
         </p>
 
         {isLoading ? (

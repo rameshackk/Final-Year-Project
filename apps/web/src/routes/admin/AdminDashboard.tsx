@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AppShell } from '../../components/layout/AppShell.js';
 import { useAdmin } from '../../features/admin/useAdmin.js';
 import { ReviewStatus } from '@skillswap/shared-types';
-import { ShieldCheck, AlertOctagon, Scale, FileCheck2, Activity } from 'lucide-react';
+import { AlertOctagon, Scale, FileCheck2, Activity } from 'lucide-react';
 
 type AdminTab = 'analytics' | 'fraud' | 'disputes' | 'verifications';
 
@@ -32,30 +32,8 @@ export function AdminDashboard({ initialTab = 'analytics' }: { initialTab?: Admi
   const fraudFlags = fraudFlagsQuery.data || [];
 
   return (
-    <AppShell title="Admin Command Center">
-      <div className="space-y-8">
-        {/* Header Command Banner */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-white to-rose-50/40 border border-slate-200/80 p-6 sm:p-8 shadow-xs">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-rose-500/10 via-amber-500/5 to-transparent rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-2.5">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-900 border border-rose-500/25 shadow-2xs backdrop-blur-sm">
-                <ShieldCheck className="w-3.5 h-3.5 text-rose-600" />
-                <span>Supervision & Trust Governance</span>
-                <span className="w-1 h-1 rounded-full bg-rose-600" />
-                <span className="text-[11px] text-rose-700 font-medium">Platform Administration Authority</span>
-              </div>
-              <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-ink tracking-tight">
-                Supervisory Command & Governance
-              </h1>
-              <p className="text-xs text-slate-500 max-w-xl leading-relaxed">
-                Automated collusion detection, escrow dispute arbitration desk, fraud radar scans, and Tier 2/3 competence credential audits.
-              </p>
-            </div>
-
-            {/* Fast Navigation Tabs */}
-            <div className="flex flex-wrap items-center gap-1.5 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80 shadow-2xs self-start lg:self-auto">
+    <AppShell title="Admin Command Center" actions={
+<div className="flex flex-wrap items-center gap-1.5 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80 shadow-2xs self-start lg:self-auto">
               <button
                 onClick={() => setActiveTab('analytics')}
                 className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center space-x-1.5 ${
@@ -116,16 +94,15 @@ export function AdminDashboard({ initialTab = 'analytics' }: { initialTab?: Admi
                 ) : null}
               </button>
             </div>
-          </div>
-        </div>
-
+}>
+      <div className="space-y-8">
         {/* TAB 1: OVERVIEW & ANALYTICS */}
         {activeTab === 'analytics' && (
           <div className="space-y-6">
             {/* KPI Cards Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="card-surface p-4 space-y-1">
-                <span className="text-[11px] font-medium text-slate uppercase tracking-wider">Total Users</span>
+                <span className="text-[12.5px] font-medium text-slate ">Total Users</span>
                 <div className="flex items-baseline justify-between">
                   <span className="text-2xl font-bold font-mono text-ink">
                     {analytics?.users?.total ?? '—'}
@@ -144,7 +121,7 @@ export function AdminDashboard({ initialTab = 'analytics' }: { initialTab?: Admi
               </div>
 
               <div className="card-surface p-4 space-y-1">
-                <span className="text-[11px] font-medium text-slate uppercase tracking-wider">Session Volume</span>
+                <span className="text-[12.5px] font-medium text-slate ">Session Volume</span>
                 <div className="flex items-baseline justify-between">
                   <span className="text-2xl font-bold font-mono text-ink">
                     {analytics?.sessions?.total ?? '—'}
@@ -160,7 +137,7 @@ export function AdminDashboard({ initialTab = 'analytics' }: { initialTab?: Admi
               </div>
 
               <div className="card-surface p-4 space-y-1">
-                <span className="text-[11px] font-medium text-slate uppercase tracking-wider">Credits in Circulation</span>
+                <span className="text-[12.5px] font-medium text-slate ">Credits in Circulation</span>
                 <div className="flex items-baseline justify-between">
                   <span className="text-2xl font-bold font-mono text-amber-500">
                     {analytics?.economy?.totalCreditsInCirculation ?? '—'} ₡
@@ -176,7 +153,7 @@ export function AdminDashboard({ initialTab = 'analytics' }: { initialTab?: Admi
               </div>
 
               <div className="card-surface p-4 space-y-1">
-                <span className="text-[11px] font-medium text-slate uppercase tracking-wider">Pending Action Queues</span>
+                <span className="text-[12.5px] font-medium text-slate ">Pending Action Queues</span>
                 <div className="flex items-baseline justify-between">
                   <span className="text-2xl font-bold font-mono text-crimson">
                     {(analytics?.queues?.pendingVerifications ?? 0) +
@@ -193,10 +170,10 @@ export function AdminDashboard({ initialTab = 'analytics' }: { initialTab?: Admi
               </div>
             </div>
 
-            {/* Exposure fairness (paper §5.4) */}
+            {/* Exposure fairness (paper ) */}
             {(analytics as any)?.fairness && (
               <div className="card-surface p-5 space-y-3">
-                <h3 className="text-sm font-semibold text-ink">Match Exposure Fairness (§5.4, last {(analytics as any).fairness.windowDays} days)</h3>
+                <h3 className="text-sm font-semibold text-ink">Exposure fairness (last {(analytics as any).fairness.windowDays} days)</h3>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                   <div className="p-3 bg-surface-muted rounded-xl border border-border">
                     <div className="text-slate">Exposure Gini</div>
@@ -224,7 +201,7 @@ export function AdminDashboard({ initialTab = 'analytics' }: { initialTab?: Admi
 
             {/* User Tier Breakdown */}
             <div className="card-surface p-5 space-y-4">
-              <h3 className="text-sm font-semibold text-ink">Competence Tier Breakdown (§5.1 Gate)</h3>
+              <h3 className="text-sm font-semibold text-ink">Competence Tier Breakdown (Gate)</h3>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="p-3 bg-surface-muted rounded-xl border border-border">
                   <div className="text-[11px] text-slate">Tier 0 (Unverified)</div>
@@ -265,7 +242,7 @@ export function AdminDashboard({ initialTab = 'analytics' }: { initialTab?: Admi
           <div className="space-y-6">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-sm font-semibold text-ink">Collusion & Sybil Detection Radar (§5.5)</h2>
+                <h2 className="text-sm font-semibold text-ink">Collusion & Sybil Detection Radar</h2>
                 <p className="text-xs text-slate">
                   Graph analysis for reciprocity loops, pair concentration, velocity spikes, and rating anomalies
                 </p>
@@ -296,7 +273,7 @@ export function AdminDashboard({ initialTab = 'analytics' }: { initialTab?: Admi
                   >
                     <div className="space-y-1.5 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-crimson/10 text-crimson">
+                        <span className="px-2 py-0.5 rounded text-[12.5px] font-bold  bg-crimson/10 text-crimson">
                           {flag.kind}
                         </span>
                         <span className="text-xs font-semibold text-ink">
@@ -374,7 +351,7 @@ export function AdminDashboard({ initialTab = 'analytics' }: { initialTab?: Admi
         {activeTab === 'disputes' && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-sm font-semibold text-ink">Escrow Dispute Resolution Desk (§5.4)</h2>
+              <h2 className="text-sm font-semibold text-ink">Escrow Dispute Resolution Desk</h2>
               <p className="text-xs text-slate">
                 Arbitrate disputed learning sessions with one-click escrow release or learner refund
               </p>
@@ -483,7 +460,7 @@ export function AdminDashboard({ initialTab = 'analytics' }: { initialTab?: Admi
         {activeTab === 'verifications' && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-sm font-semibold text-ink">Tier 2/3 Credential Verification Queue (§5.1)</h2>
+              <h2 className="text-sm font-semibold text-ink">Tier 2/3 Credential Verification Queue</h2>
               <p className="text-xs text-slate">
                 Review submitted certifications and portfolio proofs to elevate users to Tier 2 (Skill Listing Eligible)
               </p>

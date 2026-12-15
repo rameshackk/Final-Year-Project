@@ -1,171 +1,159 @@
 import { NavLink } from 'react-router-dom';
-import {
-  Compass,
-  CalendarCheck,
-  CreditCard,
-  ShieldCheck,
-  HelpCircle,
-  Settings,
-  LogOut,
-  ShieldAlert,
-  Sparkles,
-  Zap,
-  Award,
-  Search,
-} from 'lucide-react';
+import { LogOut, X } from 'lucide-react';
 import { useAuth } from '../../features/auth/useAuth.js';
 import { cn } from '../../lib/cn.js';
 import { Role } from '@skillswap/shared-types';
+import { BrandMark } from './BrandMark.js';
+import { PAGES, type PageMeta } from './pageMeta.js';
 
-export function Sidebar() {
+interface NavItem {
+  to: string;
+  label: string;
+  meta: PageMeta;
+  badge?: string;
+  end?: boolean;
+}
+
+const learnItems: NavItem[] = [
+  { to: '/match', label: 'Find a teacher', meta: PAGES['/match'] },
+  { to: '/sessions', label: 'Sessions', meta: PAGES['/sessions'] },
+  { to: '/doubts', label: 'Doubt center', meta: PAGES['/doubts'], badge: 'AI' },
+];
+
+const teachItems: NavItem[] = [
+  { to: '/dashboard', label: 'Your skills', meta: PAGES['/dashboard'] },
+  { to: '/trust', label: 'Trust & verification', meta: PAGES['/trust'] },
+  { to: '/wallet', label: 'Credit wallet', meta: PAGES['/wallet'] },
+];
+
+const adminItems: NavItem[] = [
+  { to: '/admin', label: 'Admin console', meta: PAGES['/admin'], end: true },
+  { to: '/admin/verifications', label: 'Verification queue', meta: PAGES['/admin/verifications'] },
+  { to: '/admin/disputes', label: 'Disputes', meta: PAGES['/admin/disputes'] },
+];
+
+function RailLink({ item, onNavigate }: { item: NavItem; onNavigate?: () => void }) {
+  const Icon = item.meta.icon;
+  return (
+    <NavLink
+      to={item.to}
+      end={item.end}
+      onClick={onNavigate}
+      style={{ ['--swatch' as string]: item.meta.swatch }}
+      className={({ isActive }) =>
+        cn(
+          'group flex items-center gap-3 rounded-xl px-2.5 py-2 text-[13.5px] font-medium transition-colors duration-150',
+          isActive ? 'bg-white/[0.09] text-white' : 'text-white/60 hover:bg-white/[0.05] hover:text-white',
+        )
+      }
+    >
+      {({ isActive }) => (
+        <>
+          <span
+            className={cn(
+              'grid h-7 w-7 shrink-0 place-items-center rounded-lg transition-colors duration-150',
+              isActive ? 'text-rail' : 'text-[var(--swatch)]',
+            )}
+            style={{
+              backgroundColor: isActive ? 'var(--swatch)' : 'color-mix(in srgb, var(--swatch) 16%, transparent)',
+            }}
+          >
+            <Icon className="h-[15px] w-[15px]" strokeWidth={2.2} />
+          </span>
+          <span className="flex-1 truncate">{item.label}</span>
+          {item.badge && (
+            <span className="rounded-md px-1.5 py-px text-[10px] font-bold text-rail" style={{ backgroundColor: 'var(--swatch)' }}>
+              {item.badge}
+            </span>
+          )}
+        </>
+      )}
+    </NavLink>
+  );
+}
+
+function Group({ label, items, onNavigate }: { label: string; items: NavItem[]; onNavigate?: () => void }) {
+  return (
+    <div className="space-y-0.5">
+      <h3 className="px-2.5 pb-1.5 pt-1 font-sans text-[12px] font-semibold tracking-normal text-white/35">{label}</h3>
+      {items.map((item) => (
+        <RailLink key={item.to} item={item} onNavigate={onNavigate} />
+      ))}
+    </div>
+  );
+}
+
+interface SidebarProps {
+  open?: boolean;
+  onClose?: () => void;
+}
+
+export function Sidebar({ open = false, onClose }: SidebarProps) {
   const { user, logout } = useAuth();
   const isAdmin = user?.role === Role.ADMIN;
 
-  const navItems = [
-    { to: '/match', label: 'Find Teachers', icon: Search },
-    { to: '/dashboard', label: 'My Skills & Dashboard', icon: Compass },
-    { to: '/sessions', label: 'My Sessions', icon: CalendarCheck },
-    { to: '/wallet', label: 'Credit Wallet', icon: CreditCard, highlightCredit: true },
-    { to: '/trust', label: 'Trust & Verification', icon: ShieldCheck },
-    { to: '/doubts', label: 'AI Doubt Center', icon: HelpCircle, badge: 'AI' },
-  ];
-
-  const adminItems = [
-    { to: '/admin', label: 'Admin Console', icon: ShieldAlert },
-    { to: '/admin/verifications', label: 'Verification Queue', icon: ShieldCheck },
-    { to: '/admin/disputes', label: 'Dispute Arbitration', icon: Sparkles },
-  ];
-
   return (
-    <aside className="w-[256px] h-screen bg-white border-r border-slate-200/80 flex flex-col justify-between shrink-0 select-none shadow-2xs z-20">
-      {/* Brand & Top Info */}
-      <div className="flex flex-col flex-1 overflow-y-auto">
-        {/* Brand Header */}
-        <div className="p-5 border-b border-slate-100 flex items-center space-x-3 bg-gradient-to-r from-white via-white to-teal-50/20">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-teal-800 to-teal-600 flex items-center justify-center text-white font-bold text-base shadow-sm shadow-teal-700/20">
-            S
+    <>
+      {/* Scrim for the mobile drawer */}
+      <div
+        onClick={onClose}
+        className={cn(
+          'fixed inset-0 z-40 bg-rail/50 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden',
+          open ? 'opacity-100' : 'pointer-events-none opacity-0',
+        )}
+      />
+      <aside
+        className={cn(
+          'fixed inset-y-0 left-0 z-50 flex w-[260px] shrink-0 select-none flex-col bg-rail text-white transition-transform duration-300 ease-out lg:static lg:translate-x-0',
+          open ? 'translate-x-0 shadow-overlay' : '-translate-x-full',
+        )}
+      >
+        <div className="flex items-center gap-3 px-5 pb-5 pt-6">
+          <BrandMark />
+          <div className="min-w-0 flex-1">
+            <div className="font-display text-[19px] font-bold leading-none tracking-tight">SkillSwap</div>
+            <div className="mt-1 text-[12px] text-white/45">Teach one hour, learn one hour</div>
           </div>
-          <div>
-            <div className="font-display font-bold text-base text-ink tracking-tight flex items-center space-x-1.5">
-              <span>SkillSwap</span>
-            </div>
-            <div className="text-[10px] font-semibold text-teal-700 uppercase tracking-wider">
-              Trust & Credit Exchange
-            </div>
-          </div>
+          <button onClick={onClose} className="rounded-lg p-1.5 text-white/60 hover:bg-white/10 lg:hidden" aria-label="Close menu">
+            <X className="h-5 w-5" />
+          </button>
         </div>
 
-        {/* User Balance & Trust Snapshot Card */}
+        <nav className="flex-1 space-y-5 overflow-y-auto px-3 pb-4 [scrollbar-color:rgba(255,255,255,0.15)_transparent]">
+          <Group label="Learn" items={learnItems} onNavigate={onClose} />
+          <Group label="Teach" items={teachItems} onNavigate={onClose} />
+          {isAdmin && <Group label="Admin" items={adminItems} onNavigate={onClose} />}
+        </nav>
+
         {user && (
-          <div className="mx-3.5 mt-4 p-3.5 bg-gradient-to-br from-paper-subtle to-white border border-slate-200/80 rounded-2xl shadow-2xs space-y-2">
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-600 font-medium text-[11px] flex items-center space-x-1">
-                <Zap className="w-3 h-3 text-credit" />
-                <span>Ledger Balance</span>
+          <div className="border-t border-rail-line p-3">
+            <NavLink
+              to="/settings"
+              onClick={onClose}
+              className={({ isActive }) =>
+                cn('flex items-center gap-3 rounded-xl p-2 transition-colors', isActive ? 'bg-white/[0.09]' : 'hover:bg-white/[0.05]')
+              }
+            >
+              <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-[#0EA5E9] font-display text-sm font-bold text-rail">
+                {user.avatarUrl ? <img src={user.avatarUrl} alt="" className="h-full w-full object-cover" /> : user.name.charAt(0).toUpperCase()}
               </span>
-              <span className="tabular-nums font-bold text-credit text-xs px-2 py-0.5 rounded-full bg-amber-50 border border-amber-500/20">
-                {user.creditBalance} ⚡
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[13.5px] font-semibold">{user.name}</span>
+                <span className="block truncate text-[12px] text-white/45">
+                  {isAdmin ? 'Administrator' : `Tier ${user.verificationTier ?? 0}`} · Settings
+                </span>
               </span>
-            </div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-600 font-medium text-[11px] flex items-center space-x-1">
-                <Award className="w-3 h-3 text-teal-600" />
-                <span>Trust Score</span>
-              </span>
-              <span className="tabular-nums font-bold text-teal-700 text-xs">
-                {user.trustScore.toFixed(0)} / 100
-              </span>
-            </div>
+            </NavLink>
+            <button
+              onClick={() => logout()}
+              className="mt-1 flex w-full items-center gap-3 rounded-xl px-3.5 py-2 text-[13px] font-medium text-white/55 transition-colors hover:bg-white/[0.05] hover:text-white"
+            >
+              <LogOut className="h-4 w-4" />
+              Sign out
+            </button>
           </div>
         )}
-
-        {/* Main Navigation Items */}
-        <nav className="p-3.5 space-y-1.5 flex-1">
-          <div className="px-3 py-1.5 text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-            Main Platform
-          </div>
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  cn(
-                    'flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all group',
-                    isActive
-                      ? 'bg-teal-50/80 text-teal-800 shadow-2xs font-bold border border-teal-600/10'
-                      : 'text-slate hover:bg-slate-50 hover:text-ink'
-                  )
-                }
-              >
-                <div className="flex items-center space-x-3">
-                  <Icon className="w-4 h-4 shrink-0 transition-transform group-hover:scale-105" />
-                  <span>{item.label}</span>
-                </div>
-                {item.badge && (
-                  <span className="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-teal-600 text-white shadow-xs">
-                    {item.badge}
-                  </span>
-                )}
-              </NavLink>
-            );
-          })}
-
-          {/* Admin Navigation */}
-          {isAdmin && (
-            <div className="pt-4 space-y-1">
-              <div className="px-3 py-1.5 text-[10px] font-bold text-rose-600 uppercase tracking-wider">
-                Administration
-              </div>
-              {adminItems.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    className={({ isActive }) =>
-                      cn(
-                        'flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all',
-                        isActive
-                          ? 'bg-rose-50 text-rose-700 shadow-2xs font-bold border border-rose-200'
-                          : 'text-slate hover:bg-slate-50 hover:text-ink'
-                      )
-                    }
-                  >
-                    <Icon className="w-4 h-4 shrink-0" />
-                    <span>{item.label}</span>
-                  </NavLink>
-                );
-              })}
-            </div>
-          )}
-        </nav>
-      </div>
-
-      {/* User Footer & Logout */}
-      <div className="p-3.5 border-t border-slate-100 space-y-1 bg-white">
-        <NavLink
-          to="/settings"
-          className={({ isActive }) =>
-            cn(
-              'flex items-center space-x-3 px-3 py-2 rounded-xl text-xs font-semibold transition-colors',
-              isActive ? 'bg-slate-100 text-ink font-bold' : 'text-slate hover:text-ink'
-            )
-          }
-        >
-          <Settings className="w-4 h-4" />
-          <span>Profile Settings</span>
-        </NavLink>
-
-        <button
-          onClick={() => logout()}
-          className="w-full flex items-center space-x-3 px-3 py-2 rounded-xl text-xs font-semibold text-slate hover:bg-rose-50 hover:text-rose-700 transition-colors"
-        >
-          <LogOut className="w-4 h-4" />
-          <span>Sign Out</span>
-        </button>
-      </div>
-    </aside>
+      </aside>
+    </>
   );
 }

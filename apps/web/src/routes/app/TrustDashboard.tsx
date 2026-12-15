@@ -3,41 +3,19 @@ import { useTrust } from '../../features/trust/useTrust.js';
 import { useAuth } from '../../features/auth/useAuth.js';
 import { TrustMeter } from '../../components/trust/TrustMeter.js';
 import { VerificationTierChip } from '../../components/trust/VerificationTierChip.js';
-import { ShieldCheck, Clock, Award, History } from 'lucide-react';
+import { Clock, Award, History } from 'lucide-react';
 
 export function TrustDashboard() {
   const { user } = useAuth();
   const { breakdown, events, isLoading } = useTrust();
 
   return (
-    <AppShell title="Trust & Competence Verification">
-      <div className="space-y-8">
-        {/* Header Hero Banner */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-white to-teal-50/60 border border-teal-200/60 p-6 sm:p-8 shadow-xs">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-teal-500/10 via-emerald-500/5 to-transparent rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-2.5">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/10 text-teal-800 border border-teal-600/25 shadow-2xs backdrop-blur-sm">
-                <ShieldCheck className="w-3.5 h-3.5 text-teal-600" />
-                <span>C2: Wilson Trust Engine</span>
-                <span className="w-1 h-1 rounded-full bg-teal-600" />
-                <span className="text-[11px] text-teal-700 font-medium">Bayesian Lower-Bound 95% CI</span>
-              </div>
-              <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-ink tracking-tight">
-                Trust Score & Verification Architecture
-              </h1>
-              <p className="text-slate-500 text-xs max-w-2xl leading-relaxed">
-                SkillSwap computes non-manipulable statistical trust based on verified competence tiers ($V$), Wilson 95% rating lower-bounds ($Q$), completion reliability ($C$), experience volume ($R$), and penalty tracking ($P$).
-              </p>
-            </div>
-
-            <div className="shrink-0 self-start md:self-auto">
+    <AppShell title="Trust & Competence Verification" actions={
+<div className=" ">
               <VerificationTierChip tier={user?.verificationTier || 0} showDetails />
             </div>
-          </div>
-        </div>
-
+}>
+      <div className="space-y-8">
         {/* Hero Trust Meter Card */}
         <div className="card-surface">
           <TrustMeter
@@ -70,7 +48,7 @@ export function TrustDashboard() {
                   <span className="tabular-nums font-mono font-bold text-exchange">V = 1.00</span>
                 </div>
                 <p className="text-[11px] text-slate mt-0.5">
-                  Passed automated AI-generated 10 MCQ assessment with $\ge 70\%$ score.
+                  Passed automated AI-generated 10 MCQ assessment with ≥ 70% score.
                 </p>
               </div>
 

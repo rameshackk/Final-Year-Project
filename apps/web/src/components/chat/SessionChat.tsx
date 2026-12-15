@@ -13,7 +13,7 @@ interface SessionChatProps {
 }
 
 /**
- * Real-time peer chat for a session (paper §5.7, Socket.IO).
+ * Real-time peer chat for a session (paper , Socket.IO).
  * History comes from REST, live messages from the `session:<id>` room; when the
  * socket is down, sending falls back to the REST endpoint.
  */
