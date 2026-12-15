@@ -52,8 +52,8 @@ export function ReviewModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-ink/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="card-surface max-w-lg w-full p-6 space-y-5 shadow-overlay animate-in fade-in zoom-in-95">
+    <div className="modal-backdrop fixed inset-0 bg-ink/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="modal-panel card-surface max-w-lg w-full p-6 space-y-5 shadow-overlay animate-in fade-in zoom-in-95">
         <div className="flex items-center justify-between border-b border-slate-border pb-3">
           <div>
             <h3 className="font-display font-bold text-base text-ink">

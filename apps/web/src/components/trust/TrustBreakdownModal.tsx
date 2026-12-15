@@ -19,8 +19,8 @@ export function TrustBreakdownModal({
   const comps = breakdown.components;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 backdrop-blur-xs p-4">
-      <div className="bg-paper-pure border border-slate-border rounded-card max-w-2xl w-full p-6 shadow-overlay relative animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] overflow-y-auto">
+    <div className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-ink/50 backdrop-blur-xs p-4">
+      <div className="modal-panel bg-paper-pure border border-slate-border rounded-card max-w-2xl w-full p-6 shadow-overlay relative animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] overflow-y-auto">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 p-1.5 rounded-btn text-slate hover:text-ink hover:bg-paper-subtle transition-colors"

@@ -55,8 +55,8 @@ export function CertificateUploadModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 backdrop-blur-xs p-4">
-      <div className="bg-paper-pure border border-slate-border rounded-card max-w-lg w-full p-6 shadow-overlay relative animate-in fade-in zoom-in-95 duration-150">
+    <div className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-ink/40 backdrop-blur-xs p-4">
+      <div className="modal-panel bg-paper-pure border border-slate-border rounded-card max-w-lg w-full p-6 shadow-overlay relative animate-in fade-in zoom-in-95 duration-150">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 p-1.5 rounded-btn text-slate hover:text-ink hover:bg-paper-subtle transition-colors"

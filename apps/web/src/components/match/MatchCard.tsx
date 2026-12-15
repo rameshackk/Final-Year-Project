@@ -25,7 +25,7 @@ export function MatchCard({ c, onRequest }: { c: MatchCandidateDto; onRequest: (
   const total = Object.values(e.components).reduce((a, b) => a + b, 0) || 1;
 
   return (
-    <article className="card-surface p-5 space-y-4 hover:border-teal-500/40 transition-colors">
+    <article className="lift card-surface p-5 space-y-4">
       <header className="flex items-start gap-3.5">
         <div className="w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br from-teal-700 to-teal-500 text-white font-bold text-sm flex items-center justify-center">
           {c.teacher.avatarUrl ? (

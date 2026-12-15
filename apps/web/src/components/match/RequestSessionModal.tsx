@@ -68,8 +68,8 @@ export function RequestSessionModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4" role="dialog" aria-modal="true" aria-labelledby="req-title">
-      <form onSubmit={submit} className="card-surface w-full max-w-md space-y-4 relative">
+    <div className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4" role="dialog" aria-modal="true" aria-labelledby="req-title">
+      <form onSubmit={submit} className="modal-panel card-surface w-full max-w-md space-y-4 relative shadow-overlay">
         <button type="button" onClick={onClose} className="absolute top-4 right-4 text-slate hover:text-ink" aria-label="Close">
           <X className="w-4 h-4" />
         </button>

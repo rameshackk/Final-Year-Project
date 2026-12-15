@@ -1,5 +1,5 @@
-import { FormEvent, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { FormEvent, useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { AlertTriangle, Filter, Search, Scale, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import { AppShell } from '../../components/layout/AppShell.js';
 import { MatchCard } from '../../components/match/MatchCard.js';
@@ -58,6 +58,16 @@ export function FindTeachers() {
       ...override,
     });
   };
+
+  const [searchParams] = useSearchParams();
+  const urlQ = searchParams.get('q');
+  useEffect(() => {
+    if (urlQ) {
+      setQ(urlQ);
+      runMatch(undefined, { q: urlQ });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [urlQ]);
 
   const data = match.data;
   const errorMessage = (match.error as any)?.response?.data?.error ?? (match.error as Error | null)?.message;

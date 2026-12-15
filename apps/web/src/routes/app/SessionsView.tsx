@@ -402,8 +402,8 @@ export function SessionsView() {
 
         {/* Dispute / Cancel Modal */}
         {activeModal.type !== 'none' && activeModal.session && (
-          <div className="fixed inset-0 bg-ink/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-            <div className="card-surface max-w-lg w-full p-6 space-y-4 shadow-overlay animate-in fade-in zoom-in-95">
+          <div className="modal-backdrop fixed inset-0 bg-ink/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div className="modal-panel card-surface max-w-lg w-full p-6 space-y-4 shadow-overlay animate-in fade-in zoom-in-95">
               <div className="flex items-center justify-between border-b border-slate-border pb-3">
                 <h3 className="font-display font-bold text-base text-ink flex items-center space-x-2">
                   <AlertTriangle className="w-4 h-4 text-alert" />
@@ -466,8 +466,8 @@ export function SessionsView() {
         )}
       </div>
       {chatSession && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4" role="dialog" aria-modal="true">
-          <div className="w-full max-w-lg relative">
+        <div className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4" role="dialog" aria-modal="true">
+          <div className="modal-panel w-full max-w-lg relative">
             <button
               onClick={() => setChatSession(null)}
               className="absolute -top-3 -right-3 z-10 w-8 h-8 rounded-full bg-white border border-slate-border shadow flex items-center justify-center"
