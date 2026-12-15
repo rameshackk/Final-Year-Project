@@ -153,19 +153,19 @@ export function AuthScreen() {
   const panelSide = sideOf(shown);
 
   return (
-    <div className="auth-stage relative flex min-h-screen items-center justify-center overflow-hidden bg-[#17134D] p-4 sm:p-8">
+    <div className="auth-stage relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0B2E24] p-4 sm:p-8">
       <Backdrop />
 
       <div
-        className={`relative w-full max-w-[1120px] overflow-hidden rounded-[30px] bg-[#2A2296] shadow-[0_40px_120px_-30px_rgba(0,0,0,.6)] ring-1 ring-white/10 transition-[opacity,transform] duration-700 ease-[cubic-bezier(.16,1,.3,1)] lg:h-[660px] ${
+        className={`relative w-full max-w-[1120px] overflow-hidden rounded-[30px] bg-[#14594B] shadow-[0_40px_120px_-30px_rgba(0,0,0,.6)] ring-1 ring-white/10 transition-[opacity,transform] duration-700 ease-[cubic-bezier(.16,1,.3,1)] lg:h-[660px] ${
           cardIn ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-4 scale-[0.97] opacity-0'
         }`}
       >
         {/* The travelling light panel (desktop). */}
         <div className="pointer-events-none absolute inset-3 hidden overflow-hidden rounded-[22px] lg:block">
           <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" className="h-full w-full" aria-hidden="true">
-            <path ref={pathRef} fill="#F6F5FF" />
-            <path ref={pathRef2} fill="#F6F5FF" />
+            <path ref={pathRef} fill="#F3F8F4" />
+            <path ref={pathRef2} fill="#F3F8F4" />
           </svg>
         </div>
 
@@ -179,8 +179,8 @@ export function AuthScreen() {
           <div className={`flex items-center gap-3 ${panelSide === 'right' ? 'flex-row-reverse text-right' : ''}`}>
             <BrandMark className="h-11 w-11" />
             <div>
-              <div className="font-display text-xl font-bold leading-none tracking-tight text-[#17134D]">SkillSwap</div>
-              <div className="mt-1 text-[12px] text-[#5B5893]">Peer skill exchange</div>
+              <div className="font-display text-xl font-bold leading-none tracking-tight text-[#0B2E24]">SkillSwap</div>
+              <div className="mt-1 text-[12px] text-[#4E6B60]">Peer skill exchange</div>
             </div>
           </div>
 
@@ -188,7 +188,7 @@ export function AuthScreen() {
             <SwapGlobe key={shown} />
           </div>
 
-          <p className={`text-[12.5px] leading-snug text-[#5B5893] ${panelSide === 'right' ? 'text-right' : ''}`}>
+          <p className={`text-[12.5px] leading-snug text-[#4E6B60] ${panelSide === 'right' ? 'text-right' : ''}`}>
             Teach an hour, earn a credit.
             <br />
             Spend it learning from anyone on campus.
@@ -217,9 +217,9 @@ export function AuthScreen() {
 function Backdrop() {
   return (
     <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-      <div className="auth-blob absolute -left-24 top-[12%] h-72 w-72 rounded-full bg-[#3B2FC9] blur-3xl" />
-      <div className="auth-blob absolute -right-16 bottom-[8%] h-80 w-80 rounded-full bg-[#5B4BE8]/70 blur-3xl [animation-delay:-6s]" />
-      <div className="auth-blob absolute left-[45%] top-[-10%] h-56 w-56 rounded-full bg-[#818CF8]/15 blur-3xl [animation-delay:-11s]" />
+      <div className="auth-blob absolute -left-24 top-[12%] h-72 w-72 rounded-full bg-[#2F8F6A] blur-3xl" />
+      <div className="auth-blob absolute -right-16 bottom-[8%] h-80 w-80 rounded-full bg-[#3FA37A]/70 blur-3xl [animation-delay:-6s]" />
+      <div className="auth-blob absolute left-[45%] top-[-10%] h-56 w-56 rounded-full bg-[#B9DCBF]/15 blur-3xl [animation-delay:-11s]" />
     </div>
   );
 }
@@ -227,15 +227,15 @@ function Backdrop() {
 /** Our logo in a soft globe, with the skills people trade orbiting it and a credit coin. */
 function SwapGlobe() {
   const chips = [
-    { text: 'Python', bg: '#EEF0FF', fg: '#4338CA' },
-    { text: 'Guitar', bg: '#EEF0FF', fg: '#4338CA' },
-    { text: 'Figma', bg: '#EEF0FF', fg: '#4338CA' },
-    { text: 'Spanish', bg: '#EEF0FF', fg: '#4338CA' },
+    { text: 'Python', bg: '#E6F4EA', fg: '#1F7A5C' },
+    { text: 'Guitar', bg: '#E6F4EA', fg: '#1F7A5C' },
+    { text: 'Figma', bg: '#E6F4EA', fg: '#1F7A5C' },
+    { text: 'Spanish', bg: '#E6F4EA', fg: '#1F7A5C' },
   ];
   return (
     <div className="globe-in relative aspect-square w-full max-w-[340px]">
-      <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_40%,#FFFFFF_0%,#E9E7FF_58%,#DCD8FF_100%)] shadow-[inset_0_-18px_40px_rgba(59,47,201,.12)]" />
-      <div className="absolute inset-[13%] rounded-full border border-dashed border-[#3B2FC9]/20" />
+      <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_40%,#FFFFFF_0%,#E3F1E7_58%,#CFE7D6_100%)] shadow-[inset_0_-18px_40px_rgba(31,122,92,.12)]" />
+      <div className="absolute inset-[13%] rounded-full border border-dashed border-[#2F8F6A]/20" />
       <div className="absolute inset-[30%] rounded-full bg-white/70 shadow-[0_18px_40px_-18px_rgba(59,47,201,.45)]" />
 
       <div className="logo-float absolute inset-0 grid place-items-center">
@@ -262,7 +262,7 @@ function SwapGlobe() {
         })}
       </div>
 
-      <span className="coin-hop absolute bottom-[5%] right-[7%] grid h-11 w-11 place-items-center rounded-full bg-[#4F46E5] font-display text-base font-extrabold text-white shadow-[0_10px_20px_-8px_rgba(23,19,77,.5)] ring-4 ring-white">
+      <span className="coin-hop absolute bottom-[5%] right-[7%] grid h-11 w-11 place-items-center rounded-full bg-[#2F8F6A] font-display text-base font-extrabold text-white shadow-[0_10px_20px_-8px_rgba(11,46,36,.5)] ring-4 ring-white">
         1
       </span>
     </div>
@@ -444,7 +444,7 @@ function RegisterForm() {
               id="tz"
               value={timezone}
               onChange={(e) => setTimezone(e.target.value)}
-              className={`${field} [&>option]:text-[#17134D]`}
+              className={`${field} [&>option]:text-[#0B2E24]`}
             >
               <option value="Asia/Kolkata">India (IST)</option>
               <option value="Asia/Singapore">Singapore (SGT)</option>

@@ -1,7 +1,8 @@
-import { ReactNode, useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { ReactNode, useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import * as Tooltip from '@radix-ui/react-tooltip';
+import { MessageCircle } from 'lucide-react';
 import { Sidebar } from './Sidebar.js';
 import { PageHeader, TopBar } from './TopBar.js';
 import { CommandPalette } from './CommandPalette.js';
@@ -19,15 +20,11 @@ interface AppShellProps {
   header?: boolean;
 }
 
-const COLLAPSE_KEY = 'skillswap.rail.collapsed';
-
 export function AppShell({ children, title, subtitle, actions, header = true }: AppShellProps) {
   const { pathname } = useLocation();
   const meta = pageFor(pathname);
   const [navOpen, setNavOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState(() => localStorage.getItem(COLLAPSE_KEY) === '1');
-  const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     document.documentElement.dataset.page = meta?.key ?? 'dashboard';
@@ -48,36 +45,38 @@ export function AppShell({ children, title, subtitle, actions, header = true }: 
     return () => window.removeEventListener('pointermove', onMove);
   }, []);
 
-  const toggleCollapse = () =>
-    setCollapsed((v) => {
-      localStorage.setItem(COLLAPSE_KEY, v ? '0' : '1');
-      return !v;
-    });
-
   return (
     <Tooltip.Provider>
-      <div className="flex h-screen w-full overflow-hidden bg-paper text-ink antialiased">
-        <Sidebar
-          open={navOpen}
-          collapsed={collapsed}
-          onClose={() => setNavOpen(false)}
-          onToggleCollapse={toggleCollapse}
-          onSearch={() => setPaletteOpen(true)}
-        />
+      <div className="flex h-screen w-full flex-col overflow-hidden bg-paper text-ink antialiased">
+        <TopBar onMenu={() => setNavOpen(true)} onSearch={() => setPaletteOpen(true)} />
 
-        <div ref={scrollRef} className="flex h-screen min-w-0 flex-1 flex-col overflow-y-auto">
-          <TopBar meta={meta} scrollRef={scrollRef} onMenu={() => setNavOpen(true)} onSearch={() => setPaletteOpen(true)} />
-          <motion.main
-            key={pathname}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto w-full max-w-7xl flex-1 px-4 pb-12 pt-6 sm:px-6 lg:px-8 lg:pt-8"
-          >
-            {header && <PageHeader meta={meta} title={title} subtitle={subtitle} actions={actions} />}
-            <div className="stagger">{children}</div>
-          </motion.main>
+        <div className="flex min-h-0 flex-1">
+          <Sidebar open={navOpen} onClose={() => setNavOpen(false)} />
+
+          <div className="min-w-0 flex-1 overflow-y-auto">
+            <motion.main
+              key={pathname}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="mx-auto w-full max-w-[1500px] px-4 pb-16 pt-7 sm:px-8 lg:pl-10 lg:pr-10"
+            >
+              {header && <PageHeader meta={meta} title={title} subtitle={subtitle} actions={actions} />}
+              <div className="stagger">{children}</div>
+            </motion.main>
+          </div>
         </div>
+
+        {!pathname.startsWith('/doubts') && (
+          <Link
+            to="/doubts"
+            aria-label="Ask the AI tutor"
+            title="Ask the AI tutor"
+            className="chat-fab fixed bottom-6 right-6 z-40 grid h-16 w-16 place-items-center rounded-full bg-[#14594B] text-white shadow-[0_14px_30px_-10px_rgba(20,89,75,.8)] ring-4 ring-white transition-transform hover:scale-105"
+          >
+            <MessageCircle className="h-7 w-7" strokeWidth={1.8} />
+          </Link>
+        )}
 
         <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
         <NotificationToastContainer />

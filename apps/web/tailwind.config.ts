@@ -23,13 +23,15 @@ const config: Config = {
           DEFAULT: '#151728',
           muted: '#2E3148',
         },
+        navy: '#0F2240',
+        tealx: '#2BA59A',
         rail: {
           DEFAULT: '#12142A',
           raised: '#1C1F3B',
           line: 'rgba(255,255,255,0.08)',
         },
         paper: {
-          DEFAULT: '#F5F6FA',
+          DEFAULT: '#F5F7F6',
           pure: '#FFFFFF',
           subtle: '#ECEEF5',
         },
@@ -56,12 +58,12 @@ const config: Config = {
       },
       fontFamily: {
         sans: ['"Figtree Variable"', 'system-ui', 'sans-serif'],
-        display: ['"Figtree Variable"', 'system-ui', 'sans-serif'],
+        display: ['"Fraunces Variable"', 'Georgia', 'serif'],
       },
       borderRadius: {
         input: '10px',
         btn: '10px',
-        card: '16px',
+        card: '24px',
         table: '0px',
       },
       boxShadow: {

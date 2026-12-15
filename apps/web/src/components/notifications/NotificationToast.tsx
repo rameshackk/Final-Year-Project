@@ -6,9 +6,9 @@ import { Sparkles, CreditCard, CalendarCheck, HelpCircle, ShieldAlert, X } from 
 const DURATION = 6000;
 
 const TONES: Record<string, { color: string; icon: typeof Sparkles }> = {
-  CREDIT: { color: '#4F46E5', icon: CreditCard },
-  SESSION: { color: '#4F46E5', icon: CalendarCheck },
-  DOUBT: { color: '#4F46E5', icon: HelpCircle },
+  CREDIT: { color: '#2F8F6A', icon: CreditCard },
+  SESSION: { color: '#2F8F6A', icon: CalendarCheck },
+  DOUBT: { color: '#2F8F6A', icon: HelpCircle },
   ADMIN: { color: '#F43F5E', icon: ShieldAlert },
 };
 
@@ -32,7 +32,7 @@ function ToastItem({ toast, onClose }: { toast: AppNotification; onClose: () => 
     return () => clearTimeout(timer);
   }, [onClose]);
 
-  const tone = TONES[toast.type] ?? { color: '#6366F1', icon: Sparkles };
+  const tone = TONES[toast.type] ?? { color: '#3FA37A', icon: Sparkles };
   const Icon = tone.icon;
 
   return (

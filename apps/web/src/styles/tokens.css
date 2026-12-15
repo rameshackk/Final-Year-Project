@@ -1,7 +1,7 @@
 :root {
   --ink: #151728;
   --ink-muted: #2e3148;
-  --paper: #f5f6fa;
+  --paper: #f5f7f6;
   --paper-card: #ffffff;
   --paper-subtle: #eceef5;
   --slate: #5a5f78;
@@ -15,7 +15,7 @@
   --alert-light: #fdecee;
 
   --font-body: 'Figtree Variable', system-ui, -apple-system, sans-serif;
-  --font-display: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
 }
 
 /* Enforce tabular numerals across all numerical readouts */

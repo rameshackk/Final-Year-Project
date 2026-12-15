@@ -6,7 +6,7 @@ import { fromServer } from '../../lib/useSocket.js';
 import { useNotificationStore, AppNotification } from '../../stores/notificationStore.js';
 import { useSocket } from '../../lib/useSocket.js';
 
-export function NotificationBell() {
+export function NotificationBell({ tone = 'default' }: { tone?: 'default' | 'header' } = {}) {
   const [isOpen, setIsOpen] = useState(false);
   const { notifications, unreadCount, markAsRead, markAllAsRead, clearAll, upsertServerNotifications } = useNotificationStore();
   const { isConnected } = useSocket();
@@ -82,21 +82,19 @@ export function NotificationBell() {
       {/* Bell Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="relative p-2 rounded-xl text-slate hover:text-ink hover:bg-surface-muted transition-colors border border-transparent hover:border-border"
-        title={isConnected ? 'Live WebSocket Connected' : 'Connecting to Realtime Hub...'}
+        className={
+          tone === 'header'
+            ? 'relative grid h-11 w-11 place-items-center rounded-2xl bg-[#14594B] text-white shadow-[0_6px_14px_-6px_rgba(0,0,0,.45)] transition-transform hover:-translate-y-0.5'
+            : 'relative p-2 rounded-xl text-slate hover:text-ink hover:bg-surface-muted transition-colors border border-transparent hover:border-border'
+        }
+        title="Notifications"
+        aria-label="Notifications"
       >
-        <Bell className="w-4 h-4" />
-
-        {/* Live connection dot */}
-        <span
-          className={`absolute top-1.5 right-1.5 w-2 h-2 rounded-full ring-2 ring-paper ${
-            isConnected ? 'bg-emerald-500' : 'bg-amber-400 animate-pulse'
-          }`}
-        />
+        <Bell className={tone === 'header' ? 'h-5 w-5' : 'w-4 h-4'} />
 
         {/* Unread badge */}
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 px-1.5 py-0.2 rounded-full bg-crimson text-white font-mono text-[9px] font-bold shadow-sm">
+          <span className="absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#E5484D] px-1 text-[10.5px] font-bold text-white ring-2 ring-white">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
