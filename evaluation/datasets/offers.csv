@@ -1,0 +1,453 @@
+offer_id,user_id,skill,proficiency,credit_cost,verified,user_kind,trust,text
+0,0,Meditation & Mindfulness,5,1,False,fake_credential,25.4,"Structured sessions on focus, attention and breathing for motivated peers."
+1,0,Business English Writing,5,4,False,fake_credential,25.4,Emails from fundamentals to grammar; we will also cover reports and office.
+2,1,Singing,5,1,False,fake_credential,20.0,"Structured sessions on pitch, resonance and vocal for motivated peers."
+3,2,Dance,4,1,False,fake_credential,40.0,"Structured sessions on hiphop, freestyle and bharatanatyam for motivated peers."
+4,3,Stock Market Investing,5,1,False,fake_credential,40.0,"Structured sessions on derivatives, equities and analysis for motivated peers."
+5,4,Photography,5,1,False,fake_credential,40.0,"Practical shutter mentoring: composition, exposure, lightroom."
+6,5,Graphic Design,4,4,False,fake_credential,20.0,"Experienced with composition. Happy to walk you through typography, branding and real examples."
+7,6,React,5,3,True,fake_credential,40.0,Vite from fundamentals to components; we will also cover state and hooks.
+8,7,Accounting Basics,4,4,True,fake_credential,40.0,Tally from fundamentals to ledger; we will also cover gst and sheet.
+9,8,React,4,1,True,fake_credential,40.0,"Experienced with redux. Happy to walk you through state, hooks and real examples."
+10,9,Digital Marketing,4,4,False,fake_credential,40.0,"Practical seo mentoring: sem, ads, campaigns."
+11,10,Data Analysis with Excel,5,3,False,fake_credential,40.0,"Practical spreadsheets mentoring: excel, charts, pivot."
+12,10,Python Programming,4,2,False,fake_credential,40.0,"I teach generators and scripting, with hands-on practice in decorators."
+13,11,Creative Writing,4,2,False,fake_credential,40.0,"Experienced with characterization. Happy to walk you through prose, dialogue and real examples."
+14,12,Stock Market Investing,4,3,False,fake_credential,20.0,"Structured sessions on technical, valuation and derivatives for motivated peers."
+15,12,Guitar,5,2,False,fake_credential,20.0,"Structured sessions on scales, tabs and fingerstyle for motivated peers."
+16,13,German,5,2,True,fake_credential,20.0,Articles from fundamentals to pronunciation; we will also cover cases and grammar.
+17,14,UI/UX Design,5,1,False,fake_credential,40.0,"I teach figma and wireframes, with hands-on practice in usability."
+18,14,Business English Writing,5,3,False,fake_credential,40.0,Reports from fundamentals to concise; we will also cover tone and proposals.
+19,15,Deep Learning,5,3,False,fake_credential,40.0,"Experienced with cnn. Happy to walk you through neural, backpropagation and real examples."
+20,16,UI/UX Design,4,1,False,fake_credential,20.0,"I teach figma and wireframes, with hands-on practice in prototyping."
+21,16,Data Analysis with Excel,4,4,False,fake_credential,20.0,Pivot from fundamentals to charts; we will also cover spreadsheets and boss.
+22,17,Project Management,4,1,False,fake_credential,40.0,"I teach risk and agile, with hands-on practice in pmp."
+23,18,Nutrition,5,4,False,fake_credential,40.0,"I teach metabolism and planning, with hands-on practice in calories."
+24,19,Content Writing & Copywriting,4,1,True,fake_credential,40.0,"I teach persuasion and headlines, with hands-on practice in seo."
+25,20,Machine Learning,4,3,False,fake_credential,40.0,"Practical training mentoring: models, sklearn, patterns."
+26,20,Guitar,4,4,False,fake_credential,40.0,"I teach chords and fingerstyle, with hands-on practice in fretboard."
+27,21,Meditation & Mindfulness,5,2,False,fake_credential,20.0,"Structured sessions on focus, practice and awareness for motivated peers."
+28,21,Cooking,5,3,False,fake_credential,20.0,"I teach skills and baking, with hands-on practice in tempering."
+29,22,Deep Learning,5,3,False,fake_credential,39.1,"Experienced with neural. Happy to walk you through cnn, gpu and real examples."
+30,23,Natural Language Processing,5,4,False,fake_credential,40.0,"I teach tokenization and nlp, with hands-on practice in bert."
+31,24,German,5,3,False,fake_credential,40.0,"I teach german and goethe, with hands-on practice in articles."
+32,25,Graphic Design,5,2,False,fake_credential,40.0,"Practical illustrator mentoring: vectors, layouts, photoshop."
+33,26,Java,4,2,True,fake_credential,40.0,"Structured sessions on java, maven and collections for motivated peers."
+34,27,Drawing & Sketching,4,4,False,fake_credential,40.0,"Practical sketching mentoring: linework, gesture, perspective."
+35,28,C++,4,2,True,fake_credential,40.0,"I teach cpp and pointers, with hands-on practice in stl."
+36,28,Fitness Training,4,3,False,fake_credential,40.0,"Structured sessions on strength, conditioning and progressive for motivated peers."
+37,29,React,4,3,False,fake_credential,40.0,React from fundamentals to state; we will also cover vite and components.
+38,29,Piano & Keyboard,5,3,True,fake_credential,40.0,"Experienced with sight. Happy to walk you through arpeggios, scales and real examples."
+39,30,Gardening,4,4,True,colluder,56.6,"Structured sessions on pruning, soil and seeds for motivated peers."
+40,31,German,2,3,True,colluder,61.0,"Practical grammar mentoring: goethe, pronunciation, articles."
+41,32,HTML & CSS,3,2,True,colluder,40.0,Semantic from fundamentals to flexbox; we will also cover tailwind and html.
+42,32,Music Production,3,2,True,colluder,40.0,"Structured sessions on mastering, mixing and daw for motivated peers."
+43,33,Tamil,5,4,True,colluder,72.2,"Structured sessions on tamil, spoken and vocabulary for motivated peers."
+44,33,HTML & CSS,5,1,True,colluder,72.2,"I teach flexbox and semantic, with hands-on practice in tailwind."
+45,34,Digital Marketing,5,1,True,colluder,40.0,"Experienced with analytics. Happy to walk you through funnels, sem and real examples."
+46,35,Drawing & Sketching,4,4,True,colluder,67.6,"Practical shading mentoring: perspective, linework, pencil."
+47,36,Meditation & Mindfulness,4,4,True,colluder,56.6,"Practical awareness mentoring: practice, focus, mindfulness."
+48,37,Entrepreneurship,2,2,True,colluder,40.0,"Experienced with product. Happy to walk you through startup, fundraising and real examples."
+49,38,JavaScript,5,4,True,colluder,74.1,"Experienced with promises. Happy to walk you through async, closures and real examples."
+50,38,Digital Marketing,3,3,False,colluder,74.1,"I teach funnels and analytics, with hands-on practice in conversion."
+51,39,HTML & CSS,4,3,True,colluder,67.6,Tailwind from fundamentals to css; we will also cover responsive and flexbox.
+52,40,Mobile App Development,5,1,True,colluder,40.0,"Experienced with ios. Happy to walk you through widgets, dart and real examples."
+53,41,Machine Learning,3,4,True,colluder,40.0,"I teach sklearn and regression, with hands-on practice in overfitting."
+54,42,JavaScript,4,1,True,colluder,40.0,Javascript from fundamentals to node; we will also cover promises and async.
+55,43,Mobile App Development,3,2,True,colluder,70.1,"Experienced with flutter. Happy to walk you through android, ios and real examples."
+56,44,Chess,5,2,True,colluder,40.0,"Experienced with strategy. Happy to walk you through endgames, positional and real examples."
+57,45,Car Driving,3,4,False,colluder,70.1,"I teach parking and traffic, with hands-on practice in manoeuvres."
+58,46,Photography,2,2,True,colluder,67.6,"Experienced with lightroom. Happy to walk you through aperture, shutter and real examples."
+59,47,Business English Writing,4,2,True,colluder,64.6,Reports from fundamentals to formal; we will also cover grammar and write.
+60,48,Creative Writing,2,2,True,colluder,61.0,"Experienced with characterization. Happy to walk you through narrative, editing and real examples."
+61,49,AWS Cloud,3,3,True,colluder,40.0,"I teach ec2 and lambda, with hands-on practice in cloudformation."
+62,50,Fitness Training,2,4,True,colluder,72.2,"I teach mobility and progressive, with hands-on practice in strength."
+63,50,Personal Finance,2,3,True,colluder,72.2,"Practical tax mentoring: insurance, sip, budgeting."
+64,51,Dance,2,2,True,colluder,40.0,Freestyle from fundamentals to isolations; we will also cover footwork and bharatanatyam.
+65,52,Python Programming,4,3,True,colluder,56.6,Decorators from fundamentals to scripting; we will also cover virtualenv and automate.
+66,53,Music Production,2,4,True,colluder,56.6,Mastering from fundamentals to daw; we will also cover mixing and make.
+67,54,Carnatic Vocal,3,1,True,colluder,61.0,"Practical kritis mentoring: ragas, swaras, music."
+68,55,Data Visualization,5,1,True,colluder,40.0,"Experienced with kpi. Happy to walk you through charts, tableau and real examples."
+69,56,Statistics,5,2,True,colluder,72.2,Inference from fundamentals to hypothesis; we will also cover testing and understand.
+70,57,Natural Language Processing,3,4,True,colluder,40.0,"Experienced with spacy. Happy to walk you through corpus, sentiment and real examples."
+71,57,Fitness Training,2,3,True,colluder,40.0,Strength from fundamentals to programming; we will also cover overload and conditioning.
+72,58,Drawing & Sketching,4,3,True,colluder,40.0,"Practical pencil mentoring: gesture, shading, perspective."
+73,58,Linux Command Line,5,4,False,colluder,40.0,Processes from fundamentals to linux; we will also cover permissions and server.
+74,59,Music Production,5,3,True,colluder,67.6,Daw from fundamentals to mastering; we will also cover synthesis and midi.
+75,60,Dance,4,1,True,colluder,61.0,Rhythm from fundamentals to isolations; we will also cover hiphop and moves.
+76,61,Gardening,5,3,True,colluder,64.6,Hydroponics from fundamentals to pests; we will also cover pruning and vegetables.
+77,62,JavaScript,4,2,True,colluder,40.0,"Structured sessions on es6, javascript and async for motivated peers."
+78,62,Dance,2,4,True,colluder,40.0,"Practical isolations mentoring: rhythm, footwork, fun."
+79,63,JavaScript,3,3,True,colluder,64.6,"I teach dom and javascript, with hands-on practice in promises."
+80,64,Hindi,5,3,True,colluder,40.0,"Practical vocabulary mentoring: hindi, conversational, grammar."
+81,64,Sign Language,5,3,True,colluder,40.0,Culture from fundamentals to signs; we will also cover isl and grammar.
+82,65,Guitar,2,1,False,colluder,40.0,"Structured sessions on scales, tabs and fingerstyle for motivated peers."
+83,65,Python Programming,4,4,True,colluder,40.0,"Experienced with decorators. Happy to walk you through generators, pandas and real examples."
+84,66,Docker & Kubernetes,4,1,True,colluder,40.0,"Structured sessions on helm, docker and orchestration for motivated peers."
+85,67,Drawing & Sketching,2,2,False,colluder,64.6,"Practical gesture mentoring: linework, sketching, perspective."
+86,68,Japanese,3,1,True,colluder,56.6,"Experienced with katakana. Happy to walk you through japanese, keigo and real examples."
+87,69,Content Writing & Copywriting,3,4,True,colluder,40.0,"Structured sessions on copywriting, persuasion and headlines for motivated peers."
+88,71,Meditation & Mindfulness,5,1,True,genuine,40.0,"I teach practice and mindfulness, with hands-on practice in focus."
+89,73,Mobile App Development,5,3,True,genuine,40.0,"Practical swift mentoring: ios, kotlin, android."
+90,73,Music Production,3,3,True,genuine,40.0,Mastering from fundamentals to ableton; we will also cover daw and mixing.
+91,74,Creative Writing,2,1,True,genuine,40.0,"Experienced with editing. Happy to walk you through plot, narrative and real examples."
+92,75,JavaScript,4,4,True,genuine,40.0,"Practical async mentoring: es6, dom, website."
+93,76,Piano & Keyboard,2,1,True,genuine,25.0,"Experienced with sight. Happy to walk you through reading, piano and real examples."
+94,77,Music Production,4,1,True,genuine,40.0,"I teach daw and midi, with hands-on practice in mastering."
+95,78,Data Structures & Algorithms,4,2,True,genuine,40.0,"Structured sessions on graphs, heaps and trees for motivated peers."
+96,80,Node.js Backend,2,1,True,genuine,40.0,Middleware from fundamentals to express; we will also cover node and rest.
+97,81,AWS Cloud,3,1,True,genuine,40.0,"Experienced with s3. Happy to walk you through cloudformation, iam and real examples."
+98,82,Stock Market Investing,3,4,True,genuine,59.0,"I teach portfolio and technical, with hands-on practice in valuation."
+99,82,C++,4,3,False,genuine,59.0,"Structured sessions on raii, compiler and templates for motivated peers."
+100,84,Node.js Backend,2,1,True,genuine,40.0,"Experienced with server. Happy to walk you through express, rest and real examples."
+101,84,Natural Language Processing,4,4,True,genuine,40.0,"I teach nlp and bert, with hands-on practice in corpus."
+102,90,Guitar,4,4,True,genuine,40.0,"Experienced with fretboard. Happy to walk you through barre, fingerstyle and real examples."
+103,92,Hindi,2,1,True,genuine,40.0,"Practical devanagari mentoring: script, conversational, grammar."
+104,93,Python Programming,4,4,True,genuine,40.0,"Practical generators mentoring: pandas, scripting, pip."
+105,95,Stock Market Investing,2,4,True,genuine,40.0,Technical from fundamentals to derivatives; we will also cover portfolio and equities.
+106,95,JavaScript,5,1,True,genuine,40.0,"Structured sessions on dom, node and es6 for motivated peers."
+107,96,Docker & Kubernetes,5,4,True,genuine,40.0,"I teach images and containers, with hands-on practice in orchestration."
+108,99,Creative Writing,3,1,False,genuine,40.0,Dialogue from fundamentals to prose; we will also cover voice and editing.
+109,102,Personal Finance,3,3,True,genuine,40.0,"Experienced with funds. Happy to walk you through tax, compounding and real examples."
+110,102,Yoga,3,4,True,genuine,40.0,"Practical breathwork mentoring: pranayama, hatha, vinyasa."
+111,103,Creative Writing,4,4,True,genuine,40.0,"Experienced with plot. Happy to walk you through voice, narrative and real examples."
+112,105,Meditation & Mindfulness,2,3,True,genuine,68.7,"Structured sessions on awareness, practice and vipassana for motivated peers."
+113,106,Nutrition,3,3,True,genuine,40.0,"Practical macros mentoring: planning, protein, diet."
+114,106,React,3,1,True,genuine,40.0,"Practical components mentoring: hooks, state, single."
+115,109,Gardening,5,3,False,genuine,72.2,"Structured sessions on composting, pests and propagation for motivated peers."
+116,112,AWS Cloud,5,2,True,genuine,40.0,Iam from fundamentals to lambda; we will also cover aws and s3.
+117,114,Piano & Keyboard,4,4,False,genuine,40.0,"Practical reading mentoring: chords, piano, learn."
+118,117,Cooking,3,3,False,genuine,40.0,"Practical skills mentoring: techniques, baking, tempering."
+119,117,Node.js Backend,4,2,True,genuine,40.0,"Structured sessions on apis, jwt and rest for motivated peers."
+120,118,UI/UX Design,2,1,True,genuine,40.0,"Structured sessions on personas, heuristics and wireframes for motivated peers."
+121,119,Meditation & Mindfulness,5,1,True,genuine,40.0,"Practical mindfulness mentoring: awareness, vipassana, mind."
+122,120,JavaScript,5,4,True,genuine,40.0,"Experienced with async. Happy to walk you through dom, closures and real examples."
+123,120,React,3,2,False,genuine,40.0,"Experienced with vite. Happy to walk you through redux, components and real examples."
+124,121,Tamil,4,4,True,genuine,71.1,"Experienced with spoken. Happy to walk you through literature, tamil and real examples."
+125,121,German,5,3,True,genuine,71.1,"Structured sessions on grammar, vocabulary and german for motivated peers."
+126,122,Linux Command Line,5,4,True,genuine,25.8,"Experienced with bash. Happy to walk you through linux, processes and real examples."
+127,125,Music Production,3,4,True,genuine,40.0,"Experienced with daw. Happy to walk you through mastering, midi and real examples."
+128,125,Accounting Basics,4,3,True,genuine,40.0,"Experienced with debits. Happy to walk you through ledger, credits and real examples."
+129,126,Java,2,1,True,genuine,67.4,"Structured sessions on maven, jvm and oop for motivated peers."
+130,127,Drawing & Sketching,3,1,True,genuine,40.0,"Practical pencil mentoring: linework, sketching, beginner."
+131,128,Fitness Training,4,2,True,genuine,40.0,"Structured sessions on overload, strength and conditioning for motivated peers."
+132,129,Statistics,4,2,True,genuine,40.0,"Experienced with regression. Happy to walk you through testing, distributions and real examples."
+133,130,JavaScript,2,4,True,genuine,40.0,Javascript from fundamentals to closures; we will also cover async and code.
+134,130,Meditation & Mindfulness,4,4,True,genuine,40.0,Awareness from fundamentals to attention; we will also cover breathing and anxiety.
+135,131,Graphic Design,4,2,True,genuine,40.0,Photoshop from fundamentals to illustrator; we will also cover vectors and branding.
+136,131,Carnatic Vocal,3,3,True,genuine,40.0,"Experienced with swaras. Happy to walk you through talas, ragas and real examples."
+137,134,Photography,5,1,True,genuine,40.0,"Structured sessions on aperture, dslr and iso for motivated peers."
+138,135,Drawing & Sketching,2,3,True,genuine,45.7,"I teach shading and linework, with hands-on practice in gesture."
+139,137,Project Management,5,4,False,genuine,40.0,"Experienced with agile. Happy to walk you through kanban, scrum and real examples."
+140,137,Accounting Basics,5,2,True,genuine,40.0,"Practical tally mentoring: gst, ledger, debits."
+141,138,French,2,1,True,genuine,24.8,"I teach french and vocabulary, with hands-on practice in conjugation."
+142,139,Digital Marketing,3,4,True,genuine,56.6,"Practical campaigns mentoring: analytics, ads, funnels."
+143,139,Computer Vision,3,4,True,genuine,56.6,"Experienced with images. Happy to walk you through detection, segmentation and real examples."
+144,144,Meditation & Mindfulness,2,3,True,genuine,40.0,"Practical mindfulness mentoring: focus, awareness, practice."
+145,145,Fitness Training,3,2,True,genuine,74.7,Strength from fundamentals to conditioning; we will also cover progressive and hypertrophy.
+146,145,3D Modelling with Blender,5,2,True,genuine,74.7,Rendering from fundamentals to shaders; we will also cover blender and models.
+147,147,Yoga,2,4,True,genuine,37.6,Vinyasa from fundamentals to asanas; we will also cover breathwork and pranayama.
+148,148,JavaScript,5,2,True,genuine,56.6,"Experienced with node. Happy to walk you through closures, async and real examples."
+149,150,C++,3,3,True,genuine,40.0,"I teach compiler and cpp, with hands-on practice in templates."
+150,151,Nutrition,2,1,True,genuine,40.0,"I teach micronutrients and protein, with hands-on practice in diet."
+151,153,Project Management,3,1,True,genuine,52.9,"Structured sessions on pmp, risk and scrum for motivated peers."
+152,155,Graphic Design,2,4,True,genuine,40.0,Vectors from fundamentals to photoshop; we will also cover illustrator and typography.
+153,156,C++,5,4,True,genuine,23.7,"Structured sessions on raii, memory and pointers for motivated peers."
+154,157,Linux Command Line,4,1,True,genuine,40.0,Linux from fundamentals to bash; we will also cover ssh and terminal.
+155,157,JavaScript,2,3,True,genuine,40.0,"Experienced with javascript. Happy to walk you through dom, promises and real examples."
+156,159,Digital Marketing,2,4,True,genuine,40.0,Campaigns from fundamentals to ads; we will also cover analytics and seo.
+157,160,AWS Cloud,5,4,True,genuine,40.0,"Experienced with s3. Happy to walk you through lambda, cloudformation and real examples."
+158,161,Spoken English,4,1,True,genuine,40.0,"Practical phonetics mentoring: vocabulary, fluency, interviews."
+159,162,Content Writing & Copywriting,3,1,True,genuine,40.0,"Practical cta mentoring: persuasion, tone, headlines."
+160,163,3D Modelling with Blender,3,2,True,genuine,40.0,Rendering from fundamentals to sculpting; we will also cover blender and objects.
+161,163,Sign Language,2,1,True,genuine,40.0,"Experienced with isl. Happy to walk you through deaf, culture and real examples."
+162,164,Hindi,2,3,True,genuine,40.0,"Practical hindi mentoring: devanagari, grammar, pronunciation."
+163,168,Docker & Kubernetes,5,1,True,genuine,52.9,Containers from fundamentals to orchestration; we will also cover images and pods.
+164,168,French,2,3,True,genuine,52.9,"Structured sessions on french, subjunctive and vocabulary for motivated peers."
+165,169,Computer Vision,2,1,True,genuine,40.0,Detection from fundamentals to pixels; we will also cover segmentation and opencv.
+166,169,Node.js Backend,4,2,True,genuine,40.0,"I teach middleware and express, with hands-on practice in server."
+167,173,Project Management,4,2,True,genuine,43.6,"Experienced with kanban. Happy to walk you through agile, scrum and real examples."
+168,173,Digital Marketing,2,3,True,genuine,43.6,"Practical analytics mentoring: ads, seo, funnels."
+169,174,Deep Learning,4,1,True,genuine,40.0,"Practical cnn mentoring: pytorch, gpu, images."
+170,176,Japanese,2,2,True,genuine,40.0,"I teach japanese and hiragana, with hands-on practice in jlpt."
+171,177,Deep Learning,3,3,False,genuine,40.0,"Experienced with gpu. Happy to walk you through cnn, transformers and real examples."
+172,178,Animation,5,1,True,genuine,66.6,"Structured sessions on effects, after and keyframes for motivated peers."
+173,178,Dance,3,1,True,genuine,66.6,Choreography from fundamentals to bharatanatyam; we will also cover isolations and freestyle.
+174,180,Car Driving,3,1,True,genuine,40.0,"Practical manoeuvres mentoring: rules, control, test."
+175,181,Machine Learning,5,1,True,genuine,40.0,"Practical classification mentoring: overfitting, sklearn, data."
+176,181,Animation,3,2,True,genuine,40.0,After from fundamentals to rigging; we will also cover keyframes and animate.
+177,183,French,2,1,True,genuine,40.0,French from fundamentals to vocabulary; we will also cover subjunctive and conjugation.
+178,183,React,2,1,True,genuine,40.0,"I teach state and hooks, with hands-on practice in vite."
+179,186,Gardening,3,3,True,genuine,40.0,"Experienced with pruning. Happy to walk you through pests, composting and real examples."
+180,186,HTML & CSS,4,4,True,genuine,40.0,"Practical flexbox mentoring: tailwind, css, responsive."
+181,187,German,3,1,True,genuine,66.7,"Practical cases mentoring: grammar, vocabulary, articles."
+182,188,Photography,5,4,True,genuine,35.4,"Structured sessions on dslr, exposure and shutter for motivated peers."
+183,190,Singing,4,1,True,genuine,40.0,"Structured sessions on range, resonance and vocal for motivated peers."
+184,191,Hindi,3,1,True,genuine,20.0,"I teach conversational and devanagari, with hands-on practice in script."
+185,198,Public Speaking,3,3,True,genuine,40.0,Rhetoric from fundamentals to presence; we will also cover voice and structure.
+186,199,Tamil,3,1,True,genuine,40.0,"Experienced with grammar. Happy to walk you through spoken, literature and real examples."
+187,200,Creative Writing,5,4,False,genuine,40.0,"Practical plot mentoring: prose, editing, narrative."
+188,201,C++,2,4,True,genuine,40.0,"I teach pointers and compiler, with hands-on practice in templates."
+189,202,Photography,4,1,True,genuine,40.0,Lightroom from fundamentals to exposure; we will also cover dslr and shoot.
+190,204,Yoga,4,2,True,genuine,74.2,"Practical asanas mentoring: alignment, breathwork, vinyasa."
+191,204,JavaScript,4,4,True,genuine,74.2,"Experienced with closures. Happy to walk you through dom, javascript and real examples."
+192,205,Data Visualization,2,4,True,genuine,40.0,Tableau from fundamentals to charts; we will also cover matplotlib and dashboards.
+193,207,Singing,4,3,True,genuine,40.0,Breath from fundamentals to pitch; we will also cover range and resonance.
+194,207,React,5,1,False,genuine,40.0,"I teach hooks and jsx, with hands-on practice in components."
+195,209,Yoga,4,2,True,genuine,40.0,Pranayama from fundamentals to asanas; we will also cover flexibility and vinyasa.
+196,209,Car Driving,2,1,True,genuine,40.0,"Experienced with manoeuvres. Happy to walk you through parking, control and real examples."
+197,210,Guitar,2,1,False,genuine,43.4,"Structured sessions on strumming, chords and fingerstyle for motivated peers."
+198,210,Singing,2,1,True,genuine,43.4,"I teach pitch and breath, with hands-on practice in resonance."
+199,213,Statistics,4,3,True,genuine,26.7,"Practical probability mentoring: variance, hypothesis, testing."
+200,213,Machine Learning,2,1,False,genuine,26.7,Regression from fundamentals to training; we will also cover models and overfitting.
+201,214,Video Editing,5,1,False,genuine,40.0,"Practical timeline mentoring: davinci, grading, transitions."
+202,216,HTML & CSS,3,4,True,genuine,40.0,Responsive from fundamentals to html; we will also cover flexbox and layout.
+203,216,UI/UX Design,3,3,True,genuine,40.0,"Practical prototyping mentoring: heuristics, wireframes, app."
+204,219,German,3,1,True,genuine,77.3,"I teach grammar and german, with hands-on practice in goethe."
+205,219,Yoga,5,4,True,genuine,77.3,"Practical alignment mentoring: flexibility, hatha, pain."
+206,220,Cybersecurity Basics,5,4,True,genuine,40.0,"Experienced with pentesting. Happy to walk you through phishing, firewalls and real examples."
+207,220,Natural Language Processing,2,3,True,genuine,40.0,Nlp from fundamentals to tokenization; we will also cover embeddings and sentiment.
+208,221,Python Programming,5,1,True,genuine,20.0,"Practical pandas mentoring: generators, virtualenv, pip."
+209,222,Linux Command Line,3,1,True,genuine,40.0,"Practical linux mentoring: processes, ssh, permissions."
+210,222,Machine Learning,5,4,True,genuine,40.0,"Experienced with features. Happy to walk you through training, sklearn and real examples."
+211,223,Stock Market Investing,5,4,True,genuine,40.0,"I teach fundamentals and portfolio, with hands-on practice in analysis."
+212,223,React,5,3,True,genuine,40.0,"I teach vite and react, with hands-on practice in redux."
+213,224,Linux Command Line,2,4,True,genuine,40.0,"Experienced with bash. Happy to walk you through ssh, shell and real examples."
+214,229,Video Editing,4,4,False,genuine,40.0,"Experienced with cuts. Happy to walk you through transitions, davinci and real examples."
+215,232,Business English Writing,2,4,True,genuine,48.3,"Structured sessions on proposals, concise and tone for motivated peers."
+216,237,Fitness Training,3,4,False,genuine,40.0,"I teach hypertrophy and conditioning, with hands-on practice in mobility."
+217,238,French,2,4,True,genuine,40.0,"I teach subjunctive and french, with hands-on practice in conjugation."
+218,239,Mobile App Development,2,2,True,genuine,40.0,"Structured sessions on dart, kotlin and widgets for motivated peers."
+219,239,Spoken English,4,4,True,genuine,40.0,"Practical intonation mentoring: vocabulary, accent, fluency."
+220,240,Gardening,3,4,True,genuine,40.0,"Structured sessions on propagation, hydroponics and pruning for motivated peers."
+221,240,Business English Writing,4,1,True,genuine,40.0,"Structured sessions on proposals, tone and emails for motivated peers."
+222,241,Mobile App Development,3,4,True,genuine,49.0,"I teach kotlin and swift, with hands-on practice in dart."
+223,243,Drawing & Sketching,4,4,True,genuine,40.0,"I teach perspective and anatomy, with hands-on practice in pencil."
+224,244,Dance,3,4,True,genuine,40.0,"I teach isolations and freestyle, with hands-on practice in rhythm."
+225,246,Japanese,5,4,True,genuine,40.0,"I teach hiragana and jlpt, with hands-on practice in keigo."
+226,246,3D Modelling with Blender,2,4,False,genuine,40.0,Sculpting from fundamentals to shaders; we will also cover uv and blender.
+227,249,JavaScript,2,2,True,genuine,40.0,Async from fundamentals to closures; we will also cover dom and website.
+228,250,Natural Language Processing,3,4,True,genuine,40.0,"Structured sessions on bert, corpus and tokenization for motivated peers."
+229,251,Machine Learning,2,1,True,genuine,40.0,"Practical regression mentoring: training, models, overfitting."
+230,252,Stock Market Investing,4,1,True,genuine,40.0,"I teach fundamentals and portfolio, with hands-on practice in valuation."
+231,252,Creative Writing,5,2,True,genuine,40.0,"Structured sessions on plot, characterization and prose for motivated peers."
+232,254,Data Analysis with Excel,2,1,True,genuine,40.0,"I teach pivot and excel, with hands-on practice in vlookup."
+233,255,Digital Marketing,4,3,True,genuine,40.0,"Experienced with sem. Happy to walk you through seo, ads and real examples."
+234,257,React,4,2,True,genuine,40.0,"Experienced with hooks. Happy to walk you through react, jsx and real examples."
+235,258,Meditation & Mindfulness,3,3,True,genuine,40.0,"Practical breathing mentoring: practice, mindfulness, awareness."
+236,258,Drawing & Sketching,2,2,True,genuine,40.0,Perspective from fundamentals to pencil; we will also cover gesture and sketching.
+237,261,Machine Learning,2,1,True,genuine,40.0,"Structured sessions on overfitting, sklearn and models for motivated peers."
+238,262,Statistics,4,2,True,genuine,40.0,"Experienced with regression. Happy to walk you through testing, probability and real examples."
+239,263,Java,3,1,True,genuine,54.8,"Structured sessions on collections, spring and maven for motivated peers."
+240,266,Digital Marketing,4,1,True,genuine,40.0,"Practical campaigns mentoring: conversion, ads, sem."
+241,267,Natural Language Processing,3,3,True,genuine,40.0,"Practical tokenization mentoring: corpus, spacy, embeddings."
+242,267,Drawing & Sketching,5,3,True,genuine,40.0,"I teach anatomy and sketching, with hands-on practice in gesture."
+243,270,Docker & Kubernetes,5,3,True,genuine,40.0,"Experienced with orchestration. Happy to walk you through pods, images and real examples."
+244,270,Drawing & Sketching,5,1,True,genuine,40.0,"Experienced with anatomy. Happy to walk you through perspective, linework and real examples."
+245,272,Data Structures & Algorithms,2,4,True,genuine,40.0,"Structured sessions on heaps, trees and graphs for motivated peers."
+246,273,Git & Version Control,4,2,True,genuine,40.0,"Structured sessions on branching, merge and github for motivated peers."
+247,273,Node.js Backend,5,4,True,genuine,40.0,"Practical server mentoring: express, rest, apis."
+248,274,Digital Marketing,4,2,True,genuine,40.0,"Practical funnels mentoring: sem, seo, ads."
+249,274,SQL & Databases,3,4,True,genuine,40.0,"Experienced with transactions. Happy to walk you through normalization, queries and real examples."
+250,275,Cybersecurity Basics,3,4,True,genuine,40.0,"Practical encryption mentoring: security, owasp, firewalls."
+251,277,JavaScript,5,2,True,genuine,40.0,"I teach node and dom, with hands-on practice in async."
+252,278,Project Management,2,4,True,genuine,40.0,Sprints from fundamentals to stakeholders; we will also cover kanban and risk.
+253,279,3D Modelling with Blender,2,1,True,genuine,64.0,"I teach meshes and rendering, with hands-on practice in shaders."
+254,281,Music Production,2,3,True,genuine,40.0,"Practical mixing mentoring: synthesis, daw, songs."
+255,282,Video Editing,2,1,True,genuine,40.0,"I teach transitions and premiere, with hands-on practice in davinci."
+256,283,German,5,3,True,genuine,40.0,"Experienced with goethe. Happy to walk you through pronunciation, articles and real examples."
+257,283,Sign Language,3,1,True,genuine,40.0,"Structured sessions on signs, fingerspelling and deaf for motivated peers."
+258,287,Yoga,5,4,True,genuine,37.6,"Practical alignment mentoring: breathwork, flexibility, vinyasa."
+259,289,Photography,2,2,True,genuine,40.0,"Structured sessions on lightroom, shutter and exposure for motivated peers."
+260,290,Digital Marketing,3,3,True,genuine,40.0,"Structured sessions on ads, campaigns and analytics for motivated peers."
+261,290,Accounting Basics,4,2,True,genuine,40.0,"Practical gst mentoring: tally, balance, debits."
+262,293,Car Driving,4,2,True,genuine,40.0,Traffic from fundamentals to control; we will also cover manoeuvres and clutch.
+263,293,Chess,5,1,True,genuine,40.0,"Experienced with calculation. Happy to walk you through tactics, positional and real examples."
+264,294,Japanese,3,2,True,genuine,40.0,Grammar from fundamentals to japanese; we will also cover kanji and keigo.
+265,295,Java,2,2,True,genuine,40.0,Generics from fundamentals to spring; we will also cover jvm and oop.
+266,296,Personal Finance,4,3,True,genuine,40.0,"Structured sessions on tax, compounding and sip for motivated peers."
+267,296,Statistics,3,2,True,genuine,40.0,"I teach hypothesis and variance, with hands-on practice in regression."
+268,298,Chess,2,1,True,genuine,40.0,"I teach elo and positional, with hands-on practice in calculation."
+269,299,Node.js Backend,2,4,True,genuine,40.0,"Practical rest mentoring: jwt, middleware, express."
+270,299,Stock Market Investing,5,2,True,genuine,40.0,"Experienced with fundamentals. Happy to walk you through portfolio, analysis and real examples."
+271,300,Data Analysis with Excel,3,3,True,genuine,20.0,"Experienced with xlookup. Happy to walk you through spreadsheets, formulas and real examples."
+272,301,Photography,3,2,True,genuine,40.0,"Practical shutter mentoring: dslr, lightroom, aperture."
+273,302,French,4,1,True,genuine,24.8,"Experienced with grammar. Happy to walk you through conjugation, subjunctive and real examples."
+274,304,Gardening,2,1,True,genuine,40.0,"I teach propagation and soil, with hands-on practice in hydroponics."
+275,304,Music Production,3,2,True,genuine,40.0,Synthesis from fundamentals to eq; we will also cover mastering and midi.
+276,305,Deep Learning,4,3,True,genuine,40.0,Networks from fundamentals to cnn; we will also cover transformers and pytorch.
+277,306,Graphic Design,5,3,True,genuine,40.0,"Experienced with vectors. Happy to walk you through typography, illustrator and real examples."
+278,306,Statistics,3,3,True,genuine,40.0,"Experienced with inference. Happy to walk you through hypothesis, probability and real examples."
+279,307,Tamil,3,3,True,genuine,67.6,Vocabulary from fundamentals to conversational; we will also cover literature and spoken.
+280,307,Data Visualization,2,4,True,genuine,67.6,"Practical storytelling mentoring: powerbi, matplotlib, graphs."
+281,310,Japanese,3,3,True,genuine,40.0,"I teach keigo and kanji, with hands-on practice in jlpt."
+282,310,Machine Learning,2,1,False,genuine,40.0,"Experienced with features. Happy to walk you through regression, sklearn and real examples."
+283,311,Accounting Basics,3,2,True,genuine,40.0,"I teach balance and credits, with hands-on practice in sheet."
+284,311,3D Modelling with Blender,2,3,True,genuine,40.0,"Practical blender mentoring: meshes, sculpting, shaders."
+285,312,Cooking,5,4,True,genuine,40.0,"I teach spices and baking, with hands-on practice in skills."
+286,313,Nutrition,5,4,True,genuine,20.0,Planning from fundamentals to macros; we will also cover protein and meals.
+287,315,Data Visualization,2,4,True,genuine,40.0,Kpi from fundamentals to powerbi; we will also cover storytelling and pretty.
+288,315,Natural Language Processing,5,1,True,genuine,40.0,"Practical sentiment mentoring: tokenization, nlp, reviews."
+289,316,SQL & Databases,4,3,True,genuine,30.0,"Structured sessions on sql, normalization and transactions for motivated peers."
+290,316,Sign Language,4,2,True,genuine,30.0,"Experienced with culture. Happy to walk you through deaf, isl and real examples."
+291,317,Docker & Kubernetes,5,3,True,genuine,40.0,"Experienced with orchestration. Happy to walk you through helm, pods and real examples."
+292,319,Computer Vision,4,4,False,genuine,40.0,"I teach pixels and segmentation, with hands-on practice in opencv."
+293,320,Natural Language Processing,3,1,True,genuine,52.4,"Experienced with corpus. Happy to walk you through embeddings, nlp and real examples."
+294,322,Japanese,4,2,True,genuine,40.0,Hiragana from fundamentals to jlpt; we will also cover katakana and kanji.
+295,323,Cybersecurity Basics,4,1,True,genuine,78.2,"Practical pentesting mentoring: encryption, firewalls, security."
+296,323,Personal Finance,2,1,True,genuine,78.2,"Structured sessions on sip, budgeting and insurance for motivated peers."
+297,326,Natural Language Processing,4,2,True,genuine,40.0,Corpus from fundamentals to sentiment; we will also cover embeddings and bert.
+298,329,Hindi,2,1,True,genuine,40.0,Grammar from fundamentals to conversational; we will also cover pronunciation and hindi.
+299,329,Accounting Basics,5,1,True,genuine,40.0,"Experienced with gst. Happy to walk you through balance, ledger and real examples."
+300,330,Statistics,3,3,True,genuine,40.0,"Practical inference mentoring: distributions, hypothesis, regression."
+301,331,JavaScript,2,4,True,genuine,40.0,"Practical javascript mentoring: closures, es6, node."
+302,331,Photography,3,1,True,genuine,40.0,"Practical lightroom mentoring: exposure, dslr, better."
+303,332,Chess,4,2,True,genuine,40.0,"I teach positional and openings, with hands-on practice in endgames."
+304,333,Japanese,3,4,True,genuine,40.0,"Practical japanese mentoring: keigo, hiragana, grammar."
+305,334,Data Structures & Algorithms,2,4,True,genuine,40.0,"I teach dynamic and heaps, with hands-on practice in programming."
+306,334,Statistics,4,3,True,genuine,40.0,"Structured sessions on variance, testing and probability for motivated peers."
+307,336,Public Speaking,5,2,True,genuine,40.0,"Structured sessions on delivery, presence and toastmasters for motivated peers."
+308,337,Spoken English,5,4,True,genuine,50.8,"Experienced with phonetics. Happy to walk you through fluency, pronunciation and real examples."
+309,338,German,4,4,True,genuine,48.7,"Experienced with vocabulary. Happy to walk you through german, articles and real examples."
+310,339,Photography,3,1,True,genuine,43.4,Lightroom from fundamentals to exposure; we will also cover shutter and iso.
+311,339,Graphic Design,4,4,True,genuine,43.4,"Practical photoshop mentoring: branding, composition, layouts."
+312,340,German,5,4,False,genuine,40.0,"Structured sessions on articles, german and grammar for motivated peers."
+313,340,Yoga,4,3,True,genuine,40.0,"I teach vinyasa and flexibility, with hands-on practice in alignment."
+314,341,UI/UX Design,3,2,False,genuine,40.0,"I teach figma and usability, with hands-on practice in ux."
+315,342,Machine Learning,2,1,True,genuine,40.0,"Structured sessions on overfitting, models and training for motivated peers."
+316,343,Video Editing,3,3,True,genuine,40.0,"I teach color and grading, with hands-on practice in timeline."
+317,344,Cooking,3,1,True,genuine,40.0,"Structured sessions on techniques, knife and tempering for motivated peers."
+318,345,AWS Cloud,3,1,True,genuine,40.0,"Practical cloudformation mentoring: vpc, iam, amazon."
+319,346,Node.js Backend,3,2,True,genuine,40.0,"Structured sessions on jwt, server and apis for motivated peers."
+320,347,Cooking,2,3,True,genuine,65.2,"Experienced with spices. Happy to walk you through knife, techniques and real examples."
+321,350,Dance,4,3,True,genuine,43.4,"I teach rhythm and freestyle, with hands-on practice in hiphop."
+322,350,Spoken English,4,3,True,genuine,43.4,"I teach fluency and vocabulary, with hands-on practice in intonation."
+323,351,Sign Language,4,4,True,genuine,40.0,"Practical signs mentoring: expressions, culture, deaf."
+324,352,Video Editing,3,3,True,genuine,40.0,Cuts from fundamentals to grading; we will also cover timeline and transitions.
+325,353,French,2,2,True,genuine,40.0,"Experienced with vocabulary. Happy to walk you through subjunctive, delf and real examples."
+326,354,AWS Cloud,4,1,True,genuine,23.1,Aws from fundamentals to ec2; we will also cover cloudformation and s3.
+327,355,Dance,2,1,True,genuine,40.0,"Practical hiphop mentoring: choreography, isolations, rhythm."
+328,355,Personal Finance,4,4,True,genuine,40.0,"Experienced with budgeting. Happy to walk you through tax, funds and real examples."
+329,356,Yoga,2,4,True,genuine,40.0,"Experienced with flexibility. Happy to walk you through pranayama, vinyasa and real examples."
+330,357,Hindi,2,4,True,genuine,40.0,"Practical conversational mentoring: grammar, hindi, pronunciation."
+331,357,Deep Learning,5,1,True,genuine,40.0,"Structured sessions on backpropagation, transformers and cnn for motivated peers."
+332,358,Project Management,5,1,True,genuine,23.1,"Experienced with pmp. Happy to walk you through sprints, stakeholders and real examples."
+333,360,Cybersecurity Basics,4,1,True,genuine,40.0,"I teach encryption and security, with hands-on practice in pentesting."
+334,361,Singing,3,3,True,genuine,23.1,"I teach support and vocal, with hands-on practice in technique."
+335,362,Data Structures & Algorithms,4,3,True,genuine,40.0,"Experienced with graphs. Happy to walk you through algorithms, complexity and real examples."
+336,364,French,2,2,True,genuine,40.0,"I teach vocabulary and pronunciation, with hands-on practice in subjunctive."
+337,365,Accounting Basics,5,3,True,genuine,40.0,"I teach tally and credits, with hands-on practice in sheet."
+338,366,Computer Vision,5,1,True,genuine,40.0,"Practical detection mentoring: opencv, segmentation, yolo."
+339,366,Meditation & Mindfulness,2,3,True,genuine,40.0,Vipassana from fundamentals to mindfulness; we will also cover attention and focus.
+340,367,French,3,1,True,genuine,40.0,"I teach grammar and pronunciation, with hands-on practice in delf."
+341,368,Computer Vision,3,2,True,genuine,40.0,"Structured sessions on segmentation, pixels and cnn for motivated peers."
+342,368,Machine Learning,5,3,True,genuine,40.0,Features from fundamentals to classification; we will also cover sklearn and training.
+343,369,Entrepreneurship,3,3,True,genuine,40.0,"Practical market mentoring: mvp, pitch, founder."
+344,370,JavaScript,4,2,True,genuine,40.0,"Practical promises mentoring: closures, dom, website."
+345,370,Java,2,4,True,genuine,40.0,"Structured sessions on generics, java and maven for motivated peers."
+346,371,Cybersecurity Basics,4,1,True,genuine,40.0,"Structured sessions on pentesting, security and firewalls for motivated peers."
+347,372,Chess,4,4,True,genuine,40.0,"Experienced with endgames. Happy to walk you through calculation, positional and real examples."
+348,373,Statistics,3,1,True,genuine,40.0,Testing from fundamentals to variance; we will also cover distributions and chance.
+349,374,Car Driving,4,2,True,genuine,40.0,"I teach manoeuvres and parking, with hands-on practice in control."
+350,382,Linux Command Line,3,3,True,genuine,40.0,"Structured sessions on processes, ssh and bash for motivated peers."
+351,383,Computer Vision,4,2,True,genuine,40.0,Yolo from fundamentals to detection; we will also cover images and cnn.
+352,383,Cooking,4,3,True,genuine,40.0,"Structured sessions on knife, baking and tempering for motivated peers."
+353,384,Mobile App Development,5,3,True,genuine,45.4,"I teach widgets and ios, with hands-on practice in swift."
+354,387,JavaScript,5,2,True,genuine,40.0,Es6 from fundamentals to dom; we will also cover async and closures.
+355,389,Java,4,1,True,genuine,40.0,"Practical generics mentoring: java, jvm, spring."
+356,391,Video Editing,2,1,True,genuine,62.3,"Structured sessions on timeline, cuts and davinci for motivated peers."
+357,392,Gardening,4,1,True,genuine,40.0,"Structured sessions on propagation, pests and soil for motivated peers."
+358,393,Chess,3,2,True,genuine,40.0,"Experienced with calculation. Happy to walk you through positional, strategy and real examples."
+359,394,Animation,3,2,True,genuine,40.0,"Experienced with keyframes. Happy to walk you through timing, effects and real examples."
+360,395,Meditation & Mindfulness,4,2,True,genuine,40.0,Attention from fundamentals to mindfulness; we will also cover focus and peace.
+361,397,Cooking,4,2,True,genuine,40.0,Baking from fundamentals to spices; we will also cover knife and techniques.
+362,397,Hindi,3,4,True,genuine,40.0,"Practical script mentoring: conversational, vocabulary, grammar."
+363,398,French,3,4,True,genuine,40.0,"Experienced with pronunciation. Happy to walk you through subjunctive, french and real examples."
+364,399,Public Speaking,2,2,True,genuine,40.0,"I teach structure and rhetoric, with hands-on practice in voice."
+365,403,Piano & Keyboard,3,3,True,genuine,40.0,"Structured sessions on sight, chords and scales for motivated peers."
+366,404,Statistics,2,1,True,genuine,40.0,"Structured sessions on regression, distributions and probability for motivated peers."
+367,405,Public Speaking,3,4,True,genuine,40.0,Storytelling from fundamentals to voice; we will also cover delivery and speech.
+368,406,React,2,3,False,genuine,40.0,Components from fundamentals to redux; we will also cover vite and jsx.
+369,407,Cybersecurity Basics,3,2,True,genuine,40.0,"I teach firewalls and pentesting, with hands-on practice in security."
+370,407,Graphic Design,2,1,True,genuine,40.0,"Practical branding mentoring: composition, vectors, graphics."
+371,409,Data Structures & Algorithms,4,4,True,genuine,58.6,"I teach algorithms and graphs, with hands-on practice in trees."
+372,410,Music Production,5,2,True,genuine,40.0,"Practical mixing mentoring: ableton, midi, mastering."
+373,410,Drawing & Sketching,3,2,True,genuine,40.0,"Structured sessions on gesture, linework and pencil for motivated peers."
+374,411,Music Production,3,4,True,genuine,40.0,Ableton from fundamentals to mixing; we will also cover mastering and tracks.
+375,411,Fitness Training,3,4,True,genuine,40.0,"Structured sessions on programming, mobility and overload for motivated peers."
+376,412,Car Driving,5,3,True,genuine,40.0,"I teach traffic and defensive, with hands-on practice in control."
+377,412,Node.js Backend,5,4,True,genuine,40.0,"Structured sessions on jwt, express and apis for motivated peers."
+378,413,Public Speaking,2,1,True,genuine,40.0,Voice from fundamentals to toastmasters; we will also cover delivery and storytelling.
+379,416,Stock Market Investing,2,4,True,genuine,40.0,"Practical derivatives mentoring: valuation, equities, analysis."
+380,417,UI/UX Design,3,1,True,genuine,40.0,"I teach personas and figma, with hands-on practice in heuristics."
+381,420,Guitar,5,4,True,genuine,20.0,"Structured sessions on chords, fingerstyle and scales for motivated peers."
+382,421,Public Speaking,4,2,True,genuine,20.0,"I teach structure and voice, with hands-on practice in storytelling."
+383,421,3D Modelling with Blender,5,2,True,genuine,20.0,"Practical blender mentoring: rigging, shaders, rendering."
+384,422,Carnatic Vocal,2,2,True,genuine,40.0,"Structured sessions on gamakas, swaras and talas for motivated peers."
+385,423,Digital Marketing,4,4,True,genuine,40.0,"I teach campaigns and seo, with hands-on practice in ads."
+386,423,Cybersecurity Basics,3,2,True,genuine,40.0,Firewalls from fundamentals to encryption; we will also cover phishing and vulnerabilities.
+387,424,C++,5,1,True,genuine,40.0,"I teach memory and raii, with hands-on practice in stl."
+388,424,SQL & Databases,2,3,True,genuine,40.0,"Experienced with joins. Happy to walk you through indexes, transactions and real examples."
+389,425,Data Visualization,3,1,True,genuine,40.0,Matplotlib from fundamentals to charts; we will also cover kpi and insights.
+390,425,Deep Learning,5,4,True,genuine,40.0,Networks from fundamentals to cnn; we will also cover pytorch and recognize.
+391,426,Accounting Basics,2,1,True,genuine,40.0,Debits from fundamentals to gst; we will also cover ledger and sheet.
+392,428,Business English Writing,5,2,True,genuine,56.4,Proposals from fundamentals to reports; we will also cover tone and emails.
+393,428,Animation,2,4,True,genuine,56.4,"Practical timing mentoring: rigging, motion, short."
+394,433,HTML & CSS,4,3,False,genuine,40.0,Css from fundamentals to flexbox; we will also cover html and tailwind.
+395,435,German,2,3,True,genuine,77.2,Goethe from fundamentals to cases; we will also cover grammar and jobs.
+396,437,Meditation & Mindfulness,4,3,True,genuine,40.0,"Practical focus mentoring: attention, practice, breathing."
+397,437,Project Management,2,1,True,genuine,40.0,"Practical agile mentoring: scrum, stakeholders, risk."
+398,438,Content Writing & Copywriting,4,2,True,genuine,40.0,"Structured sessions on persuasion, headlines and cta for motivated peers."
+399,440,Dance,4,4,True,genuine,40.0,"I teach freestyle and rhythm, with hands-on practice in choreography."
+400,441,Cybersecurity Basics,5,4,True,genuine,39.2,Vulnerabilities from fundamentals to firewalls; we will also cover phishing and encryption.
+401,443,Meditation & Mindfulness,5,3,True,genuine,40.0,"Practical focus mentoring: practice, breathing, mindfulness."
+402,444,Fitness Training,3,4,True,genuine,40.0,Progressive from fundamentals to hypertrophy; we will also cover programming and overload.
+403,445,Java,5,2,True,genuine,40.0,"Practical jvm mentoring: collections, spring, java."
+404,445,Content Writing & Copywriting,3,2,True,genuine,40.0,Cta from fundamentals to persuasion; we will also cover copywriting and tone.
+405,446,Deep Learning,3,1,True,genuine,40.0,"I teach backpropagation and transformers, with hands-on practice in cnn."
+406,447,Entrepreneurship,3,4,True,genuine,40.0,"Structured sessions on market, mvp and startup for motivated peers."
+407,448,Natural Language Processing,2,1,True,genuine,40.0,"Practical sentiment mentoring: embeddings, tokenization, spacy."
+408,449,Content Writing & Copywriting,3,1,True,genuine,40.0,"Structured sessions on editing, copywriting and headlines for motivated peers."
+409,450,Accounting Basics,4,2,True,genuine,40.0,"Experienced with balance. Happy to walk you through gst, ledger and real examples."
+410,451,AWS Cloud,2,2,True,genuine,39.7,"Structured sessions on cloudformation, s3 and iam for motivated peers."
+411,451,Business English Writing,2,1,True,genuine,39.7,Concise from fundamentals to formal; we will also cover reports and proposals.
+412,452,Java,3,2,True,genuine,37.6,"Structured sessions on spring, maven and oop for motivated peers."
+413,456,Deep Learning,4,1,True,genuine,40.0,"Practical transformers mentoring: pytorch, networks, backpropagation."
+414,457,React,4,1,True,genuine,40.0,"Practical components mentoring: redux, hooks, react."
+415,458,Linux Command Line,4,4,True,genuine,43.6,"I teach permissions and bash, with hands-on practice in ssh."
+416,460,Hindi,3,1,False,genuine,40.0,"Structured sessions on conversational, grammar and hindi for motivated peers."
+417,462,Yoga,2,3,True,genuine,40.0,"Experienced with hatha. Happy to walk you through alignment, breathwork and real examples."
+418,464,Content Writing & Copywriting,5,2,True,genuine,40.0,"Structured sessions on tone, seo and persuasion for motivated peers."
+419,464,Creative Writing,2,3,False,genuine,40.0,"I teach characterization and narrative, with hands-on practice in prose."
+420,466,Natural Language Processing,3,1,True,genuine,40.0,"Practical corpus mentoring: embeddings, tokenization, nlp."
+421,466,Accounting Basics,4,2,True,genuine,40.0,"Experienced with ledger. Happy to walk you through credits, debits and real examples."
+422,468,Singing,5,2,True,genuine,40.0,Support from fundamentals to range; we will also cover vocal and pitch.
+423,469,Content Writing & Copywriting,5,2,True,genuine,40.0,"I teach headlines and cta, with hands-on practice in tone."
+424,469,Animation,5,1,True,genuine,40.0,"Structured sessions on rigging, easing and motion for motivated peers."
+425,470,Docker & Kubernetes,4,1,True,genuine,43.6,"Practical helm mentoring: orchestration, containers, servers."
+426,472,Docker & Kubernetes,5,3,True,genuine,40.0,"Experienced with kubernetes. Happy to walk you through pods, orchestration and real examples."
+427,472,Carnatic Vocal,4,4,True,genuine,40.0,"Practical kritis mentoring: carnatic, ragas, swaras."
+428,473,Chess,3,1,False,genuine,40.0,Endgames from fundamentals to strategy; we will also cover tactics and friends.
+429,474,Animation,2,3,True,genuine,40.0,"I teach keyframes and timing, with hands-on practice in after."
+430,474,Natural Language Processing,4,2,True,genuine,40.0,"I teach corpus and spacy, with hands-on practice in bert."
+431,477,Public Speaking,3,4,True,genuine,40.0,"Practical presence mentoring: toastmasters, rhetoric, voice."
+432,478,Content Writing & Copywriting,5,4,False,genuine,40.0,"I teach persuasion and tone, with hands-on practice in editing."
+433,479,Spoken English,4,1,True,genuine,40.0,"Practical fluency mentoring: accent, vocabulary, intonation."
+434,480,Sign Language,3,4,True,genuine,40.0,"Experienced with expressions. Happy to walk you through culture, fingerspelling and real examples."
+435,481,Meditation & Mindfulness,3,4,True,genuine,40.0,Breathing from fundamentals to attention; we will also cover mindfulness and focus.
+436,481,Drawing & Sketching,3,2,True,genuine,40.0,"Practical sketching mentoring: linework, pencil, gesture."
+437,482,HTML & CSS,4,1,True,genuine,40.0,"I teach css and semantic, with hands-on practice in tailwind."
+438,485,Project Management,2,3,True,genuine,40.0,"Experienced with pmp. Happy to walk you through agile, scrum and real examples."
+439,485,Chess,3,3,True,genuine,40.0,"Practical endgames mentoring: tactics, openings, calculation."
+440,486,Graphic Design,4,2,True,genuine,40.0,Layouts from fundamentals to typography; we will also cover illustrator and graphics.
+441,487,Docker & Kubernetes,4,2,True,genuine,40.0,"Structured sessions on pods, helm and kubernetes for motivated peers."
+442,491,Digital Marketing,3,4,True,genuine,40.0,Analytics from fundamentals to ads; we will also cover campaigns and conversion.
+443,491,German,2,3,True,genuine,40.0,Pronunciation from fundamentals to cases; we will also cover articles and german.
+444,492,Natural Language Processing,5,2,True,genuine,53.9,"I teach corpus and tokenization, with hands-on practice in bert."
+445,494,AWS Cloud,2,1,True,genuine,38.7,"Practical s3 mentoring: aws, iam, lambda."
+446,495,Project Management,4,2,True,genuine,40.0,"Practical kanban mentoring: agile, sprints, scrum."
+447,495,Hindi,4,4,True,genuine,40.0,"Structured sessions on script, conversational and grammar for motivated peers."
+448,496,C++,3,1,False,genuine,40.0,"Structured sessions on templates, pointers and cpp for motivated peers."
+449,497,Machine Learning,3,2,True,genuine,52.9,"Structured sessions on sklearn, regression and overfitting for motivated peers."
+450,497,Singing,3,1,True,genuine,52.9,"Experienced with breath. Happy to walk you through range, technique and real examples."
+451,499,Stock Market Investing,2,1,True,genuine,40.0,"Experienced with fundamentals. Happy to walk you through analysis, portfolio and real examples."

@@ -1,0 +1,36 @@
+# Optional: run the always-on parts on Render (free tier) for real-time chat and MiniLM embeddings.
+# Render dashboard -> New -> Blueprint -> pick this repo. Then set VITE_SOCKET_URL on Vercel to the
+# skillswap-api URL and AI_SERVICE_URL on skillswap-api to the skillswap-ai URL.
+services:
+  - type: web
+    name: skillswap-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run prisma:generate && npm run build --workspace=apps/api
+    startCommand: npm start --workspace=apps/api
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        sync: false
+      - key: JWT_REFRESH_SECRET
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: AI_SERVICE_URL
+        sync: false
+  - type: web
+    name: skillswap-ai
+    runtime: python
+    plan: free
+    rootDir: apps/ai
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false

@@ -1,0 +1,32 @@
+:root {
+  --ink: #111915;
+  --ink-muted: #2d3e37;
+  --paper: #f8faf9;
+  --paper-card: #ffffff;
+  --paper-subtle: #f0f4f2;
+  --slate: #55655f;
+  --slate-light: #7c8e88;
+  --slate-border: rgba(92, 107, 101, 0.18);
+  --exchange: #1e6f5c;
+  --exchange-hover: #165647;
+  --exchange-light: #e6f2ee;
+  --credit: #c9862b;
+  --credit-hover: #a96e20;
+  --credit-light: #fbf3e8;
+  --alert: #a6382e;
+  --alert-hover: #872c24;
+  --alert-light: #fcebea;
+
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+}
+
+/* Enforce tabular numerals across all numerical readouts */
+.tabular-nums,
+.stat-value,
+.credit-amount,
+.trust-metric,
+.time-slot {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}

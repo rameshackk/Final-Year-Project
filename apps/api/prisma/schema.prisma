@@ -1,0 +1,295 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+  binaryTargets   = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  directUrl  = env("DIRECT_URL")
+  extensions = [pgvector(map: "vector")]
+}
+
+enum Role {
+  LEARNER
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  FROZEN
+  BANNED
+}
+
+enum VerifyMethod {
+  QUIZ
+  CERTIFICATE
+  ENDORSEMENT
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum SessionState {
+  REQUESTED
+  ACCEPTED
+  DECLINED
+  SCHEDULED
+  CANCELLED
+  IN_PROGRESS
+  AWAITING_CONFIRMATION
+  COMPLETED
+  DISPUTED
+  RESOLVED_TEACHER
+  RESOLVED_LEARNER
+}
+
+enum LedgerType {
+  ONBOARDING
+  ESCROW_LOCK
+  ESCROW_RELEASE
+  ESCROW_REFUND
+  PENALTY
+  ADJUSTMENT
+}
+
+enum DoubtStatus {
+  AI_ANSWERED
+  ESCALATED
+  RESOLVED
+}
+
+model User {
+  id               String     @id @default(cuid())
+  email            String     @unique
+  passwordHash     String
+  name             String
+  avatarUrl        String?
+  bio              String?
+  timezone         String     @default("Asia/Kolkata")
+  role             Role       @default(LEARNER)
+  verificationTier Int        @default(0)
+  trustScore       Float      @default(0)
+  trustUpdatedAt   DateTime?
+  isProvisional    Boolean    @default(true)
+  creditBalance    Int        @default(0)
+  status           UserStatus @default(ACTIVE)
+  createdAt        DateTime   @default(now())
+
+  offers          SkillOffer[]
+  wants           SkillWant[]
+  availability    AvailabilitySlot[]
+  taughtSessions  Session[]          @relation("teacher")
+  learnedSessions Session[]          @relation("learner")
+  ledgerEntries   LedgerEntry[]
+  trustEvents     TrustEvent[]
+  credentials     Credential[]
+  messages        Message[]
+  notifications   Notification[]
+}
+
+model Skill {
+  id          String                      @id @default(cuid())
+  name        String                      @unique
+  category    String
+  description String
+  embedding   Unsupported("vector(384)")?
+  offers      SkillOffer[]
+  wants       SkillWant[]
+  sessions    Session[]
+}
+
+model SkillOffer {
+  id          String                      @id @default(cuid())
+  userId      String
+  skillId     String
+  headline    String
+  description String
+  proficiency Int
+  creditCost  Int
+  isVerified  Boolean                     @default(false)
+  verifiedVia VerifyMethod?
+  verifiedAt  DateTime?
+  embedding   Unsupported("vector(384)")?
+  isActive    Boolean                     @default(true)
+  createdAt   DateTime                    @default(now())
+
+  user  User  @relation(fields: [userId], references: [id])
+  skill Skill @relation(fields: [skillId], references: [id])
+
+  @@unique([userId, skillId])
+}
+
+model SkillWant {
+  id          String                      @id @default(cuid())
+  userId      String
+  skillId     String
+  description String
+  targetLevel Int
+  embedding   Unsupported("vector(384)")?
+  createdAt   DateTime                    @default(now())
+
+  user  User  @relation(fields: [userId], references: [id])
+  skill Skill @relation(fields: [skillId], references: [id])
+}
+
+model AvailabilitySlot {
+  id        String @id @default(cuid())
+  userId    String
+  dayOfWeek Int
+  startMin  Int
+  endMin    Int
+  user      User   @relation(fields: [userId], references: [id])
+}
+
+model Credential {
+  id         String       @id @default(cuid())
+  userId     String
+  skillId    String
+  method     VerifyMethod
+  fileUrl    String?
+  quizScore  Float?
+  status     ReviewStatus @default(PENDING)
+  reviewedBy String?
+  reviewNote String?
+  createdAt  DateTime     @default(now())
+  user       User         @relation(fields: [userId], references: [id])
+}
+
+model Session {
+  id             String       @id @default(cuid())
+  teacherId      String
+  learnerId      String
+  skillId        String
+  state          SessionState @default(REQUESTED)
+  scheduledStart DateTime?
+  scheduledEnd   DateTime?
+  creditAmount   Int
+  escrowId       String?
+  matchScore     Float?
+  matchExplain   Json?
+  startedAt      DateTime?
+  endedAt        DateTime?
+  confirmedAt    DateTime?
+  disputeReason  String?
+  createdAt      DateTime     @default(now())
+
+  teacher  User      @relation("teacher", fields: [teacherId], references: [id])
+  learner  User      @relation("learner", fields: [learnerId], references: [id])
+  skill    Skill     @relation(fields: [skillId], references: [id])
+  doubts   Doubt[]
+  reviews  Review[]
+  messages Message[]
+}
+
+model LedgerEntry {
+  id           String     @id @default(cuid())
+  userId       String
+  sessionId    String?
+  type         LedgerType
+  amount       Int
+  balanceAfter Int
+  memo         String
+  createdAt    DateTime   @default(now())
+  user         User       @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+}
+
+model Review {
+  id          String   @id @default(cuid())
+  sessionId   String
+  authorId    String
+  subjectId   String
+  rating      Int
+  comment     String
+  displayAnon Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  session     Session  @relation(fields: [sessionId], references: [id])
+
+  @@unique([sessionId, authorId])
+}
+
+model TrustEvent {
+  id         String   @id @default(cuid())
+  userId     String
+  kind       String
+  delta      Float
+  scoreAfter Float
+  meta       Json?
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id])
+}
+
+model Doubt {
+  id           String      @id @default(cuid())
+  sessionId    String?
+  userId       String
+  skillId      String
+  question     String
+  aiAnswer     String?
+  aiConfidence Float?
+  status       DoubtStatus @default(AI_ANSWERED)
+  teacherReply String?
+  createdAt    DateTime    @default(now())
+  session      Session?    @relation(fields: [sessionId], references: [id])
+}
+
+model FraudFlag {
+  id        String       @id @default(cuid())
+  kind      String
+  severity  Int
+  userIds   String[]
+  evidence  Json
+  status    ReviewStatus @default(PENDING)
+  createdAt DateTime     @default(now())
+}
+
+// ---------------------------------------------------------------------------
+// Paper §5.6 / §5.7: real-time peer chat between learner and teacher (Socket.IO)
+// ---------------------------------------------------------------------------
+model Message {
+  id        String   @id @default(cuid())
+  sessionId String
+  senderId  String
+  body      String
+  createdAt DateTime @default(now())
+  session   Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sender    User     @relation(fields: [senderId], references: [id])
+
+  @@index([sessionId, createdAt])
+}
+
+// Persisted notification centre (live push via Socket.IO, history via REST)
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  type      String // SESSION | CREDIT | DOUBT | REVIEW | CHAT | ADMIN
+  title     String
+  body      String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+// Paper §5.4: exposure log used by the fairness-aware re-ranker and the
+// exposure-fairness metrics (Gini, new-user share) in the admin analytics.
+model MatchImpression {
+  id        String   @id @default(cuid())
+  learnerId String
+  teacherId String
+  offerId   String
+  rank      Int
+  score     Float
+  createdAt DateTime @default(now())
+
+  @@index([teacherId, createdAt])
+  @@index([learnerId, createdAt])
+}

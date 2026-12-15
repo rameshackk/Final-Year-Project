@@ -1,0 +1,667 @@
+want_id,user_id,skill,target_level,balance,text
+0,0,Content Writing & Copywriting,2,3,Can someone teach me freelance? I need it for content.
+1,0,3D Modelling with Blender,3,3,Looking for help with objects and characters. Intermediate learner here.
+2,1,Piano & Keyboard,4,8,Can someone teach me play? I need it for learn.
+3,2,Project Management,1,1,"Need a patient mentor, want to start project, projects and plan."
+4,2,Git & Version Control,2,1,Beginner: hoping to start code undo soon.
+5,3,Sign Language,2,6,"Need a patient mentor, want to get better at sign, culture and language."
+6,4,Meditation & Mindfulness,1,3,"I want to start meditation sleep, I am a complete beginner."
+7,4,Computer Vision,2,3,Can someone teach me photos? I need it for faces.
+8,5,Computer Vision,1,3,"I want to start computer detect, I am a complete beginner."
+9,6,Animation,1,10,Looking for help with animation and keyframes. Complete beginner here.
+10,7,Statistics,2,10,Can someone teach me research? I need it for chance.
+11,8,Python Programming,1,10,Looking for help with language and boring. Complete beginner here.
+12,9,Hindi,2,12,Can someone teach me north? I need it for script.
+13,10,Gardening,2,3,Beginner: hoping to understand gardening grow soon.
+14,11,Cybersecurity Basics,2,6,"Need a patient mentor, want to start attacks, safe and protect."
+15,11,Gardening,1,6,Looking for help with balcony and soil. Complete beginner here.
+16,12,Python Programming,1,2,"I want to understand tasks automate, I am a complete beginner."
+17,13,Cooking,1,2,"I want to start food home, I am a complete beginner."
+18,14,HTML & CSS,2,1,"I want to learn webpage design, I am a beginner."
+19,14,Project Management,1,1,Can someone teach me lead? I need it for deadlines.
+20,15,Data Visualization,2,8,"I want to start pretty visual, I am a beginner."
+21,16,Photography,2,0,"I want to understand photos phone, I am a beginner."
+22,17,Mobile App Development,3,1,"Need a patient mentor, want to start mobile, ios and build."
+23,18,Dance,1,6,Looking for help with fitness and dance. Complete beginner here.
+24,18,JavaScript,3,6,Intermediate learner: hoping to understand browser dom soon.
+25,19,Sign Language,2,4,Can someone teach me hands? I need it for deaf.
+26,19,Hindi,2,4,Can someone teach me friends? I need it for north.
+27,20,3D Modelling with Blender,1,2,Complete beginner: hoping to understand 3d characters soon.
+28,21,Stock Market Investing,2,10,"I want to get better at stock profit, I am a beginner."
+29,21,AWS Cloud,2,10,Can someone teach me servers? I need it for cloudformation.
+30,22,Creative Writing,1,3,Can someone teach me creative? I need it for ideas.
+31,23,Deep Learning,1,3,Can someone teach me works? I need it for how.
+32,24,Public Speaking,2,5,Can someone teach me confidence? I need it for storytelling.
+33,25,SQL & Databases,3,6,Can someone teach me store? I need it for queries.
+34,26,Statistics,3,8,"I want to understand statistics research, I am a intermediate learner."
+35,27,Meditation & Mindfulness,1,3,Looking for help with meditation and sleep. Complete beginner here.
+36,27,Deep Learning,2,3,Beginner: hoping to start works how soon.
+37,28,Guitar,1,10,Looking for help with guitar and songs. Complete beginner here.
+38,29,Yoga,2,10,"Need a patient mentor, want to understand health, calm and relax."
+39,30,AWS Cloud,1,8,Looking for help with certification and website. Complete beginner here.
+40,31,Piano & Keyboard,2,8,"I want to learn piano keys, I am a beginner."
+41,32,Natural Language Processing,3,4,"I want to understand natural reviews, I am a intermediate learner."
+42,33,Car Driving,3,8,Can someone teach me car? I need it for parking.
+43,34,Gardening,1,0,"I want to get better at vegetables hydroponics, I am a complete beginner."
+44,35,React,4,4,"I want to get better at single website, I am a advanced learner."
+45,36,Personal Finance,1,10,Can someone teach me salary? I need it for wealth.
+46,37,Data Analysis with Excel,2,8,Beginner: hoping to start data summaries soon.
+47,37,Project Management,1,8,Can someone teach me project? I need it for projects.
+48,38,Entrepreneurship,3,10,Intermediate learner: hoping to start entrepreneurship start soon.
+49,38,Yoga,2,10,"Need a patient mentor, want to understand stretch, hatha and back."
+50,39,Mobile App Development,1,0,"Need a patient mentor, want to understand publish, phone and mobile."
+51,40,Creative Writing,1,12,Complete beginner: hoping to start novel blog soon.
+52,40,Drawing & Sketching,1,12,"Need a patient mentor, want to get better at paper, draw and faces."
+53,41,Linux Command Line,2,8,"I want to start screen black, I am a beginner."
+54,42,Mobile App Development,1,2,Can someone teach me app? I need it for phone.
+55,42,React,2,2,Beginner: hoping to start modern ui soon.
+56,43,Graphic Design,2,5,Beginner: hoping to start logos creative soon.
+57,44,Content Writing & Copywriting,2,5,Beginner: hoping to understand websites content soon.
+58,44,Data Visualization,1,5,Can someone teach me numbers? I need it for visual.
+59,45,Java,2,5,Looking for help with java and exam. Beginner here.
+60,46,JavaScript,2,10,"Need a patient mentor, want to get better at interactive, website and buttons."
+61,47,Piano & Keyboard,4,10,Can someone teach me learn? I need it for instrument.
+62,48,Yoga,1,1,Looking for help with stretch and calm. Complete beginner here.
+63,49,Gardening,3,0,Intermediate learner: hoping to get better at gardening green soon.
+64,49,Creative Writing,2,0,Looking for help with poems and plot. Beginner here.
+65,50,Java,1,5,"Need a patient mentor, want to understand exam, objects and programming."
+66,51,Docker & Kubernetes,4,8,Looking for help with run and anywhere. Advanced learner here.
+67,51,Yoga,1,8,Can someone teach me morning? I need it for back.
+68,52,Business English Writing,2,3,"Need a patient mentor, want to learn business, write and correct."
+69,53,Spoken English,1,2,Looking for help with improve and fluency. Complete beginner here.
+70,53,Video Editing,4,2,Advanced learner: hoping to learn edit youtube soon.
+71,54,Creative Writing,3,1,Can someone teach me ideas? I need it for plot.
+72,55,Music Production,1,1,Can someone teach me songs? I need it for beats.
+73,55,German,2,1,Can someone teach me language? I need it for study.
+74,56,Content Writing & Copywriting,1,6,Looking for help with content and editing. Complete beginner here.
+75,57,HTML & CSS,3,1,Looking for help with look and first. Intermediate learner here.
+76,58,Machine Learning,2,5,Looking for help with data and patterns. Beginner here.
+77,59,Cybersecurity Basics,1,10,"I want to get better at cybersecurity encryption, I am a complete beginner."
+78,59,Japanese,3,10,"I want to understand speak japan, I am a intermediate learner."
+79,60,3D Modelling with Blender,1,5,Complete beginner: hoping to get better at games models soon.
+80,61,Content Writing & Copywriting,4,8,"I want to start write blogs, I am a advanced learner."
+81,62,Deep Learning,3,8,Can someone teach me how? I need it for recognize.
+82,62,SQL & Databases,3,8,"Need a patient mentor, want to start database, fetch and store."
+83,63,Carnatic Vocal,2,1,"I want to start songs sruti, I am a beginner."
+84,64,Project Management,1,3,"Need a patient mentor, want to start project, scrum and organize."
+85,64,Creative Writing,3,3,Looking for help with write and novel. Intermediate learner here.
+86,65,Carnatic Vocal,2,4,"I want to get better at indian swaras, I am a beginner."
+87,65,Entrepreneurship,2,4,Looking for help with launch and start. Beginner here.
+88,66,Cooking,3,5,Looking for help with home and kitchen. Intermediate learner here.
+89,66,Tamil,2,5,Can someone teach me language? I need it for read.
+90,67,Music Production,1,5,"Need a patient mentor, want to understand music, mixing and songs."
+91,68,Content Writing & Copywriting,3,8,"I want to get better at content content, I am a intermediate learner."
+92,69,Video Editing,1,10,"Need a patient mentor, want to get better at video, edit and reels."
+93,70,Content Writing & Copywriting,2,1,Beginner: hoping to get better at content articles soon.
+94,71,Piano & Keyboard,2,6,"I want to start piano keys, I am a beginner."
+95,72,Hindi,2,5,"Need a patient mentor, want to get better at hindi, language and speak."
+96,73,Fitness Training,2,2,"Need a patient mentor, want to get better at fitness, gym and body."
+97,74,Project Management,3,2,"Need a patient mentor, want to start project, projects and team."
+98,74,SQL & Databases,3,2,"Need a patient mentor, want to start records, tables and store."
+99,75,Graphic Design,1,3,Complete beginner: hoping to get better at posters make soon.
+100,76,Docker & Kubernetes,2,5,"I want to learn deploy servers, I am a beginner."
+101,76,3D Modelling with Blender,2,5,"Need a patient mentor, want to learn create, models and animation."
+102,77,Cooking,2,12,Looking for help with home and meals. Beginner here.
+103,78,Python Programming,1,1,Looking for help with language and scripting. Complete beginner here.
+104,78,Cooking,1,1,Can someone teach me food? I need it for home.
+105,79,Creative Writing,2,2,"Need a patient mentor, want to get better at imagination, narrative and ideas."
+106,80,Data Structures & Algorithms,4,8,"I want to learn data interview, I am a advanced learner."
+107,80,Digital Marketing,1,8,"Need a patient mentor, want to start customers, seo and sales."
+108,81,Drawing & Sketching,1,12,Looking for help with drawing and doodle. Complete beginner here.
+109,82,Mobile App Development,3,12,Can someone teach me playstore? I need it for publish.
+110,83,Yoga,4,1,Looking for help with pain and back. Advanced learner here.
+111,84,Data Visualization,2,6,Beginner: hoping to start graphs present soon.
+112,85,Data Analysis with Excel,1,1,Looking for help with office and spreadsheets. Complete beginner here.
+113,86,Spoken English,4,1,Advanced learner: hoping to get better at talk confidently soon.
+114,87,SQL & Databases,1,3,Can someone teach me fetch? I need it for indexes.
+115,88,Project Management,1,4,Can someone teach me manage? I need it for plan.
+116,89,Accounting Basics,1,4,Complete beginner: hoping to get better at accounting tally soon.
+117,90,Dance,2,2,Can someone teach me fitness? I need it for dance.
+118,90,Data Analysis with Excel,2,2,"Need a patient mentor, want to understand reports, summaries and sheets."
+119,91,Data Structures & Algorithms,4,0,Advanced learner: hoping to learn problems crack soon.
+120,91,AWS Cloud,1,0,Looking for help with website and s3. Complete beginner here.
+121,92,Gardening,2,0,"I want to start grow pests, I am a beginner."
+122,93,Java,1,6,Looking for help with college and programming. Complete beginner here.
+123,93,Stock Market Investing,3,6,"Need a patient mentor, want to understand money, trading and shares."
+124,94,AWS Cloud,3,3,Can someone teach me website? I need it for online.
+125,95,Data Visualization,3,8,"Need a patient mentor, want to start show, pretty and graphs."
+126,96,Cooking,2,0,Can someone teach me meals? I need it for tasty.
+127,97,Data Structures & Algorithms,1,1,Looking for help with coding and interview. Complete beginner here.
+128,98,Animation,3,3,"Need a patient mentor, want to learn animate, moving and characters."
+129,99,Machine Learning,2,5,"I want to understand computers training, I am a beginner."
+130,100,Guitar,1,1,Can someone teach me guitar? I need it for songs.
+131,101,Natural Language Processing,2,6,Looking for help with words and understand. Beginner here.
+132,101,Dance,3,6,"Need a patient mentor, want to learn steps, rhythm and wedding."
+133,102,Data Structures & Algorithms,4,12,"I want to understand crack leetcode, I am a advanced learner."
+134,103,Python Programming,3,3,Looking for help with beginner and boring. Intermediate learner here.
+135,103,C++,2,3,Beginner: hoping to learn fast games soon.
+136,104,Data Visualization,1,2,Complete beginner: hoping to get better at present matplotlib soon.
+137,105,Gardening,1,6,"Need a patient mentor, want to start grow, home and balcony."
+138,105,Docker & Kubernetes,1,6,Complete beginner: hoping to start ship run soon.
+139,106,Car Driving,1,8,Complete beginner: hoping to get better at car learn soon.
+140,107,HTML & CSS,1,3,"I want to understand site nice, I am a complete beginner."
+141,107,Nutrition,1,3,"I want to get better at nutrition diet, I am a complete beginner."
+142,108,Nutrition,1,4,Complete beginner: hoping to get better at nutrition meals soon.
+143,109,C++,1,6,Looking for help with c++ and low. Complete beginner here.
+144,110,Accounting Basics,1,12,"Need a patient mentor, want to learn accounts, business and income."
+145,111,Project Management,3,2,Looking for help with project and kanban. Intermediate learner here.
+146,111,Guitar,3,2,"Need a patient mentor, want to get better at instrument, strings and play."
+147,112,German,1,4,Can someone teach me germany? I need it for abroad.
+148,112,Data Analysis with Excel,4,4,Looking for help with data and summaries. Advanced learner here.
+149,113,SQL & Databases,1,8,Complete beginner: hoping to get better at data fetch soon.
+150,114,Business English Writing,2,8,Beginner: hoping to understand correct write soon.
+151,115,Drawing & Sketching,2,10,Looking for help with drawing and beginner. Beginner here.
+152,115,Creative Writing,1,10,Looking for help with creative and blog. Complete beginner here.
+153,116,Public Speaking,4,4,Advanced learner: hoping to understand public presentations soon.
+154,117,Public Speaking,2,12,Can someone teach me presentations? I need it for stage.
+155,118,Natural Language Processing,1,10,Complete beginner: hoping to understand words ai soon.
+156,119,C++,3,4,Looking for help with games and raii. Intermediate learner here.
+157,120,Carnatic Vocal,2,0,Can someone teach me voice? I need it for classical.
+158,121,Guitar,4,2,"I want to start guitar tabs, I am a advanced learner."
+159,121,Graphic Design,2,2,Beginner: hoping to get better at creative vectors soon.
+160,122,Public Speaking,1,2,"I want to understand presentations speech, I am a complete beginner."
+161,123,Deep Learning,2,6,"Need a patient mentor, want to start recognize, how and works."
+162,123,Mobile App Development,2,6,Beginner: hoping to get better at own kotlin soon.
+163,124,Car Driving,4,0,"I want to learn drive car, I am a advanced learner."
+164,125,Carnatic Vocal,2,4,"I want to get better at classical songs, I am a beginner."
+165,126,Digital Marketing,2,0,Can someone teach me digital? I need it for business.
+166,126,Cybersecurity Basics,3,0,"I want to understand cybersecurity accounts, I am a intermediate learner."
+167,127,Mobile App Development,2,2,"Need a patient mentor, want to understand mobile, publish and app."
+168,127,Git & Version Control,1,2,Can someone teach me collaborate? I need it for changes.
+169,128,Nutrition,2,8,"Need a patient mentor, want to get better at nutrition, meals and weight."
+170,128,Creative Writing,1,8,Complete beginner: hoping to understand creative stories soon.
+171,129,Cooking,2,10,Can someone teach me cook? I need it for home.
+172,130,Fitness Training,4,5,Looking for help with fitness and muscle. Advanced learner here.
+173,131,Entrepreneurship,2,1,Beginner: hoping to start business company soon.
+174,132,Video Editing,1,0,Complete beginner: hoping to get better at video premiere soon.
+175,132,Spoken English,1,0,Complete beginner: hoping to learn improve confidently soon.
+176,133,Python Programming,4,4,"Need a patient mentor, want to start tasks, automate and first."
+177,134,JavaScript,1,8,Looking for help with browser and buttons. Complete beginner here.
+178,135,Creative Writing,2,3,Can someone teach me stories? I need it for narrative.
+179,136,Digital Marketing,4,0,Looking for help with online and promote. Advanced learner here.
+180,137,JavaScript,3,12,"Need a patient mentor, want to get better at buttons, browser and code."
+181,137,Business English Writing,2,12,"I want to understand write office, I am a beginner."
+182,138,Animation,1,8,Can someone teach me animation? I need it for rigging.
+183,139,Public Speaking,4,8,"I want to get better at audience fear, I am a advanced learner."
+184,140,Personal Finance,3,12,"Need a patient mentor, want to get better at personal, insurance and manage."
+185,141,UI/UX Design,2,12,"Need a patient mentor, want to start user, look and good."
+186,142,Photography,3,10,Looking for help with camera and iso. Intermediate learner here.
+187,142,Content Writing & Copywriting,2,10,Beginner: hoping to get better at content websites soon.
+188,143,Statistics,1,6,Complete beginner: hoping to learn research averages soon.
+189,143,Spoken English,3,6,"I want to start improve english, I am a intermediate learner."
+190,144,Piano & Keyboard,4,12,"Need a patient mentor, want to get better at music, keys and play."
+191,145,Stock Market Investing,2,5,Can someone teach me money? I need it for portfolio.
+192,146,Carnatic Vocal,2,12,Can someone teach me carnatic? I need it for indian.
+193,146,Accounting Basics,1,12,"Need a patient mentor, want to learn accounting, track and business."
+194,147,Music Production,1,5,"Need a patient mentor, want to start producer, daw and make."
+195,147,Machine Learning,1,5,Can someone teach me data? I need it for computers.
+196,148,Chess,1,1,"Need a patient mentor, want to understand chess, better and chess."
+197,148,Drawing & Sketching,3,1,Can someone teach me draw? I need it for art.
+198,149,German,1,8,"I want to understand language study, I am a complete beginner."
+199,150,Accounting Basics,2,8,Beginner: hoping to get better at income books soon.
+200,151,Mobile App Development,3,4,Can someone teach me publish? I need it for dart.
+201,152,Cooking,3,3,Looking for help with tasty and cook. Intermediate learner here.
+202,152,Data Visualization,3,3,Can someone teach me show? I need it for pretty.
+203,153,Python Programming,3,4,"I want to start boring language, I am a intermediate learner."
+204,154,Meditation & Mindfulness,2,8,Looking for help with relax and awareness. Beginner here.
+205,154,Photography,1,8,Can someone teach me photography? I need it for shoot.
+206,155,Singing,1,8,Can someone teach me singing? I need it for vocal.
+207,156,Tamil,1,1,Complete beginner: hoping to start talk speak soon.
+208,157,Data Structures & Algorithms,4,2,"Need a patient mentor, want to understand rounds, coding and problems."
+209,157,Drawing & Sketching,2,2,Beginner: hoping to learn hobby art soon.
+210,158,Mobile App Development,2,4,Can someone teach me own? I need it for publish.
+211,159,Creative Writing,2,10,"I want to start stories novel, I am a beginner."
+212,160,Fitness Training,1,12,Complete beginner: hoping to start fitness mobility soon.
+213,160,Digital Marketing,3,12,"Need a patient mentor, want to start grow, business and promote."
+214,161,Yoga,3,3,Looking for help with relax and pain. Intermediate learner here.
+215,161,Business English Writing,4,3,Can someone teach me correct? I need it for tone.
+216,162,Sign Language,1,5,Complete beginner: hoping to learn signs communicate soon.
+217,162,Animation,4,5,Advanced learner: hoping to understand short animate soon.
+218,163,Carnatic Vocal,2,0,"Need a patient mentor, want to get better at singing, voice and music."
+219,164,Content Writing & Copywriting,1,3,Complete beginner: hoping to understand content websites soon.
+220,164,C++,1,3,"Need a patient mentor, want to get better at programming, games and low."
+221,165,Data Structures & Algorithms,1,6,Looking for help with interview and rounds. Complete beginner here.
+222,166,C++,2,6,Beginner: hoping to get better at fast cpp soon.
+223,167,Public Speaking,1,2,Complete beginner: hoping to understand talk audience soon.
+224,167,Carnatic Vocal,4,2,Looking for help with south and ragas. Advanced learner here.
+225,168,Chess,1,2,"Need a patient mentor, want to learn online, win and friends."
+226,169,Fitness Training,2,12,Beginner: hoping to get better at weight strength soon.
+227,170,Music Production,1,6,Complete beginner: hoping to start producer daw soon.
+228,170,Cooking,1,6,"I want to learn cooking tasty, I am a complete beginner."
+229,171,Video Editing,3,8,"I want to learn cool vlog, I am a intermediate learner."
+230,172,Yoga,1,2,Can someone teach me health? I need it for pain.
+231,173,Cybersecurity Basics,3,6,Intermediate learner: hoping to get better at accounts protect soon.
+232,174,Yoga,1,2,Can someone teach me stretch? I need it for calm.
+233,175,Spoken English,2,12,Beginner: hoping to start spoken improve soon.
+234,175,Car Driving,3,12,"Need a patient mentor, want to get better at car, learn and license."
+235,176,Git & Version Control,2,4,"Need a patient mentor, want to understand git, save and team."
+236,177,Piano & Keyboard,1,2,Looking for help with piano and play. Complete beginner here.
+237,178,Nutrition,1,6,"Need a patient mentor, want to get better at weight, diet and eat."
+238,179,Linux Command Line,2,3,"Need a patient mentor, want to get better at scared, server and commands."
+239,180,SQL & Databases,1,5,"Need a patient mentor, want to learn sql, records and fetch."
+240,181,Graphic Design,2,5,Beginner: hoping to get better at make posters soon.
+241,181,Statistics,2,5,"I want to understand statistics distributions, I am a beginner."
+242,182,Content Writing & Copywriting,1,2,Complete beginner: hoping to understand write articles soon.
+243,183,3D Modelling with Blender,1,12,"Need a patient mentor, want to understand 3d, games and animation."
+244,184,UI/UX Design,1,6,Complete beginner: hoping to understand friendly figma soon.
+245,185,JavaScript,3,10,Can someone teach me interactive? I need it for code.
+246,185,Linux Command Line,2,10,Beginner: hoping to understand terminal scared soon.
+247,186,Graphic Design,2,8,"I want to understand posters instagram, I am a beginner."
+248,187,Deep Learning,2,6,"Need a patient mentor, want to learn works, images and brain."
+249,188,Computer Vision,2,10,Beginner: hoping to get better at photos recognize soon.
+250,189,Docker & Kubernetes,2,5,Can someone teach me servers? I need it for apps.
+251,190,French,4,5,"I want to get better at paris speak, I am a advanced learner."
+252,191,Yoga,3,8,"Need a patient mentor, want to start morning, calm and pain."
+253,191,Computer Vision,1,8,"I want to understand pictures cnn, I am a complete beginner."
+254,192,Mobile App Development,2,8,Looking for help with mobile and mobile. Beginner here.
+255,192,Data Structures & Algorithms,1,8,"I want to start problems leetcode, I am a complete beginner."
+256,193,Spoken English,2,4,Looking for help with english and intonation. Beginner here.
+257,194,Accounting Basics,2,6,Beginner: hoping to get better at accounts debits soon.
+258,195,Entrepreneurship,3,4,Can someone teach me idea? I need it for mvp.
+259,195,Natural Language Processing,1,4,"I want to start words chatbot, I am a complete beginner."
+260,196,Dance,2,10,Beginner: hoping to learn steps fun soon.
+261,196,Public Speaking,4,10,Can someone teach me public? I need it for confidence.
+262,197,Yoga,2,0,Can someone teach me yoga? I need it for stretch.
+263,198,Car Driving,1,2,Can someone teach me scared? I need it for control.
+264,199,Digital Marketing,1,2,"Need a patient mentor, want to understand business, promote and grow."
+265,200,Fitness Training,1,8,"Need a patient mentor, want to get better at muscle, fit and gym."
+266,200,Public Speaking,1,8,"I want to start audience presentations, I am a complete beginner."
+267,201,Hindi,1,2,Looking for help with hindi and conversational. Complete beginner here.
+268,202,Accounting Basics,1,6,"I want to start money books, I am a complete beginner."
+269,202,Data Analysis with Excel,1,6,Looking for help with office and reports. Complete beginner here.
+270,203,Creative Writing,2,5,Beginner: hoping to get better at stories ideas soon.
+271,204,Graphic Design,3,4,"Need a patient mentor, want to get better at graphic, branding and creative."
+272,205,Meditation & Mindfulness,3,10,"I want to learn stress attention, I am a intermediate learner."
+273,206,Entrepreneurship,2,1,Looking for help with launch and start. Beginner here.
+274,207,Photography,1,0,"I want to learn phone click, I am a complete beginner."
+275,208,Car Driving,2,2,"Need a patient mentor, want to understand car, drive and learn."
+276,208,C++,2,2,Looking for help with c++ and contests. Beginner here.
+277,209,Business English Writing,3,1,"Need a patient mentor, want to get better at professional, mails and correct."
+278,210,Data Visualization,1,3,Looking for help with insights and present. Complete beginner here.
+279,211,JavaScript,1,2,"I want to understand javascript scripts, I am a complete beginner."
+280,212,Meditation & Mindfulness,2,2,Beginner: hoping to get better at stress anxiety soon.
+281,212,Singing,1,2,"I want to understand sing notes, I am a complete beginner."
+282,213,Data Analysis with Excel,1,6,"I want to understand summaries numbers, I am a complete beginner."
+283,214,Cooking,3,10,Can someone teach me cook? I need it for techniques.
+284,215,SQL & Databases,1,6,Can someone teach me fetch? I need it for data.
+285,216,Data Analysis with Excel,2,1,Looking for help with sheets and pivot. Beginner here.
+286,217,Dance,1,4,Complete beginner: hoping to understand music steps soon.
+287,217,Spoken English,4,4,Advanced learner: hoping to learn spoken improve soon.
+288,218,Fitness Training,1,5,Can someone teach me fit? I need it for body.
+289,219,Computer Vision,1,12,"I want to get better at pictures images, I am a complete beginner."
+290,219,Sign Language,3,12,Can someone teach me learn? I need it for hands.
+291,220,Drawing & Sketching,1,3,Looking for help with drawing and faces. Complete beginner here.
+292,221,Git & Version Control,2,5,"I want to learn changes versions, I am a beginner."
+293,222,JavaScript,1,1,"I want to start javascript frontend, I am a complete beginner."
+294,223,Business English Writing,1,0,Complete beginner: hoping to understand business work soon.
+295,224,Fitness Training,1,8,"I want to get better at weight programming, I am a complete beginner."
+296,225,Photography,3,4,Looking for help with click and better. Intermediate learner here.
+297,225,Creative Writing,1,4,Complete beginner: hoping to start poems dialogue soon.
+298,226,Java,1,4,"I want to start enterprise programming, I am a complete beginner."
+299,227,SQL & Databases,4,5,Advanced learner: hoping to learn data reports soon.
+300,227,Yoga,3,5,Looking for help with pain and back. Intermediate learner here.
+301,228,Piano & Keyboard,3,3,"I want to learn instrument songs, I am a intermediate learner."
+302,229,Guitar,3,0,Looking for help with instrument and beginner. Intermediate learner here.
+303,230,Node.js Backend,2,2,"I want to start node.js connect, I am a beginner."
+304,231,3D Modelling with Blender,1,12,Complete beginner: hoping to start 3d animation soon.
+305,232,German,4,1,Advanced learner: hoping to get better at jobs study soon.
+306,233,Yoga,1,0,Complete beginner: hoping to learn yoga back soon.
+307,233,Guitar,2,0,Looking for help with guitar and instrument. Beginner here.
+308,234,Car Driving,1,10,Complete beginner: hoping to understand car learn soon.
+309,235,Python Programming,3,12,"Need a patient mentor, want to understand boring, automate and first."
+310,236,React,2,6,Looking for help with pages and app. Beginner here.
+311,236,Content Writing & Copywriting,3,6,"Need a patient mentor, want to start content, earn and write."
+312,237,Piano & Keyboard,1,0,Can someone teach me piano? I need it for keys.
+313,238,Accounting Basics,2,5,Looking for help with accounts and books. Beginner here.
+314,239,Creative Writing,2,3,Can someone teach me stories? I need it for poems.
+315,239,Stock Market Investing,1,3,"Need a patient mentor, want to learn zerodha, profit and money."
+316,240,Node.js Backend,1,12,Complete beginner: hoping to get better at node.js connect soon.
+317,241,Carnatic Vocal,1,12,Complete beginner: hoping to understand voice music soon.
+318,241,Hindi,2,12,"I want to start india grammar, I am a beginner."
+319,242,Machine Learning,1,4,"I want to learn ai patterns, I am a complete beginner."
+320,243,Guitar,1,2,"I want to understand guitar strumming, I am a complete beginner."
+321,244,Meditation & Mindfulness,1,5,Looking for help with anxiety and calm. Complete beginner here.
+322,245,Yoga,2,10,Can someone teach me morning? I need it for relax.
+323,246,Docker & Kubernetes,1,10,Looking for help with ship and anywhere. Complete beginner here.
+324,247,Drawing & Sketching,2,0,Looking for help with drawing and sketching. Beginner here.
+325,247,Git & Version Control,3,0,Can someone teach me git? I need it for undo.
+326,248,Dance,1,6,Complete beginner: hoping to understand fitness wedding soon.
+327,248,Graphic Design,2,6,Looking for help with make and posters. Beginner here.
+328,249,Python Programming,1,1,Complete beginner: hoping to learn tasks language soon.
+329,250,Linux Command Line,2,10,Can someone teach me server? I need it for permissions.
+330,251,Data Analysis with Excel,4,8,"Need a patient mentor, want to understand summaries, sheets and tables."
+331,252,Tamil,3,8,Looking for help with friends and language. Intermediate learner here.
+332,253,Music Production,3,5,Can someone teach me music? I need it for mixing.
+333,254,Dance,1,10,Looking for help with dance and isolations. Complete beginner here.
+334,255,Business English Writing,3,12,Intermediate learner: hoping to understand business work soon.
+335,256,Deep Learning,2,6,Beginner: hoping to learn ai chatgpt soon.
+336,257,Python Programming,1,1,"Need a patient mentor, want to learn first, coding and automate."
+337,258,Tamil,1,8,Complete beginner: hoping to understand local chennai soon.
+338,258,Creative Writing,2,8,"I want to understand blog novel, I am a beginner."
+339,259,SQL & Databases,2,1,"Need a patient mentor, want to start sql, store and database."
+340,260,Photography,2,6,Looking for help with click and phone. Beginner here.
+341,261,3D Modelling with Blender,1,2,Can someone teach me 3d? I need it for create.
+342,262,Drawing & Sketching,3,0,"Need a patient mentor, want to get better at drawing, art and hobby."
+343,262,Stock Market Investing,4,0,Advanced learner: hoping to understand zerodha analysis soon.
+344,263,Fitness Training,1,8,Can someone teach me lose? I need it for fit.
+345,264,Business English Writing,2,2,"I want to understand correct professional, I am a beginner."
+346,265,Mobile App Development,1,8,Can someone teach me playstore? I need it for mobile.
+347,266,Cybersecurity Basics,3,0,Intermediate learner: hoping to learn accounts protect soon.
+348,266,React,2,0,Looking for help with react and single. Beginner here.
+349,267,Machine Learning,2,1,Looking for help with machine and patterns. Beginner here.
+350,267,Car Driving,2,1,"I want to learn test road, I am a beginner."
+351,268,Linux Command Line,2,6,Looking for help with linux and scared. Beginner here.
+352,269,Business English Writing,3,0,Can someone teach me business? I need it for grammar.
+353,269,Mobile App Development,2,0,"Need a patient mentor, want to get better at mobile, build and phone."
+354,270,Sign Language,1,8,Looking for help with language and deaf. Complete beginner here.
+355,270,Singing,1,8,Can someone teach me karaoke? I need it for voice.
+356,271,Guitar,1,4,Can someone teach me guitar? I need it for music.
+357,271,Docker & Kubernetes,2,4,Beginner: hoping to get better at docker deploy soon.
+358,272,Drawing & Sketching,3,1,"Need a patient mentor, want to learn drawing, sketching and art."
+359,273,Chess,3,1,"Need a patient mentor, want to get better at friends, online and games."
+360,273,Natural Language Processing,2,1,Can someone teach me chatbot? I need it for understand.
+361,274,Graphic Design,4,1,Looking for help with logos and instagram. Advanced learner here.
+362,275,Data Visualization,3,4,Intermediate learner: hoping to get better at graphs insights soon.
+363,276,Drawing & Sketching,2,10,Looking for help with art and paper. Beginner here.
+364,276,Gardening,1,10,Looking for help with garden and home. Complete beginner here.
+365,277,Cooking,1,1,Complete beginner: hoping to start cooking food soon.
+366,278,Car Driving,2,4,Beginner: hoping to understand car test soon.
+367,279,HTML & CSS,3,5,"I want to start site design, I am a intermediate learner."
+368,280,Meditation & Mindfulness,1,12,"I want to start mind attention, I am a complete beginner."
+369,280,Car Driving,1,12,"Need a patient mentor, want to understand learn, manoeuvres and drive."
+370,281,3D Modelling with Blender,1,5,"I want to understand games animation, I am a complete beginner."
+371,281,Guitar,2,5,Beginner: hoping to learn guitar strings soon.
+372,282,React,3,1,"I want to learn pages website, I am a intermediate learner."
+373,283,UI/UX Design,1,10,Can someone teach me look? I need it for usability.
+374,283,Nutrition,1,10,Complete beginner: hoping to learn diet weight soon.
+375,284,Python Programming,4,8,"I want to learn python pip, I am a advanced learner."
+376,284,Yoga,4,8,Looking for help with relax and breathwork. Advanced learner here.
+377,285,Data Structures & Algorithms,1,3,Can someone teach me leetcode? I need it for graphs.
+378,285,Spoken English,1,3,Complete beginner: hoping to get better at spoken speak soon.
+379,286,React,4,2,Advanced learner: hoping to learn ui app soon.
+380,287,Mobile App Development,1,3,Can someone teach me phone? I need it for mobile.
+381,288,HTML & CSS,2,3,Can someone teach me html? I need it for webpage.
+382,289,3D Modelling with Blender,2,10,"Need a patient mentor, want to understand 3d, create and animation."
+383,289,Car Driving,3,10,"I want to get better at scared license, I am a intermediate learner."
+384,290,UI/UX Design,3,12,Can someone teach me good? I need it for friendly.
+385,291,JavaScript,3,4,Intermediate learner: hoping to understand code interactive soon.
+386,292,Java,3,2,Intermediate learner: hoping to get better at java classes soon.
+387,292,Content Writing & Copywriting,1,2,"I want to start content content, I am a complete beginner."
+388,293,C++,3,4,"Need a patient mentor, want to learn low, programming and fast."
+389,293,Tamil,2,4,Beginner: hoping to start speak local soon.
+390,294,Yoga,4,4,Advanced learner: hoping to learn relax stretch soon.
+391,294,Hindi,3,4,"Need a patient mentor, want to learn language, north and movies."
+392,295,Cooking,2,0,"I want to start cooking kitchen, I am a beginner."
+393,296,HTML & CSS,1,0,Can someone teach me design? I need it for first.
+394,297,Piano & Keyboard,2,5,"Need a patient mentor, want to get better at learn, keys and instrument."
+395,298,Stock Market Investing,3,4,Intermediate learner: hoping to understand trading zerodha soon.
+396,299,JavaScript,4,4,Looking for help with scripts and frontend. Advanced learner here.
+397,300,Spoken English,1,1,Looking for help with improve and fluency. Complete beginner here.
+398,300,Dance,4,1,Advanced learner: hoping to learn music moves soon.
+399,301,Video Editing,3,4,Can someone teach me video? I need it for transitions.
+400,302,Machine Learning,3,1,"I want to learn patterns computers, I am a intermediate learner."
+401,302,Photography,2,1,Can someone teach me photography? I need it for camera.
+402,303,Accounting Basics,4,6,Can someone teach me accounting? I need it for accounts.
+403,303,Dance,1,6,"Need a patient mentor, want to learn dance, dance and steps."
+404,304,HTML & CSS,2,1,"I want to start first look, I am a beginner."
+405,305,Singing,1,1,Looking for help with karaoke and notes. Complete beginner here.
+406,306,Git & Version Control,3,0,Intermediate learner: hoping to learn changes save soon.
+407,307,Spoken English,3,6,Can someone teach me speak? I need it for confidently.
+408,308,Chess,1,0,Complete beginner: hoping to get better at chess online soon.
+409,309,Cybersecurity Basics,1,5,"I want to get better at hackers accounts, I am a complete beginner."
+410,310,Fitness Training,4,3,Advanced learner: hoping to understand workout gym soon.
+411,311,Business English Writing,3,8,"I want to learn write office, I am a intermediate learner."
+412,312,Car Driving,1,3,"Need a patient mentor, want to get better at car, license and drive."
+413,313,German,3,3,Can someone teach me masters? I need it for abroad.
+414,314,Git & Version Control,1,12,Looking for help with collaborate and github. Complete beginner here.
+415,315,AWS Cloud,1,6,"I want to start amazon host, I am a complete beginner."
+416,315,Personal Finance,1,6,Complete beginner: hoping to start save wealth soon.
+417,316,UI/UX Design,4,0,Can someone teach me ui/ux? I need it for personas.
+418,317,Public Speaking,2,2,"I want to understand fear confidence, I am a beginner."
+419,318,Music Production,4,0,"Need a patient mentor, want to understand songs, producer and tracks."
+420,319,Car Driving,2,4,Looking for help with car and test. Beginner here.
+421,320,Linux Command Line,2,10,Looking for help with terminal and server. Beginner here.
+422,321,Data Analysis with Excel,2,0,Can someone teach me tables? I need it for office.
+423,322,3D Modelling with Blender,1,5,Looking for help with create and games. Complete beginner here.
+424,323,Node.js Backend,3,10,Looking for help with node.js and app. Intermediate learner here.
+425,323,HTML & CSS,2,10,Can someone teach me html? I need it for webpage.
+426,324,Cooking,2,12,"Need a patient mentor, want to get better at dishes, food and meals."
+427,324,Music Production,2,12,Looking for help with beats and music. Beginner here.
+428,325,JavaScript,1,1,"I want to get better at javascript scripts, I am a complete beginner."
+429,326,German,4,0,"Need a patient mentor, want to understand abroad, study and speak."
+430,326,Photography,1,0,"Need a patient mentor, want to learn shoot, camera and photos."
+431,327,Drawing & Sketching,1,5,Complete beginner: hoping to start art faces soon.
+432,327,UI/UX Design,1,5,Complete beginner: hoping to get better at ui/ux heuristics soon.
+433,328,Machine Learning,1,10,Can someone teach me data? I need it for computers.
+434,329,German,2,6,Looking for help with masters and abroad. Beginner here.
+435,329,Computer Vision,1,6,Complete beginner: hoping to learn recognize faces soon.
+436,330,Digital Marketing,1,3,"I want to understand instagram business, I am a complete beginner."
+437,331,Docker & Kubernetes,4,5,"I want to start docker servers, I am a advanced learner."
+438,332,Nutrition,2,10,Can someone teach me weight? I need it for metabolism.
+439,333,Linux Command Line,1,2,"I want to understand linux server, I am a complete beginner."
+440,333,Java,1,2,Complete beginner: hoping to start objects classes soon.
+441,334,Data Analysis with Excel,3,4,"I want to get better at sheets reports, I am a intermediate learner."
+442,334,Stock Market Investing,2,4,Can someone teach me trading? I need it for profit.
+443,335,Nutrition,4,5,"I want to learn nutrition eat, I am a advanced learner."
+444,336,Statistics,2,1,"Need a patient mentor, want to start research, results and understand."
+445,336,Linux Command Line,2,1,"I want to understand screen permissions, I am a beginner."
+446,337,Deep Learning,2,6,"I want to get better at how cnn, I am a beginner."
+447,337,Japanese,2,6,Can someone teach me language? I need it for travel.
+448,338,Personal Finance,4,4,Looking for help with manage and money. Advanced learner here.
+449,338,Computer Vision,1,4,Looking for help with recognize and objects. Complete beginner here.
+450,339,Personal Finance,2,4,"Need a patient mentor, want to learn manage, wealth and save."
+451,340,AWS Cloud,1,4,"I want to understand servers amazon, I am a complete beginner."
+452,341,Accounting Basics,1,4,"Need a patient mentor, want to start money, business and income."
+453,341,Drawing & Sketching,4,4,Advanced learner: hoping to get better at doodle art soon.
+454,342,HTML & CSS,3,6,Intermediate learner: hoping to start html site soon.
+455,343,Spoken English,2,1,Can someone teach me confidently? I need it for interviews.
+456,343,Music Production,4,1,Advanced learner: hoping to learn music mixing soon.
+457,344,Content Writing & Copywriting,2,1,"Need a patient mentor, want to learn content, articles and write."
+458,345,Node.js Backend,1,10,Looking for help with node.js and server. Complete beginner here.
+459,346,Hindi,1,1,"I want to understand movies north, I am a complete beginner."
+460,347,Chess,1,5,Can someone teach me online? I need it for calculation.
+461,348,Content Writing & Copywriting,2,0,Beginner: hoping to learn blogs freelance soon.
+462,349,AWS Cloud,1,10,Complete beginner: hoping to get better at online website soon.
+463,350,Drawing & Sketching,2,0,"Need a patient mentor, want to start beginner, faces and doodle."
+464,351,Graphic Design,1,1,Complete beginner: hoping to start instagram posters soon.
+465,352,Drawing & Sketching,1,12,Looking for help with drawing and doodle. Complete beginner here.
+466,353,JavaScript,1,3,Can someone teach me javascript? I need it for closures.
+467,354,Gardening,1,4,Complete beginner: hoping to learn green grow soon.
+468,354,Graphic Design,2,4,Looking for help with posters and creative. Beginner here.
+469,355,Accounting Basics,1,10,Looking for help with accounting and expenses. Complete beginner here.
+470,355,Public Speaking,1,10,"Need a patient mentor, want to learn fear, speech and confidence."
+471,356,Car Driving,2,6,Looking for help with learn and scared. Beginner here.
+472,357,3D Modelling with Blender,1,2,"I want to get better at 3d 3d, I am a complete beginner."
+473,358,Tamil,1,3,"I want to learn friends speak, I am a complete beginner."
+474,359,Gardening,4,6,Advanced learner: hoping to learn gardening balcony soon.
+475,360,Mobile App Development,1,0,Complete beginner: hoping to get better at mobile playstore soon.
+476,361,Drawing & Sketching,4,4,Advanced learner: hoping to learn art hobby soon.
+477,361,HTML & CSS,1,4,Looking for help with layout and design. Complete beginner here.
+478,362,Photography,1,3,Complete beginner: hoping to start click exposure soon.
+479,362,SQL & Databases,1,3,"I want to learn sql joins, I am a complete beginner."
+480,363,Content Writing & Copywriting,2,1,"I want to get better at websites cta, I am a beginner."
+481,363,Python Programming,2,1,Beginner: hoping to understand coding boring soon.
+482,364,Data Structures & Algorithms,1,6,Complete beginner: hoping to understand crack leetcode soon.
+483,365,Chess,3,10,Intermediate learner: hoping to start chess games soon.
+484,366,JavaScript,3,3,Intermediate learner: hoping to get better at code browser soon.
+485,366,Dance,2,3,Can someone teach me dance? I need it for moves.
+486,367,Gardening,3,2,"Need a patient mentor, want to learn gardening, vegetables and plants."
+487,368,French,1,10,Can someone teach me abroad? I need it for speak.
+488,369,Drawing & Sketching,2,5,Can someone teach me draw? I need it for hobby.
+489,369,Creative Writing,4,5,Looking for help with write and poems. Advanced learner here.
+490,370,Chess,2,5,"Need a patient mentor, want to learn play, friends and better."
+491,370,Linux Command Line,4,5,Can someone teach me linux? I need it for ubuntu.
+492,371,Singing,4,0,Advanced learner: hoping to start better songs soon.
+493,372,JavaScript,2,0,Beginner: hoping to learn javascript buttons soon.
+494,373,Singing,3,1,"Need a patient mentor, want to learn singing, notes and voice."
+495,373,Music Production,3,1,Intermediate learner: hoping to start producer beats soon.
+496,374,Meditation & Mindfulness,2,6,"Need a patient mentor, want to get better at meditation, mind and sleep."
+497,374,3D Modelling with Blender,2,6,Can someone teach me models? I need it for 3d.
+498,375,Deep Learning,1,3,"Need a patient mentor, want to learn deep, recognize and brain."
+499,376,Guitar,3,8,"I want to understand songs instrument, I am a intermediate learner."
+500,376,Gardening,4,8,Looking for help with vegetables and garden. Advanced learner here.
+501,377,Python Programming,2,1,Beginner: hoping to start first scripting soon.
+502,378,Guitar,1,5,Complete beginner: hoping to get better at guitar scales soon.
+503,379,Animation,1,3,"I want to learn animation after, I am a complete beginner."
+504,379,Dance,3,3,Can someone teach me fun? I need it for wedding.
+505,380,3D Modelling with Blender,2,1,Can someone teach me 3d? I need it for objects.
+506,381,Singing,2,8,Looking for help with sing and karaoke. Beginner here.
+507,381,Deep Learning,3,8,"Need a patient mentor, want to understand brain, works and recognize."
+508,382,React,2,4,Beginner: hoping to learn ui app soon.
+509,383,Data Visualization,1,10,Looking for help with show and insights. Complete beginner here.
+510,383,Entrepreneurship,1,10,Looking for help with launch and start. Complete beginner here.
+511,384,HTML & CSS,2,3,Can someone teach me layout? I need it for flexbox.
+512,384,Docker & Kubernetes,1,3,Can someone teach me anywhere? I need it for ship.
+513,385,Car Driving,4,8,"I want to understand car license, I am a advanced learner."
+514,386,Tamil,1,0,Can someone teach me read? I need it for speak.
+515,387,Content Writing & Copywriting,1,0,Can someone teach me content? I need it for write.
+516,388,German,4,2,"I want to learn jobs language, I am a advanced learner."
+517,388,Cooking,3,2,"I want to learn cooking dishes, I am a intermediate learner."
+518,389,AWS Cloud,3,0,Looking for help with cloud and amazon. Intermediate learner here.
+519,389,Tamil,4,0,"Need a patient mentor, want to start talk, local and speak."
+520,390,Dance,2,12,Can someone teach me fitness? I need it for dance.
+521,390,Natural Language Processing,2,12,Looking for help with natural and chatbot. Beginner here.
+522,391,Music Production,4,2,Can someone teach me songs? I need it for music.
+523,392,Hindi,3,1,Can someone teach me speak? I need it for conversational.
+524,393,Business English Writing,1,10,Looking for help with business and correct. Complete beginner here.
+525,394,Linux Command Line,2,2,"Need a patient mentor, want to understand commands, bash and scared."
+526,394,Python Programming,1,2,Looking for help with coding and language. Complete beginner here.
+527,395,SQL & Databases,2,12,"Need a patient mentor, want to understand fetch, reports and store."
+528,396,Computer Vision,1,4,Complete beginner: hoping to understand recognize pictures soon.
+529,397,Nutrition,1,12,Complete beginner: hoping to get better at healthy micronutrients soon.
+530,398,Chess,1,10,"Need a patient mentor, want to get better at chess, better and friends."
+531,398,Piano & Keyboard,3,10,Can someone teach me piano? I need it for keyboard.
+532,399,Singing,2,3,"I want to learn singing breath, I am a beginner."
+533,400,Natural Language Processing,2,3,"Need a patient mentor, want to get better at reviews, ai and words."
+534,401,Data Analysis with Excel,2,3,Can someone teach me tables? I need it for sheets.
+535,401,HTML & CSS,2,3,"I want to understand look tailwind, I am a beginner."
+536,402,Natural Language Processing,1,12,Can someone teach me chatbot? I need it for ai.
+537,402,Photography,2,12,Can someone teach me camera? I need it for shoot.
+538,403,Entrepreneurship,1,12,Can someone teach me launch? I need it for founder.
+539,404,Animation,3,0,Can someone teach me characters? I need it for after.
+540,404,Machine Learning,2,0,Beginner: hoping to learn learn smart soon.
+541,405,Meditation & Mindfulness,1,5,Looking for help with anxiety and relax. Complete beginner here.
+542,406,Data Analysis with Excel,2,8,Beginner: hoping to get better at numbers boss soon.
+543,406,Hindi,1,8,"I want to start hindi speak, I am a complete beginner."
+544,407,Docker & Kubernetes,1,8,Complete beginner: hoping to start cloud servers soon.
+545,408,Digital Marketing,1,12,"Need a patient mentor, want to get better at digital, funnels and promote."
+546,409,Stock Market Investing,2,10,"Need a patient mentor, want to get better at invest, money and trading."
+547,409,Machine Learning,4,10,"Need a patient mentor, want to learn computers, predict and learn."
+548,410,Node.js Backend,2,5,"Need a patient mentor, want to learn node.js, save and app."
+549,411,Public Speaking,2,10,Can someone teach me stage? I need it for confidence.
+550,411,Japanese,2,10,Looking for help with travel and language. Beginner here.
+551,412,Accounting Basics,3,8,Looking for help with accounting and business. Intermediate learner here.
+552,413,Project Management,1,8,"I want to get better at deadlines organize, I am a complete beginner."
+553,414,Piano & Keyboard,1,5,"I want to learn instrument arpeggios, I am a complete beginner."
+554,415,Yoga,1,6,"Need a patient mentor, want to start stretch, health and calm."
+555,416,Car Driving,3,2,Looking for help with test and car. Intermediate learner here.
+556,417,Graphic Design,2,1,"Need a patient mentor, want to start instagram, layouts and creative."
+557,418,Git & Version Control,4,10,"Need a patient mentor, want to understand git, github and changes."
+558,419,Yoga,1,2,Can someone teach me morning? I need it for pranayama.
+559,420,SQL & Databases,1,4,Complete beginner: hoping to start sql data soon.
+560,421,UI/UX Design,1,3,Looking for help with design and user. Complete beginner here.
+561,422,Statistics,2,5,"Need a patient mentor, want to get better at understand, averages and math."
+562,422,Animation,2,5,"I want to understand short timing, I am a beginner."
+563,423,Git & Version Control,3,0,Can someone teach me git? I need it for github.
+564,424,Sign Language,2,2,Looking for help with language and isl. Beginner here.
+565,425,HTML & CSS,3,12,Intermediate learner: hoping to start site look soon.
+566,425,Entrepreneurship,2,12,Beginner: hoping to get better at business start soon.
+567,426,Linux Command Line,2,4,Beginner: hoping to get better at scared commands soon.
+568,427,Deep Learning,3,6,"Need a patient mentor, want to learn images, ai and recognize."
+569,427,Yoga,1,6,Looking for help with morning and hatha. Complete beginner here.
+570,428,Photography,3,8,"I want to understand phone photos, I am a intermediate learner."
+571,429,Content Writing & Copywriting,1,10,"Need a patient mentor, want to understand freelance, websites and write."
+572,430,Guitar,3,2,Intermediate learner: hoping to get better at music instrument soon.
+573,431,Linux Command Line,2,3,"I want to learn black scared, I am a beginner."
+574,432,Natural Language Processing,3,6,"Need a patient mentor, want to get better at language, words and text."
+575,433,Tamil,4,12,Looking for help with speak and friends. Advanced learner here.
+576,434,Linux Command Line,2,4,Looking for help with linux and terminal. Beginner here.
+577,434,Java,2,4,Can someone teach me java? I need it for spring.
+578,435,Guitar,1,6,Complete beginner: hoping to learn instrument play soon.
+579,436,Animation,3,4,"I want to learn fun animate, I am a intermediate learner."
+580,437,Public Speaking,1,3,"Need a patient mentor, want to start presentations, talk and stage."
+581,437,Piano & Keyboard,1,3,"Need a patient mentor, want to get better at play, instrument and keys."
+582,438,Drawing & Sketching,1,6,"I want to learn faces draw, I am a complete beginner."
+583,438,Node.js Backend,1,6,Complete beginner: hoping to understand save login soon.
+584,439,Git & Version Control,4,5,Can someone teach me collaborate? I need it for undo.
+585,440,Graphic Design,3,1,Intermediate learner: hoping to start designs typography soon.
+586,440,Creative Writing,4,1,"I want to get better at creative ideas, I am a advanced learner."
+587,441,Creative Writing,2,2,"Need a patient mentor, want to learn creative, stories and novel."
+588,441,Graphic Design,1,2,Complete beginner: hoping to get better at instagram logos soon.
+589,442,HTML & CSS,1,8,Looking for help with first and flexbox. Complete beginner here.
+590,443,Content Writing & Copywriting,3,2,"Need a patient mentor, want to understand websites, write and freelance."
+591,444,Data Analysis with Excel,1,3,Can someone teach me sheets? I need it for boss.
+592,444,Public Speaking,3,3,Can someone teach me speech? I need it for audience.
+593,445,Dance,3,4,Can someone teach me music? I need it for dance.
+594,445,Car Driving,1,4,"I want to get better at learn scared, I am a complete beginner."
+595,446,Stock Market Investing,1,1,Can someone teach me stock? I need it for market.
+596,447,Music Production,1,8,Complete beginner: hoping to learn laptop music soon.
+597,447,Personal Finance,2,8,Beginner: hoping to get better at future save soon.
+598,448,Entrepreneurship,3,8,"Need a patient mentor, want to understand business, idea and company."
+599,448,Chess,2,8,Beginner: hoping to start friends play soon.
+600,449,Natural Language Processing,2,5,Can someone teach me natural? I need it for corpus.
+601,449,Carnatic Vocal,1,5,Complete beginner: hoping to learn music voice soon.
+602,450,Linux Command Line,1,1,Complete beginner: hoping to learn commands terminal soon.
+603,451,Chess,2,3,"I want to learn chess win, I am a beginner."
+604,452,Cooking,1,6,Can someone teach me cooking? I need it for spices.
+605,453,Digital Marketing,2,12,"I want to understand grow business, I am a beginner."
+606,454,Car Driving,1,5,"I want to get better at learn road, I am a complete beginner."
+607,455,C++,2,1,Looking for help with games and raii. Beginner here.
+608,456,Guitar,1,10,"Need a patient mentor, want to get better at acoustic, play and strings."
+609,457,Spoken English,2,6,Beginner: hoping to start interviews nervous soon.
+610,458,Digital Marketing,2,4,"Need a patient mentor, want to get better at sales, promote and grow."
+611,459,Creative Writing,1,1,"I want to start blog narrative, I am a complete beginner."
+612,460,UI/UX Design,1,3,Complete beginner: hoping to start ui/ux good soon.
+613,460,Nutrition,3,3,"I want to understand diet weight, I am a intermediate learner."
+614,461,Personal Finance,1,5,"I want to start future wealth, I am a complete beginner."
+615,462,Japanese,3,6,Intermediate learner: hoping to start read manga soon.
+616,463,Entrepreneurship,2,0,"Need a patient mentor, want to understand entrepreneurship, own and launch."
+617,464,Dance,1,8,Complete beginner: hoping to learn fun dance soon.
+618,465,Digital Marketing,2,1,"Need a patient mentor, want to understand digital, online and grow."
+619,466,Guitar,2,6,"I want to understand strings instrument, I am a beginner."
+620,467,Git & Version Control,2,3,"Need a patient mentor, want to learn git, undo and collaborate."
+621,468,Nutrition,2,1,Beginner: hoping to get better at healthy eat soon.
+622,468,Dance,2,1,Looking for help with dance and steps. Beginner here.
+623,469,Computer Vision,1,10,Complete beginner: hoping to get better at pictures faces soon.
+624,469,Chess,4,10,"Need a patient mentor, want to start better, online and games."
+625,470,Data Structures & Algorithms,3,1,Intermediate learner: hoping to understand rounds placement soon.
+626,471,Stock Market Investing,3,2,"I want to start zerodha trading, I am a intermediate learner."
+627,472,German,1,5,Looking for help with abroad and masters. Complete beginner here.
+628,472,Fitness Training,4,5,Advanced learner: hoping to learn body programming soon.
+629,473,Animation,1,6,"I want to understand characters moving, I am a complete beginner."
+630,473,Hindi,2,6,"I want to get better at hindi grammar, I am a beginner."
+631,474,Fitness Training,3,6,Can someone teach me fit? I need it for overload.
+632,475,UI/UX Design,1,12,"Need a patient mentor, want to start ui/ux, design and app."
+633,475,Computer Vision,4,12,"Need a patient mentor, want to learn faces, detect and camera."
+634,476,UI/UX Design,4,3,"Need a patient mentor, want to start ui/ux, app and look."
+635,477,Cooking,2,5,"I want to understand dishes food, I am a beginner."
+636,478,Creative Writing,1,8,Can someone teach me stories? I need it for plot.
+637,478,Japanese,3,8,Intermediate learner: hoping to start japanese read soon.
+638,479,Statistics,1,12,Can someone teach me statistics? I need it for understand.
+639,479,Carnatic Vocal,1,12,Can someone teach me south? I need it for talas.
+640,480,French,1,0,"Need a patient mentor, want to start abroad, study and language."
+641,480,Drawing & Sketching,1,0,"Need a patient mentor, want to understand paper, art and hobby."
+642,481,Natural Language Processing,2,5,Can someone teach me ai? I need it for chatbot.
+643,482,Video Editing,2,3,Beginner: hoping to get better at youtube cool soon.
+644,482,Carnatic Vocal,2,3,Can someone teach me music? I need it for talas.
+645,483,Video Editing,2,0,Can someone teach me reels? I need it for cool.
+646,483,Graphic Design,2,0,Looking for help with graphic and make. Beginner here.
+647,484,Video Editing,2,1,"Need a patient mentor, want to start vlog, cool and edit."
+648,485,French,1,12,"I want to learn french language, I am a complete beginner."
+649,486,Python Programming,2,3,Can someone teach me coding? I need it for tasks.
+650,486,Music Production,2,3,"I want to start songs make, I am a beginner."
+651,487,Public Speaking,2,1,"Need a patient mentor, want to get better at public, voice and audience."
+652,488,German,3,8,Looking for help with german and masters. Intermediate learner here.
+653,489,Public Speaking,2,1,"Need a patient mentor, want to learn stage, speech and confidence."
+654,490,Guitar,2,5,Looking for help with acoustic and music. Beginner here.
+655,491,Business English Writing,1,5,Can someone teach me write? I need it for mails.
+656,492,Git & Version Control,2,0,Looking for help with collaborate and versions. Beginner here.
+657,493,Business English Writing,4,12,"I want to start business tone, I am a advanced learner."
+658,494,Public Speaking,3,3,"I want to learn presentations talk, I am a intermediate learner."
+659,495,Data Visualization,2,2,Beginner: hoping to get better at data numbers soon.
+660,496,Hindi,3,3,"Need a patient mentor, want to start north, hindi and talk."
+661,497,Nutrition,1,2,Looking for help with diet and energy. Complete beginner here.
+662,497,UI/UX Design,2,2,Beginner: hoping to learn good user soon.
+663,498,Stock Market Investing,2,0,Can someone teach me zerodha? I need it for trading.
+664,499,Data Structures & Algorithms,3,3,"I want to get better at data problems, I am a intermediate learner."
+665,499,Spoken English,1,3,"I want to understand spoken conversation, I am a complete beginner."

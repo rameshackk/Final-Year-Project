@@ -1,0 +1,6 @@
+system,description,precision@5,recall@10,ndcg@10,mrr,feasible@5,acceptance_rate,completion_rate,exposure_gini,teacher_coverage,new_teacher_share@10,fake_credential_impressions
+B1,TF-IDF keyword,0.0869,0.1718,0.1432,0.2072,0.1062,0.1572,0.0909,0.8437,0.8253,0.6821,582.4
+B2,Embeddings only,0.37,0.9505,0.6248,0.5849,0.4452,0.4569,0.29,0.2943,0.9984,0.7108,423.8
+B3,Embeddings + filters,0.4943,0.9018,0.8274,0.8971,0.5651,0.8412,0.5518,0.3987,0.9945,0.7307,73.8
+B4-nofair,"Full pipeline, no fairness",0.4448,0.7879,0.7791,0.889,0.8732,0.895,0.6378,0.4317,0.8695,0.8398,19.8
+B4,Full pipeline (proposed),0.4442,0.7879,0.7782,0.894,0.8702,0.8922,0.6436,0.4325,0.8695,0.8417,20.4

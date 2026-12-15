@@ -1,0 +1,50 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Base button, card, and input components */
+@layer components {
+  .btn-primary {
+    @apply bg-exchange hover:bg-exchange-hover text-white px-4 py-2 rounded-xl font-semibold transition-all shadow-sm hover:shadow active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply bg-paper-subtle hover:bg-paper-pure text-ink border border-slate-border hover:border-slate-400/40 px-4 py-2 rounded-xl font-semibold transition-all shadow-sm active:scale-[0.98] disabled:opacity-50;
+  }
+
+  .btn-outline {
+    @apply bg-transparent hover:bg-paper-subtle text-ink border border-slate-border px-3.5 py-1.5 rounded-xl font-medium transition-colors;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800 text-slate hover:text-ink px-3 py-1.5 rounded-xl font-medium transition-colors;
+  }
+
+  .card-surface {
+    @apply bg-paper-pure border border-slate-border rounded-2xl p-6 transition-all shadow-sm;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border;
+  }
+
+  .input {
+    @apply bg-paper-pure border border-slate-border rounded-xl px-3 py-2 text-ink placeholder:text-slate focus:outline-none focus:ring-2 focus:ring-exchange/20 focus:border-exchange transition-all;
+  }
+}
