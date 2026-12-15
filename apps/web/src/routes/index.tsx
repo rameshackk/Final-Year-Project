@@ -1,7 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from '../features/auth/useAuth.js';
-import { Login } from './public/Login.js';
-import { Register } from './public/Register.js';
+import { AuthScreen } from './public/AuthScreen.js';
 import { OnboardingWizard } from './onboarding/OnboardingWizard.js';
 import { Dashboard } from './app/Dashboard.js';
 import { TrustDashboard } from './app/TrustDashboard.js';
@@ -41,8 +40,10 @@ export function AppRoutes() {
   return (
     <Routes>
       {/* Public routes */}
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+      <Route element={<AuthScreen />}>
+        <Route path="/login" element={null} />
+        <Route path="/register" element={null} />
+      </Route>
 
       {/* Onboarding */}
       <Route
