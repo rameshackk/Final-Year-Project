@@ -4,10 +4,10 @@ import { MatchCandidateDto } from '../../features/match/matchApi.js';
 import { cn } from '../../lib/cn.js';
 
 const COMPONENT_META: Array<{ key: keyof MatchCandidateDto['explanation']['components']; label: string; color: string; weight: number }> = [
-  { key: 'similarity', label: 'Semantic similarity', color: 'bg-teal-600', weight: 0.45 },
-  { key: 'trust', label: 'Trust score', color: 'bg-emerald-500', weight: 0.3 },
-  { key: 'availability', label: 'Availability overlap', color: 'bg-sky-500', weight: 0.15 },
-  { key: 'levelFit', label: 'Level fit', color: 'bg-amber-500', weight: 0.1 },
+  { key: 'similarity', label: 'Semantic similarity', color: 'bg-accent-700', weight: 0.45 },
+  { key: 'trust', label: 'Trust score', color: 'bg-accent-500', weight: 0.3 },
+  { key: 'availability', label: 'Availability overlap', color: 'bg-accent-400', weight: 0.15 },
+  { key: 'levelFit', label: 'Level fit', color: 'bg-accent-300', weight: 0.1 },
 ];
 
 function initials(name: string) {
@@ -25,7 +25,7 @@ export function MatchCard({ c, onRequest }: { c: MatchCandidateDto; onRequest: (
   const total = Object.values(e.components).reduce((a, b) => a + b, 0) || 1;
 
   return (
-    <article className="lift card-surface p-5 space-y-4">
+    <article className="lift spotlight card-surface p-5 space-y-4">
       <header className="flex items-start gap-3.5">
         <div className="w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br from-teal-700 to-teal-500 text-white font-bold text-sm flex items-center justify-center">
           {c.teacher.avatarUrl ? (
@@ -48,7 +48,7 @@ export function MatchCard({ c, onRequest }: { c: MatchCandidateDto; onRequest: (
             <span>{c.skill.name}</span>
             <span>Level {c.proficiency}/5</span>
             {c.isNewTeacher && (
-              <span className="badge bg-violet-50 text-violet-700 border-violet-200">New teacher</span>
+              <span className="badge bg-accent-50 text-accent-700 border-accent-200">New teacher</span>
             )}
           </div>
         </div>
@@ -110,7 +110,7 @@ export function MatchCard({ c, onRequest }: { c: MatchCandidateDto; onRequest: (
           </span>
           {c.suggestedSlot && (
             <span className="flex items-center gap-1">
-              <CalendarClock className="w-3.5 h-3.5 text-sky-600" />
+              <CalendarClock className="w-3.5 h-3.5 text-accent-600" />
               {new Date(c.suggestedSlot.start).toLocaleString(undefined, { weekday: 'short', hour: '2-digit', minute: '2-digit' })}
             </span>
           )}

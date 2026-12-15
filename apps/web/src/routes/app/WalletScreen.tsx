@@ -45,7 +45,7 @@ export function WalletScreen() {
       case LedgerType.ESCROW_RELEASE:
         return <span className="badge bg-teal-50 text-teal-800 border-teal-200">Escrow Released</span>;
       case LedgerType.ESCROW_REFUND:
-        return <span className="badge bg-sky-50 text-sky-800 border-sky-200">Escrow Refunded</span>;
+        return <span className="badge bg-accent-50 text-accent-800 border-accent-200">Escrow Refunded</span>;
       case LedgerType.PENALTY:
         return <span className="badge bg-rose-50 text-rose-800 border-rose-200">Penalty Adjustment</span>;
       case LedgerType.ADJUSTMENT:

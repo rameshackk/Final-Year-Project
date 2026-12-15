@@ -371,7 +371,7 @@ function PipelinePanel({ data }: { data: NonNullable<ReturnType<typeof useMatche
       )}
       <div className="pt-2 border-t border-slate-border space-y-1.5 text-slate-600">
         <div className="flex items-center gap-1.5">
-          <Users className="w-3.5 h-3.5 text-violet-600" /> New-teacher share in results:{' '}
+          <Users className="w-3.5 h-3.5 text-accent-600" /> New-teacher share in results:{' '}
           <strong className="text-ink">{Math.round(d.newTeacherShare * 100)}%</strong>
         </div>
         <div className="flex items-center gap-1.5">

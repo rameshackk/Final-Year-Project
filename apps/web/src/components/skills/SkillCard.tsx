@@ -15,7 +15,7 @@ export function SkillCard({ offer, onDelete, onVerified }: SkillCardProps) {
   const [quizOpen, setQuizOpen] = useState(false);
 
   return (
-    <div className="lift card-surface flex flex-col justify-between space-y-4">
+    <div className="lift spotlight card-surface flex flex-col justify-between space-y-4">
       {/* Header */}
       <div>
         <div className="flex items-start justify-between gap-2 mb-2">

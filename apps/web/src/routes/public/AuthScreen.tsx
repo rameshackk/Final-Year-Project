@@ -26,7 +26,7 @@ const DEMO_ACCOUNTS = [
 ];
 
 const field =
-  'w-full rounded-xl border border-white/15 bg-white/[0.07] px-3.5 py-2.5 text-[15px] text-white placeholder:text-white/35 transition-[border-color,background-color,box-shadow] focus:border-[#FACC15]/70 focus:bg-white/[0.1] focus:outline-none focus:ring-4 focus:ring-[#FACC15]/15';
+  'w-full rounded-xl border border-white/15 bg-white/[0.07] px-3.5 py-2.5 text-[15px] text-white placeholder:text-white/35 transition-[border-color,background-color,box-shadow] focus:border-white/60 focus:bg-white/[0.1] focus:outline-none focus:ring-4 focus:ring-white/15';
 const label = 'mb-1.5 block text-[13px] font-semibold text-white/80';
 
 function prefersReducedMotion() {
@@ -219,7 +219,7 @@ function Backdrop() {
     <div className="pointer-events-none absolute inset-0" aria-hidden="true">
       <div className="auth-blob absolute -left-24 top-[12%] h-72 w-72 rounded-full bg-[#3B2FC9] blur-3xl" />
       <div className="auth-blob absolute -right-16 bottom-[8%] h-80 w-80 rounded-full bg-[#5B4BE8]/70 blur-3xl [animation-delay:-6s]" />
-      <div className="auth-blob absolute left-[45%] top-[-10%] h-56 w-56 rounded-full bg-[#FACC15]/10 blur-3xl [animation-delay:-11s]" />
+      <div className="auth-blob absolute left-[45%] top-[-10%] h-56 w-56 rounded-full bg-[#818CF8]/15 blur-3xl [animation-delay:-11s]" />
     </div>
   );
 }
@@ -227,10 +227,10 @@ function Backdrop() {
 /** Our logo in a soft globe, with the skills people trade orbiting it and a credit coin. */
 function SwapGlobe() {
   const chips = [
-    { text: 'Python', bg: '#EEF2FF', fg: '#3730A3' },
-    { text: 'Guitar', bg: '#ECFDF5', fg: '#065F46' },
-    { text: 'Figma', bg: '#FDF2F8', fg: '#9D174D' },
-    { text: 'Spanish', bg: '#FFF7ED', fg: '#9A3412' },
+    { text: 'Python', bg: '#EEF0FF', fg: '#4338CA' },
+    { text: 'Guitar', bg: '#EEF0FF', fg: '#4338CA' },
+    { text: 'Figma', bg: '#EEF0FF', fg: '#4338CA' },
+    { text: 'Spanish', bg: '#EEF0FF', fg: '#4338CA' },
   ];
   return (
     <div className="globe-in relative aspect-square w-full max-w-[340px]">
@@ -262,7 +262,7 @@ function SwapGlobe() {
         })}
       </div>
 
-      <span className="coin-hop absolute bottom-[5%] right-[7%] grid h-11 w-11 place-items-center rounded-full bg-[#FACC15] font-display text-base font-extrabold text-[#17134D] shadow-[0_10px_20px_-8px_rgba(23,19,77,.5)] ring-4 ring-white">
+      <span className="coin-hop absolute bottom-[5%] right-[7%] grid h-11 w-11 place-items-center rounded-full bg-[#4F46E5] font-display text-base font-extrabold text-white shadow-[0_10px_20px_-8px_rgba(23,19,77,.5)] ring-4 ring-white">
         1
       </span>
     </div>
@@ -337,7 +337,7 @@ function LoginForm() {
 
       <p className="mt-5 text-center text-sm text-white/65">
         New here?{' '}
-        <Link to="/register" className="font-semibold text-[#FACC15] underline-offset-4 hover:underline">
+        <Link to="/register" className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:underline">
           Create an account
         </Link>
       </p>
@@ -353,7 +353,7 @@ function LoginForm() {
                 setEmail(a.email);
                 setPassword(a.password);
               }}
-              className="rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[13px] font-semibold text-white/85 transition-colors hover:border-[#FACC15]/60 hover:bg-white/10"
+              className="rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[13px] font-semibold text-white/85 transition-colors hover:border-white/50 hover:bg-white/10"
             >
               {a.who}
             </button>
@@ -384,7 +384,7 @@ function RegisterForm() {
     <>
       <h1 className="font-display text-[40px] font-bold leading-none tracking-[-0.03em]">Create account</h1>
       <p className="mt-3 text-[15px] text-white/65">
-        You start with <strong className="text-[#FACC15]">5 free credits</strong>, enough for your first sessions.
+        You start with <strong className="text-white underline decoration-white/40">5 free credits</strong>, enough for your first sessions.
       </p>
 
       <form onSubmit={submit} className="mt-7 space-y-4">
@@ -462,7 +462,7 @@ function RegisterForm() {
 
       <p className="mt-5 text-center text-sm text-white/65">
         Already have an account?{' '}
-        <Link to="/login" className="font-semibold text-[#FACC15] underline-offset-4 hover:underline">
+        <Link to="/login" className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:underline">
           Sign in
         </Link>
       </p>

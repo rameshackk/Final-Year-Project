@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode, type RefObject } from 'react';
 import { motion } from 'framer-motion';
-import { Menu, Search, ShieldCheck } from 'lucide-react';
+import { ChevronRight, Menu, Search, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../features/auth/useAuth.js';
 import { NotificationBell } from '../notifications/NotificationBell.js';
@@ -8,94 +8,114 @@ import { CountUp } from '../common/CountUp.js';
 import type { PageMeta } from './pageMeta.js';
 
 interface TopBarProps {
-  title?: string;
   meta?: PageMeta;
   onMenu?: () => void;
   onSearch?: () => void;
-  actions?: ReactNode;
+  /** Scroll container, so the bar can gain a shadow once content slides under it. */
+  scrollRef?: RefObject<HTMLElement>;
 }
 
-/** Credits drawn as a coin: the one currency of the exchange. */
-function CreditToken({ value }: { value: number }) {
-  return (
-    <Link
-      to="/wallet"
-      title="Open your credit wallet"
-      className="group inline-flex items-center gap-2 rounded-full border border-amber-300/70 bg-white py-1 pl-1 pr-3.5 shadow-2xs transition-[box-shadow,border-color,transform] duration-200 hover:-translate-y-px hover:border-amber-400 hover:shadow-sm"
-    >
-      <span className="coin-spin grid h-7 w-7 place-items-center rounded-full bg-[#FACC15] font-display text-[13px] font-extrabold text-[#12142A] ring-2 ring-amber-200">
-        c
-      </span>
-      <CountUp value={value} className="tabular-nums text-[15px] font-bold text-ink" />
-      <span className="hidden text-[13px] text-slate sm:inline">credits</span>
-    </Link>
-  );
-}
-
-export function TopBar({ title, meta, onMenu, onSearch, actions }: TopBarProps) {
+/** Sticky app bar: navigation context on the left, search and account on the right. */
+export function TopBar({ meta, onMenu, onSearch, scrollRef }: TopBarProps) {
   const { user } = useAuth();
-  const heading = meta?.title ?? title ?? 'SkillSwap';
-  const Icon = meta?.icon;
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const el = scrollRef?.current;
+    if (!el) return;
+    const onScroll = () => setScrolled(el.scrollTop > 4);
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => el.removeEventListener('scroll', onScroll);
+  }, [scrollRef]);
 
   return (
-    <header className="page-band relative shrink-0 overflow-hidden border-b border-accent-200/70">
-      <div className="band-orb" aria-hidden="true" />
-      <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 pb-6 pt-4 sm:px-6 lg:px-8 lg:pt-6">
-        <div className="flex items-center justify-between gap-3">
-          <button onClick={onMenu} className="-ml-1 rounded-lg p-2 text-accent-900 hover:bg-accent-100 lg:hidden" aria-label="Open menu">
-            <Menu className="h-5 w-5" />
-          </button>
+    <header
+      className={`sticky top-0 z-30 shrink-0 border-b bg-white/85 backdrop-blur-md transition-[border-color,box-shadow] duration-200 ${
+        scrolled ? 'border-slate-border shadow-[0_6px_20px_-14px_rgba(21,23,40,.35)]' : 'border-transparent'
+      }`}
+    >
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
+        <button onClick={onMenu} className="-ml-1 rounded-lg p-2 text-slate hover:bg-paper lg:hidden" aria-label="Open menu">
+          <Menu className="h-5 w-5" />
+        </button>
+
+        <nav className="hidden min-w-0 items-center gap-1.5 text-[13.5px] sm:flex" aria-label="Breadcrumb">
+          <Link to="/dashboard" className="text-slate-light transition-colors hover:text-ink">
+            Home
+          </Link>
+          {meta && (
+            <>
+              <ChevronRight className="h-3.5 w-3.5 text-slate-light" />
+              <span className="truncate font-semibold text-ink">{meta.title}</span>
+            </>
+          )}
+        </nav>
+
+        <div className="ml-auto flex items-center gap-2">
           <button
             onClick={onSearch}
-            className="hidden items-center gap-2 rounded-full border border-accent-200 bg-white/70 px-3.5 py-1.5 text-[13px] text-accent-900/70 backdrop-blur transition-colors hover:border-accent-300 hover:bg-white md:inline-flex"
+            className="hidden h-9 items-center gap-2 rounded-lg border border-slate-border bg-paper px-3 text-[13px] text-slate-light transition-colors hover:border-accent-300 hover:bg-white hover:text-ink md:inline-flex"
           >
             <Search className="h-4 w-4" />
-            Search pages and skills
-            <kbd className="ml-3 rounded-md border border-accent-200 px-1.5 text-[11px] font-medium">Ctrl K</kbd>
+            <span className="w-40 text-left">Search</span>
+            <kbd className="rounded border border-slate-border bg-white px-1.5 text-[11px] font-medium text-slate">Ctrl K</kbd>
           </button>
-          <div className="ml-auto flex items-center gap-2.5">
-            <button onClick={onSearch} className="rounded-full p-2 text-accent-900 hover:bg-accent-100 md:hidden" aria-label="Search">
-              <Search className="h-5 w-5" />
-            </button>
-            {user && user.verificationTier >= 2 && (
-              <span className="hidden items-center gap-1.5 rounded-full border border-accent-200 bg-white/80 px-3 py-1.5 text-[13px] font-medium text-accent-800 lg:inline-flex">
-                <ShieldCheck className="h-4 w-4" />
-                Verified · Tier {user.verificationTier}
-              </span>
-            )}
-            {user && <CreditToken value={user.creditBalance} />}
-            <NotificationBell />
-          </div>
-        </div>
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="flex min-w-0 items-end gap-4">
-            {Icon && (
-              <motion.span
-                key={meta?.key}
-                initial={{ scale: 0.6, rotate: -12, opacity: 0 }}
-                animate={{ scale: 1, rotate: 0, opacity: 1 }}
-                transition={{ type: 'spring', stiffness: 380, damping: 18 }}
-                className="hidden h-14 w-14 shrink-0 place-items-center rounded-2xl bg-accent-600 text-white shadow-lift sm:grid"
-              >
-                <Icon className="h-7 w-7" strokeWidth={2} />
-              </motion.span>
-            )}
-            <div className="min-w-0">
-              <motion.h1
-                key={heading}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="font-display text-[30px] font-bold leading-[1.05] text-accent-950 sm:text-[38px]"
-              >
-                {heading}
-              </motion.h1>
-              {meta?.subtitle && <p className="mt-1.5 max-w-[62ch] text-[15px] leading-snug text-accent-900/75">{meta.subtitle}</p>}
-            </div>
-          </div>
-          {actions && <div className="band-actions flex shrink-0 flex-wrap items-center gap-2.5">{actions}</div>}
+          <button onClick={onSearch} className="rounded-lg p-2 text-slate hover:bg-paper md:hidden" aria-label="Search">
+            <Search className="h-5 w-5" />
+          </button>
+          {user && user.verificationTier >= 2 && (
+            <span
+              title={`Verified teacher, tier ${user.verificationTier}`}
+              className="hidden h-9 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-semibold text-accent-700 lg:inline-flex"
+            >
+              <ShieldCheck className="h-4 w-4" />
+              Tier {user.verificationTier}
+            </span>
+          )}
+          {user && (
+            <Link
+              to="/wallet"
+              title="Open your credit wallet"
+              className="inline-flex h-9 items-center gap-2 rounded-lg border border-accent-200 bg-accent-50 pl-1.5 pr-3 transition-colors hover:border-accent-300 hover:bg-accent-100"
+            >
+              <span className="grid h-6 w-6 place-items-center rounded-md bg-accent-600 text-[11px] font-extrabold text-white">c</span>
+              <CountUp value={user.creditBalance} className="tabular-nums text-[14px] font-bold text-accent-900" />
+              <span className="hidden text-[12.5px] text-accent-800/70 sm:inline">credits</span>
+            </Link>
+          )}
+          <NotificationBell />
         </div>
       </div>
     </header>
+  );
+}
+
+interface PageHeaderProps {
+  meta?: PageMeta;
+  title?: string;
+  subtitle?: ReactNode;
+  actions?: ReactNode;
+}
+
+/** Title block at the top of each page's content. */
+export function PageHeader({ meta, title, subtitle, actions }: PageHeaderProps) {
+  const heading = meta?.title ?? title ?? 'SkillSwap';
+  const sub = subtitle ?? meta?.subtitle;
+  return (
+    <div className="mb-7 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div className="min-w-0">
+        <motion.h1
+          key={heading}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="text-[28px] font-bold leading-tight tracking-[-0.02em] text-ink sm:text-[32px]"
+        >
+          {heading}
+        </motion.h1>
+        {sub && <p className="mt-1.5 max-w-[68ch] text-[15px] leading-relaxed text-slate">{sub}</p>}
+      </div>
+      {actions && <div className="flex shrink-0 flex-wrap items-center gap-2.5">{actions}</div>}
+    </div>
   );
 }

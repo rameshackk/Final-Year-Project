@@ -17,6 +17,8 @@ const config: Config = {
         accent: scale,
         teal: scale,
         emerald: scale,
+        // One brand colour: highlights that used amber now follow the accent too.
+        amber: scale,
         ink: {
           DEFAULT: '#151728',
           muted: '#2E3148',
@@ -42,9 +44,9 @@ const config: Config = {
           light: accent('50'),
         },
         credit: {
-          DEFAULT: '#D97706',
-          hover: '#B45309',
-          light: '#FFF4E0',
+          DEFAULT: accent('700'),
+          hover: accent('800'),
+          light: accent('50'),
         },
         alert: {
           DEFAULT: '#C2283A',
@@ -54,7 +56,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ['"Figtree Variable"', 'system-ui', 'sans-serif'],
-        display: ['"Bricolage Grotesque Variable"', '"Figtree Variable"', 'system-ui', 'sans-serif'],
+        display: ['"Figtree Variable"', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         input: '10px',

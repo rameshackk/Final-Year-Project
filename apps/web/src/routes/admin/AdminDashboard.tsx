@@ -224,12 +224,12 @@ export function AdminDashboard({ initialTab = 'analytics' }: { initialTab?: Admi
                   </div>
                   <div className="text-[10px] text-teal-600 dark:text-teal-500 font-medium">Listing eligible (C1 Gate)</div>
                 </div>
-                <div className="p-3 bg-purple-50/50 dark:bg-purple-950/20 rounded-xl border border-purple-200 dark:border-purple-800/40">
-                  <div className="text-[11px] text-purple-700 dark:text-purple-400 font-medium">Tier 3 (Master Teacher)</div>
-                  <div className="text-lg font-bold font-mono text-purple-700 dark:text-purple-400 mt-1">
+                <div className="p-3 bg-accent-50/50 dark:bg-accent-950/20 rounded-xl border border-accent-200 dark:border-accent-800/40">
+                  <div className="text-[11px] text-accent-700 dark:text-accent-400 font-medium">Tier 3 (Master Teacher)</div>
+                  <div className="text-lg font-bold font-mono text-accent-700 dark:text-accent-400 mt-1">
                     {analytics?.users?.tierDistribution?.tier3 ?? 0}
                   </div>
-                  <div className="text-[10px] text-purple-600 dark:text-purple-500 font-medium">Endorsed expert</div>
+                  <div className="text-[10px] text-accent-600 dark:text-accent-500 font-medium">Endorsed expert</div>
                 </div>
               </div>
             </div>

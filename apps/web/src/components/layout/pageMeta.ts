@@ -33,7 +33,7 @@ export const PAGES: Record<string, PageMeta> = {
   },
   '/dashboard': {
     key: 'dashboard',
-    title: 'Your skills',
+    title: 'Dashboard',
     subtitle: 'What you teach, what you want to learn, and when you are free.',
     swatch: '#8B5CF6',
     icon: LayoutGrid,

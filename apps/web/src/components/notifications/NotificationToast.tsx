@@ -6,9 +6,9 @@ import { Sparkles, CreditCard, CalendarCheck, HelpCircle, ShieldAlert, X } from 
 const DURATION = 6000;
 
 const TONES: Record<string, { color: string; icon: typeof Sparkles }> = {
-  CREDIT: { color: '#F97316', icon: CreditCard },
-  SESSION: { color: '#14B8A6', icon: CalendarCheck },
-  DOUBT: { color: '#EC4899', icon: HelpCircle },
+  CREDIT: { color: '#4F46E5', icon: CreditCard },
+  SESSION: { color: '#4F46E5', icon: CalendarCheck },
+  DOUBT: { color: '#4F46E5', icon: HelpCircle },
   ADMIN: { color: '#F43F5E', icon: ShieldAlert },
 };
 

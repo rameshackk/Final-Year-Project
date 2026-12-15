@@ -67,7 +67,7 @@ export function NotificationBell() {
       case 'SESSION':
         return <CalendarCheck className="w-3.5 h-3.5 text-teal-600 shrink-0" />;
       case 'DOUBT':
-        return <HelpCircle className="w-3.5 h-3.5 text-blue-500 shrink-0" />;
+        return <HelpCircle className="w-3.5 h-3.5 text-accent-500 shrink-0" />;
       case 'ADMIN':
         return <ShieldAlert className="w-3.5 h-3.5 text-crimson shrink-0" />;
       case 'REVIEW':
