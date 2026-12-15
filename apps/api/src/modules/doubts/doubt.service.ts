@@ -3,6 +3,7 @@ import { AppError } from '../../middleware/errorHandler.js';
 import { DoubtStatus, SessionState } from '@prisma/client';
 import { ENV } from '../../config/env.js';
 import { SocketService } from '../../services/socket.service.js';
+import { askClaudeTutor, tutorAvailable, type TutorTurn } from '../../services/claudeTutor.js';
 
 export class DoubtService {
   /**
@@ -16,9 +17,10 @@ export class DoubtService {
       question: string;
       sessionId?: string | null;
       mode?: string;
+      history?: TutorTurn[];
     }
   ) {
-    const { skillId, question, sessionId, mode = 'chat' } = data;
+    const { skillId, question, sessionId, mode = 'chat', history } = data;
 
     if (!question || question.trim().length < 5) {
       throw new AppError(400, 'Question must be at least 5 characters long.');
@@ -71,6 +73,7 @@ export class DoubtService {
       proficiencyLevel,
       question: question.trim(),
       mode,
+      history,
     });
 
     // 4. Determine status: If ESCALATE returned or low confidence, mark ESCALATED
@@ -111,11 +114,10 @@ export class DoubtService {
       escalationReason: aiResponse.escalationReason,
       followUpQuestion: aiResponse.followUpQuestion,
       suggestedActions: aiResponse.suggestedActions || [
-        "💡 Explain with an analogy",
-        "🛠️ Show production code example",
-        "⚠️ Reveal edge cases & pitfalls",
-        "📝 Give me a practice challenge",
-        "👨‍🏫 Ask my Human Teacher"
+        'Explain with an analogy',
+        'Show me a code example',
+        'What are the common mistakes?',
+        'Give me a practice question',
       ],
     };
   }
@@ -289,6 +291,7 @@ export class DoubtService {
     proficiencyLevel: number;
     question: string;
     mode?: string;
+    history?: TutorTurn[];
   }): Promise<{
     answer: string;
     confidence: number;
@@ -297,7 +300,16 @@ export class DoubtService {
     followUpQuestion?: string;
     suggestedActions?: string[];
   }> {
-    const { skillName, teacherName, proficiencyLevel, question, mode = 'chat' } = params;
+    const { skillName, teacherName, proficiencyLevel, question, mode = 'chat', history } = params;
+
+    // 0. Claude tutor, when an Anthropic API key is configured.
+    if (tutorAvailable()) {
+      try {
+        return await askClaudeTutor({ skillName, teacherName, proficiencyLevel, question, mode, history });
+      } catch (err) {
+        console.error('[tutor] Claude request failed, using fallback engine:', err instanceof Error ? err.message : err);
+      }
+    }
 
     // 1. Try FastAPI AI service /tutor/query
     try {

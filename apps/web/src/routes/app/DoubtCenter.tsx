@@ -94,6 +94,12 @@ export function DoubtCenter() {
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     };
 
+    // Recent turns give the tutor context, so follow-ups like "show me an example" make sense.
+    const history = messages
+      .filter((m) => m.content && (m.sender === 'user' || (m.sender === 'assistant' && m.doubtId)))
+      .slice(-8)
+      .map((m) => ({ role: m.sender as 'user' | 'assistant', content: m.content }));
+
     setMessages((prev) => [...prev, userMessage]);
     if (!textToSend) setInputQuestion('');
 
@@ -102,6 +108,7 @@ export function DoubtCenter() {
         skillId: selectedSkillId,
         question: query,
         mode: promptMode,
+        history,
       });
 
       const response: AskDoubtResponse = (rawRes as any)?.data ?? rawRes;

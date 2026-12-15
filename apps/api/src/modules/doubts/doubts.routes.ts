@@ -12,6 +12,10 @@ const askDoubtSchema = z.object({
   question: z.string().min(5, 'Question must be at least 5 characters').max(1000),
   sessionId: z.string().optional().nullable(),
   mode: z.enum(['chat', 'socratic', 'practice', 'analogy', 'pitfalls']).optional(),
+  history: z
+    .array(z.object({ role: z.enum(['user', 'assistant']), content: z.string().max(8000) }))
+    .max(12)
+    .optional(),
 });
 
 doubtsRouter.post('/', authMiddleware, async (req: Request, res: Response, next: NextFunction) => {

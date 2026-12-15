@@ -37,6 +37,7 @@ export const doubtsApi = {
     question: string;
     sessionId?: string | null;
     mode?: 'chat' | 'socratic' | 'practice' | 'analogy' | 'pitfalls';
+    history?: { role: 'user' | 'assistant'; content: string }[];
   }): Promise<AskDoubtResponse> {
     const res = await apiClient.post<any>('/doubts', payload);
     return res.data?.data ?? res.data;

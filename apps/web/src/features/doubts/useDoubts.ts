@@ -35,6 +35,7 @@ export function useDoubtMutations() {
       question: string;
       sessionId?: string | null;
       mode?: 'chat' | 'socratic' | 'practice' | 'analogy' | 'pitfalls';
+      history?: { role: 'user' | 'assistant'; content: string }[];
     }) => doubtsApi.askDoubt(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['doubts'] });
