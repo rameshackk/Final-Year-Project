@@ -1,7 +1,6 @@
 import { Fragment } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, LayoutGroup } from 'framer-motion';
-import * as Tooltip from '@radix-ui/react-tooltip';
 import { LogOut, X } from 'lucide-react';
 import { useAuth } from '../../features/auth/useAuth.js';
 import { cn } from '../../lib/cn.js';
@@ -52,39 +51,35 @@ function useIsActive(item: NavItem) {
   return active && !(item.to === '/admin' && pathname !== '/admin');
 }
 
-/** One icon in the floating rail; the label shows as a tooltip. */
-function RailIcon({ item }: { item: NavItem }) {
+/** One row in the floating rail: icon only, label slides in when the rail expands on hover. */
+function RailItem({ item }: { item: NavItem }) {
   const Icon = item.meta.icon;
   const isActive = useIsActive(item);
   return (
-    <Tooltip.Root delayDuration={60}>
-      <Tooltip.Trigger asChild>
-        <NavLink
-          to={item.to}
-          end={item.end}
-          aria-label={item.label}
-          className={cn(
-            'group relative grid h-[58px] w-[58px] place-items-center rounded-2xl transition-colors',
-            isActive ? 'text-white' : 'text-[#1F3A33] hover:bg-accent-50',
-          )}
-        >
-          {isActive && (
-            <motion.span
-              layoutId="rail-active"
-              transition={spring}
-              className="absolute inset-0 rounded-2xl bg-gradient-to-b from-[#3FA37A] to-[#1F7A5C] shadow-[0_10px_20px_-8px_rgba(31,122,92,.65)]"
-            />
-          )}
-          <Icon className="relative h-[22px] w-[22px] transition-transform duration-200 group-hover:scale-110" strokeWidth={1.8} />
-        </NavLink>
-      </Tooltip.Trigger>
-      <Tooltip.Portal>
-        <Tooltip.Content side="right" sideOffset={14} className="tooltip-pop z-[80] rounded-lg bg-[#0F2240] px-2.5 py-1.5 text-[13px] font-semibold text-white shadow-lift">
-          {item.label}
-          <Tooltip.Arrow className="fill-[#0F2240]" />
-        </Tooltip.Content>
-      </Tooltip.Portal>
-    </Tooltip.Root>
+    <NavLink
+      to={item.to}
+      end={item.end}
+      aria-label={item.label}
+      title={item.label}
+      className={cn(
+        'group/item relative flex h-[58px] w-full shrink-0 items-center rounded-2xl outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent-300',
+        isActive ? 'text-white' : 'text-[#1F3A33] hover:bg-accent-50',
+      )}
+    >
+      {isActive && (
+        <motion.span
+          layoutId="rail-active"
+          transition={spring}
+          className="absolute inset-0 rounded-2xl bg-gradient-to-b from-[#3FA37A] to-[#1F7A5C] shadow-[0_10px_20px_-8px_rgba(31,122,92,.65)]"
+        />
+      )}
+      <span className="relative grid h-[58px] w-[58px] shrink-0 place-items-center">
+        <Icon className="h-[22px] w-[22px] transition-transform duration-200 group-hover/item:scale-110" strokeWidth={1.8} />
+      </span>
+      <span className="relative -translate-x-1 whitespace-nowrap pr-4 text-[15px] font-medium opacity-0 transition-all duration-200 group-hover/rail:translate-x-0 group-hover/rail:opacity-100 group-focus-within/rail:translate-x-0 group-focus-within/rail:opacity-100">
+        {item.label}
+      </span>
+    </NavLink>
   );
 }
 
@@ -119,15 +114,21 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
 
   return (
     <>
-      {/* Desktop: floating icon rail */}
-      <aside className="hidden shrink-0 py-5 pl-5 lg:block">
+      {/* Desktop: floating icon rail that expands into a labelled panel on hover.
+          The aside keeps a fixed width so the page never shifts; the panel overlays it. */}
+      <aside className="relative z-30 hidden w-[116px] shrink-0 py-5 pl-5 lg:block">
         <LayoutGroup id="rail">
-          <nav className="sticky top-5 flex max-h-[calc(100vh-124px)] w-[96px] flex-col items-center gap-2 overflow-y-auto rounded-[30px] border border-slate-border bg-white py-4 shadow-[0_12px_32px_-20px_rgba(15,34,64,.35)] [scrollbar-width:none]">
+          <nav
+            aria-label="Main"
+            className="group/rail sticky top-5 flex max-h-[calc(100vh-124px)] w-[96px] flex-col gap-2 overflow-y-auto overflow-x-hidden rounded-[30px] border border-slate-border bg-white px-[18px] py-4 shadow-[0_12px_32px_-20px_rgba(15,34,64,.35)] transition-[width,box-shadow] duration-300 ease-[cubic-bezier(.22,1,.36,1)] [scrollbar-width:none] hover:w-[272px] hover:shadow-[0_24px_48px_-20px_rgba(15,34,64,.45)] focus-within:w-[272px]"
+          >
             {groups.map((g, gi) => (
               <Fragment key={g.label}>
-                {gi > 0 && <span className="my-1.5 h-px w-10 shrink-0 bg-slate-border" />}
+                {gi > 0 && (
+                  <span className="my-1.5 ml-[9px] h-px w-10 shrink-0 bg-slate-border transition-all duration-300 group-hover/rail:ml-0 group-hover/rail:w-full" />
+                )}
                 {g.items.map((item) => (
-                  <RailIcon key={item.to} item={item} />
+                  <RailItem key={item.to} item={item} />
                 ))}
               </Fragment>
             ))}
