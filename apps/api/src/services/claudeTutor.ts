@@ -48,7 +48,7 @@ const TutorOutput = z.object({
   suggested_actions: z.array(z.string()),
 });
 
-const MODE_GUIDE: Record<TutorMode, string> = {
+export const MODE_GUIDE: Record<TutorMode, string> = {
   chat: 'Answer the question directly and clearly, then show a short worked example if it helps.',
   socratic:
     'Do not give the full answer straight away. Ask one or two guiding questions and give a hint, so the learner reasons their way there.',
@@ -70,7 +70,7 @@ function getClient() {
   return client;
 }
 
-function systemPrompt(skillName: string, teacherName: string, level: number) {
+export function systemPrompt(skillName: string, teacherName: string, level: number) {
   return `You are the SkillSwap doubt tutor, helping a college student who is learning "${skillName}" from a peer teacher named ${teacherName}. SkillSwap is a campus platform where students teach each other skills and pay with time credits.
 
 Your job is to clear the student's doubt about ${skillName} so they can keep going between sessions with their teacher.

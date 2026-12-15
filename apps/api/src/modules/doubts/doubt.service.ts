@@ -4,6 +4,7 @@ import { DoubtStatus, SessionState } from '@prisma/client';
 import { ENV } from '../../config/env.js';
 import { SocketService } from '../../services/socket.service.js';
 import { askClaudeTutor, tutorAvailable, type TutorTurn } from '../../services/claudeTutor.js';
+import { askOpenAITutor, openaiTutorAvailable } from '../../services/openaiTutor.js';
 
 export class DoubtService {
   /**
@@ -302,7 +303,16 @@ export class DoubtService {
   }> {
     const { skillName, teacherName, proficiencyLevel, question, mode = 'chat', history } = params;
 
-    // 0. Claude tutor, when an Anthropic API key is configured.
+    // 0. ChatGPT tutor, when an OpenAI API key is configured.
+    if (openaiTutorAvailable()) {
+      try {
+        return await askOpenAITutor({ skillName, teacherName, proficiencyLevel, question, mode, history });
+      } catch (err) {
+        console.error('[tutor] ChatGPT request failed, trying the next engine:', err instanceof Error ? err.message : err);
+      }
+    }
+
+    // 0b. Claude tutor, when an Anthropic API key is configured.
     if (tutorAvailable()) {
       try {
         return await askClaudeTutor({ skillName, teacherName, proficiencyLevel, question, mode, history });
